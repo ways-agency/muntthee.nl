@@ -92,7 +92,7 @@ watch(open, (isOpen) => {
     <DialogTrigger as-child>
       <button
         type="button"
-        class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-pill bg-primary pr-4 pl-3 font-semibold text-primary-foreground"
+        class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-pill bg-primary pr-4 pl-3 font-semibold text-primary-foreground transition-transform duration-150 ease-snappy active:scale-[0.97]"
       >
         <svg aria-hidden="true" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
         Menu
@@ -125,7 +125,7 @@ watch(open, (isOpen) => {
             ref="backButton"
             type="button"
             :aria-label="`Terug naar ${backLabel}`"
-            class="inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-pill border bg-card pr-3.5 pl-2 font-semibold"
+            class="inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-pill border bg-card pr-3.5 pl-2 font-semibold transition-transform duration-150 ease-snappy active:scale-[0.97]"
             @click="goBack"
           >
             <svg aria-hidden="true" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6" /></svg>
@@ -136,7 +136,7 @@ watch(open, (isOpen) => {
               ref="closeButton"
               type="button"
               aria-label="Menu sluiten"
-              class="inline-flex size-11 cursor-pointer items-center justify-center rounded-pill border bg-card"
+              class="inline-flex size-11 cursor-pointer items-center justify-center rounded-pill border bg-card transition-transform duration-150 ease-snappy active:scale-[0.97]"
             >
               <svg aria-hidden="true" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
             </button>
@@ -166,20 +166,20 @@ watch(open, (isOpen) => {
                 v-for="(s, i) in navigation.sections"
                 :key="s.to"
                 type="button"
-                class="flex min-h-[60px] w-full cursor-pointer items-center justify-between gap-3 border-t py-2.5 text-left first:border-t-0"
+                class="group flex min-h-[60px] w-full cursor-pointer items-center justify-between gap-3 border-t py-2.5 text-left transition-colors duration-100 first:border-t-0 active:bg-secondary/60"
                 @click="goDeeper(i)"
               >
                 <span class="flex min-w-0 flex-col">
                   <span class="font-display text-2xl leading-tight font-semibold">{{ s.label }}</span>
                   <span v-if="s.description" class="text-sm leading-snug text-muted-foreground">{{ s.description }}</span>
                 </span>
-                <svg aria-hidden="true" class="size-[22px] shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6" /></svg>
+                <svg aria-hidden="true" class="size-[22px] shrink-0 text-primary transition-transform duration-200 ease-snappy group-active:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6" /></svg>
               </button>
               <NuxtLink
                 v-for="link in navigation.direct"
                 :key="link.to"
                 :to="link.to"
-                class="flex min-h-[60px] items-center justify-between gap-3 border-t py-2.5"
+                class="flex min-h-[60px] items-center justify-between gap-3 border-t py-2.5 transition-colors duration-100 active:bg-secondary/60"
               >
                 <span class="flex min-w-0 flex-col">
                   <span class="font-display text-2xl leading-tight font-semibold">{{ link.label }}</span>
@@ -194,13 +194,13 @@ watch(open, (isOpen) => {
                 <button
                   v-if="t.articles?.length"
                   type="button"
-                  class="flex min-h-12 w-full cursor-pointer items-center justify-between gap-3 border-t py-1 text-left text-lg font-semibold first:border-t-0"
+                  class="group flex min-h-12 w-full cursor-pointer items-center justify-between gap-3 border-t py-1 text-left text-lg font-semibold transition-colors duration-100 first:border-t-0 active:bg-secondary/60"
                   @click="goDeeper(sectionIndex!, i)"
                 >
                   {{ t.label }}
-                  <svg aria-hidden="true" class="size-[22px] shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6" /></svg>
+                  <svg aria-hidden="true" class="size-[22px] shrink-0 text-primary transition-transform duration-200 ease-snappy group-active:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6" /></svg>
                 </button>
-                <NuxtLink v-else :to="t.to" class="flex min-h-12 items-center border-t py-1 text-lg font-semibold first:border-t-0">
+                <NuxtLink v-else :to="t.to" class="flex min-h-12 items-center border-t py-1 text-lg font-semibold transition-colors duration-100 first:border-t-0 active:bg-secondary/60">
                   {{ t.label }}
                 </NuxtLink>
               </template>
@@ -212,7 +212,7 @@ watch(open, (isOpen) => {
                 v-for="a in topic!.articles"
                 :key="a.to"
                 :to="a.to"
-                class="flex min-h-[60px] flex-col justify-center gap-1 border-t py-2.5 first:border-t-0"
+                class="flex min-h-[60px] flex-col justify-center gap-1 border-t py-2.5 transition-colors duration-100 first:border-t-0 active:bg-secondary/60"
               >
                 <span class="leading-snug font-semibold">{{ a.label }}</span>
                 <TypeBadge :type="a.type" />

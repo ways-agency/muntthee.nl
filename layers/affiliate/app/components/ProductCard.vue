@@ -54,10 +54,10 @@ const stock = computed(() => {
       <div class="flex min-w-0 flex-col gap-3">
         <span
           v-if="label || rank"
-          class="inline-flex items-center gap-2 self-start rounded-pill bg-primary py-0.5 pr-3.5 text-sm font-semibold text-primary-foreground"
-          :class="rank ? 'pl-1.5' : 'pl-3.5'"
+          class="inline-flex min-h-9 items-center gap-2 self-start rounded-pill bg-primary text-sm font-semibold text-primary-foreground"
+          :class="rank ? 'py-1 pr-4 pl-1' : 'px-4'"
         >
-          <span v-if="rank" class="inline-flex size-6 items-center justify-center rounded-pill bg-white font-display font-bold text-primary">{{ rank }}</span>
+          <span v-if="rank" class="inline-flex size-7 items-center justify-center rounded-pill bg-white font-display text-base leading-none font-bold text-primary">{{ rank }}</span>
           {{ label }}
         </span>
         <h3 class="font-display text-2xl leading-tight font-semibold tracking-tight">
@@ -111,11 +111,11 @@ const stock = computed(() => {
           as-child
           variant="buy"
           size="lg"
-          class="@min-[441px]:ml-auto @min-[441px]:px-6 @min-[761px]:ml-0 @max-[440px]:w-full"
+          class="group/buy @min-[441px]:ml-auto @min-[441px]:px-6 @min-[761px]:ml-0 @max-[440px]:w-full"
         >
           <a :href="href" rel="sponsored nofollow" target="_blank">
             Actuele prijs bij bol<span class="sr-only"> voor {{ name }} (opent in een nieuw tabblad)</span>
-            <svg aria-hidden="true" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8" /></svg>
+            <svg aria-hidden="true" class="size-4 transition-transform duration-200 ease-snappy group-hover/buy:translate-x-0.5 group-hover/buy:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8" /></svg>
           </a>
         </Button>
         <span class="text-sm leading-snug text-muted-foreground @min-[441px]:order-last @min-[441px]:basis-full @min-[761px]:order-none @min-[761px]:basis-auto">

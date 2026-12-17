@@ -13,21 +13,54 @@ const props = defineProps<{
 
 const route = useRoute()
 const open = ref(false)
+// Vastgezet = geopend met klik of toets. Dan sluit het menu niet meer als de muis weggaat.
+const pinned = ref(false)
 const trigger = ref<HTMLButtonElement>()
 const panel = ref<HTMLElement>()
+let hoverTimer: ReturnType<typeof setTimeout> | undefined
 
 const sectionActive = computed(() => props.navigation.sections.some(s => route.path.startsWith(s.to)))
 
+// Klik of toets: vastzetten en de focus naar het eerste item.
 async function openMenu() {
+  clearTimeout(hoverTimer)
   open.value = true
+  pinned.value = true
   await nextTick()
   panel.value?.querySelector<HTMLElement>('a')?.focus()
 }
 
 function close(returnFocus = false) {
+  clearTimeout(hoverTimer)
+  pinned.value = false
   if (!open.value) return
   open.value = false
   if (returnFocus) trigger.value?.focus()
+}
+
+function onTriggerClick() {
+  // Opende de muis het menu al met hover, dan zet een klik het vast in plaats van het te sluiten.
+  if (open.value && !pinned.value) {
+    pinned.value = true
+    return
+  }
+  open.value ? close() : openMenu()
+}
+
+// Hover (alleen muis): kort wachten voor het openen, wat langer voor het sluiten, zodat de muis
+// van de knop naar het paneel kan zonder dat het menu dichtklapt. De focus verandert niet.
+function onHoverEnter(e: PointerEvent) {
+  if (e.pointerType !== 'mouse') return
+  clearTimeout(hoverTimer)
+  if (open.value) return
+  hoverTimer = setTimeout(() => { open.value = true }, 70)
+}
+
+function onHoverLeave(e: PointerEvent) {
+  if (e.pointerType !== 'mouse') return
+  clearTimeout(hoverTimer)
+  if (!open.value || pinned.value) return
+  hoverTimer = setTimeout(() => { open.value = false }, 180)
 }
 
 function onFocusOut(e: FocusEvent) {
@@ -43,7 +76,10 @@ function onPointerDown(e: PointerEvent) {
 }
 
 onMounted(() => document.addEventListener('pointerdown', onPointerDown))
-onBeforeUnmount(() => document.removeEventListener('pointerdown', onPointerDown))
+onBeforeUnmount(() => {
+  document.removeEventListener('pointerdown', onPointerDown)
+  clearTimeout(hoverTimer)
+})
 watch(() => route.fullPath, () => close())
 </script>
 
@@ -72,25 +108,28 @@ watch(() => route.fullPath, () => close())
         </NuxtLink>
 
         <nav :aria-label="'Hoofdmenu'" class="hidden items-center gap-1 text-base md:flex">
+          <!-- De ::after is een onzichtbare brug naar het paneel, zodat hover niet wegvalt in de ruimte ertussen. -->
           <button
             ref="trigger"
             type="button"
             aria-controls="megamenu"
             :aria-expanded="open"
-            class="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-pill px-3.5 font-semibold transition-colors"
+            class="relative inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-pill px-3.5 font-semibold transition-[color,background-color,transform] duration-150 ease-snappy after:absolute after:inset-x-0 after:top-full after:h-6 after:content-[''] active:scale-[0.97]"
             :class="open ? 'bg-primary text-primary-foreground' : sectionActive ? 'bg-secondary text-primary' : 'hover:bg-secondary'"
-            @click="open ? close() : openMenu()"
+            @click="onTriggerClick"
             @focusout="onFocusOut"
+            @pointerenter="onHoverEnter"
+            @pointerleave="onHoverLeave"
           >
             Ontdek
-            <svg aria-hidden="true" class="size-4 transition-transform motion-reduce:transition-none" :class="open && 'rotate-180'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+            <svg aria-hidden="true" class="size-4 transition-transform duration-200 ease-snappy" :class="open && 'rotate-180'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
           </button>
           <NuxtLink
             v-for="link in navigation.direct"
             :key="link.to"
             :to="link.to"
             active-class="!bg-secondary !text-primary !font-semibold"
-            class="inline-flex min-h-11 items-center rounded-pill px-3.5 font-medium transition-colors hover:bg-secondary"
+            class="inline-flex min-h-11 items-center rounded-pill px-3.5 font-medium transition-[color,background-color,transform] duration-150 ease-snappy hover:bg-secondary active:scale-[0.97]"
           >
             {{ link.label }}
           </NuxtLink>
@@ -109,9 +148,12 @@ watch(() => route.fullPath, () => close())
     </header>
 
     <!-- Megamenu (desktop): een overlay met scrim; geopend met klik of toets, niet alleen met hover -->
-    <div v-show="open" class="hidden md:block">
-      <div aria-hidden="true" class="fixed inset-0 z-0 bg-foreground/50" />
-      <div class="absolute inset-x-0 top-full z-10">
+    <div class="hidden md:block">
+      <Transition name="fade">
+        <div v-show="open" aria-hidden="true" class="fixed inset-0 z-0 bg-foreground/50" />
+      </Transition>
+      <Transition name="menu">
+      <div v-show="open" class="absolute inset-x-0 top-full z-10 origin-top" @pointerenter="onHoverEnter" @pointerleave="onHoverLeave">
         <div class="mx-auto max-w-[1200px] px-8 pb-2">
           <div
             id="megamenu"
@@ -130,12 +172,13 @@ watch(() => route.fullPath, () => close())
                   v-for="topic in section.topics"
                   :key="topic.to"
                   :to="topic.to"
-                  class="block min-h-11 rounded-sm py-2.5 font-medium hover:text-primary hover:underline hover:underline-offset-4"
+                  class="block min-h-11 rounded-sm py-2.5 font-medium transition-colors duration-150 hover:text-primary hover:underline hover:underline-offset-4"
                 >
                   {{ topic.label }}
                 </NuxtLink>
-                <NuxtLink :to="section.to" class="mt-1 inline-flex min-h-11 items-center font-semibold text-primary hover:underline hover:underline-offset-4">
-                  {{ section.allLabel }} →
+                <NuxtLink :to="section.to" class="group/all mt-1 inline-flex min-h-11 items-center gap-1 font-semibold text-primary hover:underline hover:underline-offset-4">
+                  {{ section.allLabel }}
+                  <span aria-hidden="true" class="inline-block transition-transform duration-200 ease-snappy group-hover/all:translate-x-1">→</span>
                 </NuxtLink>
               </div>
               <div class="min-w-0 flex-[1.2_1_240px]">
@@ -146,7 +189,7 @@ watch(() => route.fullPath, () => close())
                   v-for="link in navigation.direct"
                   :key="link.to"
                   :to="link.to"
-                  class="block min-h-11 rounded-sm py-2 font-medium hover:text-primary hover:underline hover:underline-offset-4"
+                  class="block min-h-11 rounded-sm py-2 font-medium transition-colors duration-150 hover:text-primary hover:underline hover:underline-offset-4"
                 >
                   <span class="block">{{ link.label }}</span>
                   <span v-if="link.description" class="block text-sm leading-snug font-normal text-muted-foreground">{{ link.description }}</span>
@@ -155,7 +198,7 @@ watch(() => route.fullPath, () => close())
               <NuxtLink
                 v-if="navigation.featured"
                 :to="navigation.featured.to"
-                class="flex min-w-0 flex-[1.3_1_260px] flex-col overflow-hidden rounded-md border bg-background transition-shadow hover:shadow-[0_10px_24px_-14px_rgba(28,43,34,0.45)]"
+                class="flex min-w-0 flex-[1.3_1_260px] flex-col overflow-hidden rounded-md border bg-background transition-[transform,box-shadow] duration-200 ease-snappy hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-14px_rgba(28,43,34,0.45)]"
               >
                 <div aria-hidden="true" class="flex h-[84px] items-end bg-badge-beste px-[18px] pb-2.5 font-display text-4xl leading-none font-semibold text-badge-beste-foreground">
                   {{ navigation.featured.mark }}
@@ -177,6 +220,7 @@ watch(() => route.fullPath, () => close())
           </div>
         </div>
       </div>
+      </Transition>
     </div>
   </div>
 </template>

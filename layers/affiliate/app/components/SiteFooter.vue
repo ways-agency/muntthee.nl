@@ -19,7 +19,7 @@ defineProps<{ name: string, footer: SiteFooterData }>()
           v-for="link in column.links"
           :key="link.to"
           :to="link.to"
-          class="inline-flex min-h-11 items-center self-start opacity-90 outline-offset-2 hover:underline hover:underline-offset-4 hover:opacity-100 focus-visible:outline-background"
+          class="inline-flex min-h-11 items-center self-start opacity-90 outline-offset-2 transition-opacity duration-150 hover:underline hover:underline-offset-4 hover:opacity-100 focus-visible:outline-background"
         >
           {{ link.label }}
         </NuxtLink>

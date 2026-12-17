@@ -101,6 +101,9 @@
   --radius-lg: 24px;
   --radius-pill: 999px;
 
+  /* Beweging: een sterke ease-out. Snel op gang, rustig uitlopend. */
+  --ease-snappy: cubic-bezier(0.23, 1, 0.32, 1);
+
   --font-display: var(--site-font-display);
   --font-sans: var(--site-font-body);
 }
@@ -143,7 +146,15 @@
 @keyframes drawer-in-right { from { transform: translateX(32px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes drawer-in-left { from { transform: translateX(-32px); opacity: 0; } to { transform: none; opacity: 1; } }
 
-[data-slot='drawer-content'][data-state='open'] { animation: drawer-open 0.25s ease-out; }
-[data-slot='drawer-content'][data-state='closed'] { animation: drawer-close 0.2s ease-in; }
-.drawer-in-right { animation: drawer-in-right 0.2s ease-out; }
-.drawer-in-left { animation: drawer-in-left 0.2s ease-out; }
+[data-slot='drawer-content'][data-state='open'] { animation: drawer-open 0.3s cubic-bezier(0.23, 1, 0.32, 1); }
+[data-slot='drawer-content'][data-state='closed'] { animation: drawer-close 0.2s cubic-bezier(0.4, 0, 1, 1); }
+.drawer-in-right { animation: drawer-in-right 0.22s cubic-bezier(0.23, 1, 0.32, 1); }
+.drawer-in-left { animation: drawer-in-left 0.22s cubic-bezier(0.23, 1, 0.32, 1); }
+
+/* Megamenu: opent iets rustiger dan het sluit. Beweging van maximaal 6px, vanaf de bovenrand. */
+.menu-enter-active { transition: opacity 0.18s cubic-bezier(0.23, 1, 0.32, 1), transform 0.18s cubic-bezier(0.23, 1, 0.32, 1); }
+.menu-leave-active { transition: opacity 0.1s cubic-bezier(0.4, 0, 1, 1), transform 0.1s cubic-bezier(0.4, 0, 1, 1); }
+.menu-enter-from, .menu-leave-to { opacity: 0; transform: translateY(-6px) scale(0.99); }
+.fade-enter-active { transition: opacity 0.18s ease-out; }
+.fade-leave-active { transition: opacity 0.1s ease-in; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }

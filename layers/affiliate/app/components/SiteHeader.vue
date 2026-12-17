@@ -23,6 +23,9 @@ let hoverTimer: ReturnType<typeof setTimeout> | undefined
 // Opent iets rustiger dan het sluit; met het toetsenbord helemaal zonder animatie.
 const speed = computed(() => instant.value ? 'duration-0' : open.value ? 'duration-[180ms]' : 'duration-100')
 
+// Kleur van het uitgelichte artikel volgt het paginatype (zonder type: groen, zoals een beste lijst).
+const featuredCover = computed(() => articleTypeConfig[props.navigation.featured?.type ?? 'best-of'].cover)
+
 const sectionActive = computed(() => props.navigation.sections.some(s => route.path.startsWith(s.to)))
 
 // Klik of toets: vastzetten en de focus naar het eerste item.
@@ -133,9 +136,26 @@ watch(() => route.fullPath, () => close())
           >
             {{ link.label }}
           </NuxtLink>
+          <NuxtLink
+            v-if="navigation.search"
+            :to="navigation.search.to"
+            :aria-label="navigation.search.label"
+            active-class="!border-primary !text-primary"
+            class="ml-2 inline-flex size-11 items-center justify-center rounded-pill border bg-card transition-[border-color,transform] duration-150 ease-snappy hover:border-primary active:scale-[0.97]"
+          >
+            <svg aria-hidden="true" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
+          </NuxtLink>
         </nav>
 
-        <div class="md:hidden">
+        <div class="flex items-center gap-2 md:hidden">
+          <NuxtLink
+            v-if="navigation.search"
+            :to="navigation.search.to"
+            :aria-label="navigation.search.label"
+            class="inline-flex size-11 items-center justify-center rounded-pill border bg-card transition-transform duration-150 ease-snappy active:scale-[0.97]"
+          >
+            <svg aria-hidden="true" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
+          </NuxtLink>
           <MobileMenu :name="name" :navigation="navigation">
             <template #logo>
               <slot name="logo">
@@ -215,11 +235,11 @@ watch(() => route.fullPath, () => close())
                 :to="navigation.featured.to"
                 class="flex min-w-0 flex-[1.3_1_260px] flex-col overflow-hidden rounded-md border bg-background transition-[transform,box-shadow] duration-200 ease-snappy hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-14px_rgba(28,43,34,0.45)]"
               >
-                <div aria-hidden="true" class="flex h-[84px] items-end bg-badge-beste px-[18px] pb-2.5 font-display text-4xl leading-none font-semibold text-badge-beste-foreground">
+                <div aria-hidden="true" class="flex h-[84px] items-end px-[18px] pb-2.5 font-display text-4xl leading-none font-semibold" :class="featuredCover">
                   {{ navigation.featured.mark }}
                 </div>
                 <div class="flex flex-col gap-1.5 px-[18px] pt-3.5 pb-[18px]">
-                  <span class="self-start rounded-pill bg-badge-beste px-2.5 py-0.5 text-sm font-semibold tracking-wide text-badge-beste-foreground">{{ navigation.featured.label }}</span>
+                  <span class="self-start rounded-pill px-2.5 py-0.5 text-sm font-semibold tracking-wide" :class="featuredCover">{{ navigation.featured.label }}</span>
                   <span class="font-display text-xl leading-tight font-semibold">{{ navigation.featured.title }}</span>
                   <span class="text-sm leading-snug text-muted-foreground">{{ navigation.featured.description }}</span>
                 </div>

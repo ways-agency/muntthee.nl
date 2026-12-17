@@ -5,7 +5,7 @@ const { affiliate } = useAppConfig()
 </script>
 
 <template>
-  <section class="my-8 rounded-md border border-primary-line bg-secondary p-5 sm:px-6">
+  <section id="zo-beoordelen-we" class="my-8 scroll-mt-6 rounded-md border border-primary-line bg-secondary p-5 sm:px-6">
     <h2 class="mb-3 font-display text-2xl leading-tight">
       Zo beoordelen we
     </h2>

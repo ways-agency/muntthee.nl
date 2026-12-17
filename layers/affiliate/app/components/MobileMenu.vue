@@ -166,14 +166,14 @@ watch(open, (isOpen) => {
                 v-for="(s, i) in navigation.sections"
                 :key="s.to"
                 type="button"
-                class="group flex min-h-[60px] w-full cursor-pointer items-center justify-between gap-3 border-t py-2.5 text-left transition-colors duration-100 first:border-t-0 active:bg-secondary/60"
+                class="flex min-h-[60px] w-full cursor-pointer items-center justify-between gap-3 border-t py-2.5 text-left transition-colors duration-100 first:border-t-0 active:bg-secondary/60"
                 @click="goDeeper(i)"
               >
                 <span class="flex min-w-0 flex-col">
                   <span class="font-display text-2xl leading-tight font-semibold">{{ s.label }}</span>
                   <span v-if="s.description" class="text-sm leading-snug text-muted-foreground">{{ s.description }}</span>
                 </span>
-                <svg aria-hidden="true" class="size-[22px] shrink-0 text-primary transition-transform duration-200 ease-snappy group-active:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6" /></svg>
+                <svg aria-hidden="true" class="size-[22px] shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6" /></svg>
               </button>
               <NuxtLink
                 v-for="link in navigation.direct"
@@ -194,11 +194,11 @@ watch(open, (isOpen) => {
                 <button
                   v-if="t.articles?.length"
                   type="button"
-                  class="group flex min-h-12 w-full cursor-pointer items-center justify-between gap-3 border-t py-1 text-left text-lg font-semibold transition-colors duration-100 first:border-t-0 active:bg-secondary/60"
+                  class="flex min-h-12 w-full cursor-pointer items-center justify-between gap-3 border-t py-1 text-left text-lg font-semibold transition-colors duration-100 first:border-t-0 active:bg-secondary/60"
                   @click="goDeeper(sectionIndex!, i)"
                 >
                   {{ t.label }}
-                  <svg aria-hidden="true" class="size-[22px] shrink-0 text-primary transition-transform duration-200 ease-snappy group-active:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6" /></svg>
+                  <svg aria-hidden="true" class="size-[22px] shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6" /></svg>
                 </button>
                 <NuxtLink v-else :to="t.to" class="flex min-h-12 items-center border-t py-1 text-lg font-semibold transition-colors duration-100 first:border-t-0 active:bg-secondary/60">
                   {{ t.label }}

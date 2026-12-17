@@ -111,11 +111,11 @@ const stock = computed(() => {
           as-child
           variant="buy"
           size="lg"
-          class="group/buy @min-[441px]:ml-auto @min-[441px]:px-6 @min-[761px]:ml-0 @max-[440px]:w-full"
+          class="@min-[441px]:ml-auto @min-[441px]:px-6 @min-[761px]:ml-0 @max-[440px]:w-full"
         >
           <a :href="href" rel="sponsored nofollow" target="_blank">
             Actuele prijs bij bol<span class="sr-only"> voor {{ name }} (opent in een nieuw tabblad)</span>
-            <svg aria-hidden="true" class="size-4 transition-transform duration-200 ease-snappy group-hover/buy:translate-x-0.5 group-hover/buy:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8" /></svg>
+            <svg aria-hidden="true" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8" /></svg>
           </a>
         </Button>
         <span class="text-sm leading-snug text-muted-foreground @min-[441px]:order-last @min-[441px]:basis-full @min-[761px]:order-none @min-[761px]:basis-auto">

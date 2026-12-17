@@ -17,6 +17,8 @@ const open = ref(false)
 const pinned = ref(false)
 const trigger = ref<HTMLButtonElement>()
 const panel = ref<HTMLElement>()
+// Open en sluiten met het toetsenbord krijgt geen animatie (handeling die vaak herhaald wordt).
+const instant = ref(false)
 let hoverTimer: ReturnType<typeof setTimeout> | undefined
 
 const sectionActive = computed(() => props.navigation.sections.some(s => route.path.startsWith(s.to)))
@@ -31,6 +33,7 @@ async function openMenu() {
 }
 
 function close(returnFocus = false) {
+  if (returnFocus) instant.value = true
   clearTimeout(hoverTimer)
   pinned.value = false
   if (!open.value) return
@@ -38,7 +41,9 @@ function close(returnFocus = false) {
   if (returnFocus) trigger.value?.focus()
 }
 
-function onTriggerClick() {
+function onTriggerClick(e: MouseEvent) {
+  // detail 0 = het klikevent komt van een toets (Enter of spatie), niet van de muis.
+  instant.value = e.detail === 0
   // Opende de muis het menu al met hover, dan zet een klik het vast in plaats van het te sluiten.
   if (open.value && !pinned.value) {
     pinned.value = true
@@ -53,6 +58,7 @@ function onHoverEnter(e: PointerEvent) {
   if (e.pointerType !== 'mouse') return
   clearTimeout(hoverTimer)
   if (open.value) return
+  instant.value = false
   hoverTimer = setTimeout(() => { open.value = true }, 70)
 }
 
@@ -149,10 +155,10 @@ watch(() => route.fullPath, () => close())
 
     <!-- Megamenu (desktop): een overlay met scrim; geopend met klik of toets, niet alleen met hover -->
     <div class="hidden md:block">
-      <Transition name="fade">
+      <Transition name="fade" :css="!instant">
         <div v-show="open" aria-hidden="true" class="fixed inset-0 z-0 bg-foreground/50" />
       </Transition>
-      <Transition name="menu">
+      <Transition name="menu" :css="!instant">
       <div v-show="open" class="absolute inset-x-0 top-full z-10 origin-top" @pointerenter="onHoverEnter" @pointerleave="onHoverLeave">
         <div class="mx-auto max-w-[1200px] px-8 pb-2">
           <div
@@ -176,9 +182,9 @@ watch(() => route.fullPath, () => close())
                 >
                   {{ topic.label }}
                 </NuxtLink>
-                <NuxtLink :to="section.to" class="group/all mt-1 inline-flex min-h-11 items-center gap-1 font-semibold text-primary hover:underline hover:underline-offset-4">
+                <NuxtLink :to="section.to" class="mt-1 inline-flex min-h-11 items-center gap-1 font-semibold text-primary hover:underline hover:underline-offset-4">
                   {{ section.allLabel }}
-                  <span aria-hidden="true" class="inline-block transition-transform duration-200 ease-snappy group-hover/all:translate-x-1">→</span>
+                  <span aria-hidden="true">→</span>
                 </NuxtLink>
               </div>
               <div class="min-w-0 flex-[1.2_1_240px]">

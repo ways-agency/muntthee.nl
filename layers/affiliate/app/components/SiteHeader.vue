@@ -160,7 +160,7 @@ watch(() => route.fullPath, () => close())
       </Transition>
       <Transition name="menu" :css="!instant">
       <div v-show="open" class="absolute inset-x-0 top-full z-10 origin-top" @pointerenter="onHoverEnter" @pointerleave="onHoverLeave">
-        <div class="mx-auto max-w-[1200px] px-8 pb-2">
+        <div class="mx-auto max-w-[1200px] px-8 pt-3 pb-2">
           <div
             id="megamenu"
             ref="panel"

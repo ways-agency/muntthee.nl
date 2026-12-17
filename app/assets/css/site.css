@@ -1,0 +1,13 @@
+/*
+ * Thema van muntthee.nl: drie kleuren en twee lettertypes.
+ * Alle andere tinten worden in layers/affiliate/app/assets/css/affiliate.css hieruit afgeleid.
+ * Bron: design system "muntthee.nl" (zie AGENTS.md).
+ */
+:root {
+  --site-paper: #f6f1e4;
+  --site-primary: #2b6848;
+  --site-cta: #f0b13f;
+
+  --site-font-display: 'Fraunces Variable', Georgia, serif;
+  --site-font-body: 'Figtree Variable', system-ui, sans-serif;
+}

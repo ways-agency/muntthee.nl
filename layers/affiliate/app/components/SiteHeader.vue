@@ -1,0 +1,182 @@
+<script setup lang="ts">
+import type { SiteNavigation } from '../types/navigation'
+
+/**
+ * Hoofdnavigatie: skip-link, commissiemelding, balk met megamenu "Ontdek" (desktop)
+ * en drill-down lade (mobiel, zie MobileMenu). Alle waarden komen uit `navigation`.
+ */
+const props = defineProps<{
+  name: string
+  navigation: SiteNavigation
+  notice: { text: string, short?: string, linkLabel: string, to: string }
+}>()
+
+const route = useRoute()
+const open = ref(false)
+const trigger = ref<HTMLButtonElement>()
+const panel = ref<HTMLElement>()
+
+const sectionActive = computed(() => props.navigation.sections.some(s => route.path.startsWith(s.to)))
+
+async function openMenu() {
+  open.value = true
+  await nextTick()
+  panel.value?.querySelector<HTMLElement>('a')?.focus()
+}
+
+function close(returnFocus = false) {
+  if (!open.value) return
+  open.value = false
+  if (returnFocus) trigger.value?.focus()
+}
+
+function onFocusOut(e: FocusEvent) {
+  const next = e.relatedTarget as Node | null
+  if (!next) return
+  if (panel.value?.contains(next) || trigger.value?.contains(next)) return
+  close()
+}
+
+function onPointerDown(e: PointerEvent) {
+  const t = e.target as Node
+  if (!panel.value?.contains(t) && !trigger.value?.contains(t)) close()
+}
+
+onMounted(() => document.addEventListener('pointerdown', onPointerDown))
+onBeforeUnmount(() => document.removeEventListener('pointerdown', onPointerDown))
+watch(() => route.fullPath, () => close())
+</script>
+
+<template>
+  <div class="relative z-40" @keydown.esc="close(true)">
+    <a
+      href="#main"
+      class="absolute top-3 left-3 z-50 -translate-y-24 rounded-sm bg-foreground px-4 py-3 font-semibold text-background focus:translate-y-0 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-buy"
+    >Naar de inhoud</a>
+
+    <div class="relative z-10 bg-primary px-4 py-2 text-center text-sm leading-snug text-primary-foreground md:px-8 md:py-2.5">
+      <span class="hidden md:inline">{{ notice.text }}</span>
+      <span class="md:hidden">{{ notice.short ?? notice.text }}</span>
+      {{ ' ' }}
+      <NuxtLink :to="notice.to" class="underline underline-offset-4 outline-offset-2 focus-visible:outline-white">
+        {{ notice.linkLabel }}
+      </NuxtLink>
+    </div>
+
+    <header class="relative z-10 bg-background">
+      <div class="mx-auto flex max-w-[1200px] items-center justify-between gap-x-8 px-4 py-3 md:px-8 md:py-5">
+        <NuxtLink to="/" :aria-label="`${name}, naar de homepage`" class="inline-flex items-center rounded-sm">
+          <slot name="logo">
+            <span class="font-display text-2xl font-semibold">{{ name }}</span>
+          </slot>
+        </NuxtLink>
+
+        <nav :aria-label="'Hoofdmenu'" class="hidden items-center gap-1 text-base md:flex">
+          <button
+            ref="trigger"
+            type="button"
+            aria-controls="megamenu"
+            :aria-expanded="open"
+            class="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-pill px-3.5 font-semibold transition-colors"
+            :class="open ? 'bg-primary text-primary-foreground' : sectionActive ? 'bg-secondary text-primary' : 'hover:bg-secondary'"
+            @click="open ? close() : openMenu()"
+            @focusout="onFocusOut"
+          >
+            Ontdek
+            <svg aria-hidden="true" class="size-4 transition-transform motion-reduce:transition-none" :class="open && 'rotate-180'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+          </button>
+          <NuxtLink
+            v-for="link in navigation.direct"
+            :key="link.to"
+            :to="link.to"
+            active-class="!bg-secondary !text-primary !font-semibold"
+            class="inline-flex min-h-11 items-center rounded-pill px-3.5 font-medium transition-colors hover:bg-secondary"
+          >
+            {{ link.label }}
+          </NuxtLink>
+        </nav>
+
+        <div class="md:hidden">
+          <MobileMenu :name="name" :navigation="navigation" :notice="notice">
+            <template #logo>
+              <slot name="logo">
+                <span class="font-display text-2xl font-semibold">{{ name }}</span>
+              </slot>
+            </template>
+          </MobileMenu>
+        </div>
+      </div>
+    </header>
+
+    <!-- Megamenu (desktop): een overlay met scrim; geopend met klik of toets, niet alleen met hover -->
+    <div v-show="open" class="hidden md:block">
+      <div aria-hidden="true" class="fixed inset-0 z-0 bg-foreground/50" />
+      <div class="absolute inset-x-0 top-full z-10">
+        <div class="mx-auto max-w-[1200px] px-8 pb-2">
+          <div
+            id="megamenu"
+            ref="panel"
+            role="region"
+            :aria-label="navigation.megaMenuLabel"
+            class="overflow-hidden rounded-lg border bg-card shadow-[0_24px_48px_-28px_rgba(28,43,34,0.5)]"
+            @focusout="onFocusOut"
+          >
+            <div class="flex flex-wrap gap-x-10 gap-y-7 px-8 pt-8 pb-7">
+              <div v-for="section in navigation.sections" :key="section.to" class="min-w-0 flex-[1_1_180px]">
+                <p class="mb-2 text-[13px] font-semibold tracking-[0.14em] text-primary uppercase">
+                  {{ section.label }}
+                </p>
+                <NuxtLink
+                  v-for="topic in section.topics"
+                  :key="topic.to"
+                  :to="topic.to"
+                  class="block min-h-11 rounded-sm py-2.5 font-medium hover:text-primary hover:underline hover:underline-offset-4"
+                >
+                  {{ topic.label }}
+                </NuxtLink>
+                <NuxtLink :to="section.to" class="mt-1 inline-flex min-h-11 items-center font-semibold text-primary hover:underline hover:underline-offset-4">
+                  {{ section.allLabel }} →
+                </NuxtLink>
+              </div>
+              <div class="min-w-0 flex-[1.2_1_240px]">
+                <p class="mb-2 text-[13px] font-semibold tracking-[0.14em] text-primary uppercase">
+                  {{ navigation.directLabel }}
+                </p>
+                <NuxtLink
+                  v-for="link in navigation.direct"
+                  :key="link.to"
+                  :to="link.to"
+                  class="block min-h-11 rounded-sm py-2 font-medium hover:text-primary hover:underline hover:underline-offset-4"
+                >
+                  <span class="block">{{ link.label }}</span>
+                  <span v-if="link.description" class="block text-sm leading-snug font-normal text-muted-foreground">{{ link.description }}</span>
+                </NuxtLink>
+              </div>
+              <NuxtLink
+                v-if="navigation.featured"
+                :to="navigation.featured.to"
+                class="flex min-w-0 flex-[1.3_1_260px] flex-col overflow-hidden rounded-md border bg-background transition-shadow hover:shadow-[0_10px_24px_-14px_rgba(28,43,34,0.45)]"
+              >
+                <div aria-hidden="true" class="flex h-[84px] items-end bg-badge-beste px-[18px] pb-2.5 font-display text-4xl leading-none font-semibold text-badge-beste-foreground">
+                  {{ navigation.featured.mark }}
+                </div>
+                <div class="flex flex-col gap-1.5 px-[18px] pt-3.5 pb-[18px]">
+                  <span class="self-start rounded-pill bg-badge-beste px-2.5 py-0.5 text-sm font-semibold tracking-wide text-badge-beste-foreground">{{ navigation.featured.label }}</span>
+                  <span class="font-display text-xl leading-tight font-semibold">{{ navigation.featured.title }}</span>
+                  <span class="text-sm leading-snug text-muted-foreground">{{ navigation.featured.description }}</span>
+                </div>
+              </NuxtLink>
+            </div>
+            <div v-if="navigation.megaMenuFooter" class="flex flex-wrap justify-between gap-x-6 gap-y-1.5 border-t bg-secondary px-8 py-3.5 text-[15px]">
+              <span>
+                {{ navigation.megaMenuFooter.question }}
+                <NuxtLink :to="navigation.megaMenuFooter.to" class="font-semibold text-primary underline underline-offset-4 hover:no-underline">{{ navigation.megaMenuFooter.linkLabel }}</NuxtLink>
+              </span>
+              <span class="text-muted-foreground">{{ navigation.megaMenuFooter.note }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>

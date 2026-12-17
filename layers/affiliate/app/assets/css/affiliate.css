@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* Nuxt zet de Vite-root op app/ van de site. Zonder deze regel scant Tailwind de componenten van de layer niet. */
+@source '../../';
+
 /*
  * Generiek thema voor affiliate-sites.
  *
@@ -133,3 +136,14 @@
     }
   }
 }
+
+/* Mobiel menu: de lade schuift van rechts in, een niveau dieper schuift ook van rechts, terug van links. */
+@keyframes drawer-open { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes drawer-close { from { transform: none; } to { transform: translateX(100%); } }
+@keyframes drawer-in-right { from { transform: translateX(32px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes drawer-in-left { from { transform: translateX(-32px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+[data-slot='drawer-content'][data-state='open'] { animation: drawer-open 0.25s ease-out; }
+[data-slot='drawer-content'][data-state='closed'] { animation: drawer-close 0.2s ease-in; }
+.drawer-in-right { animation: drawer-in-right 0.2s ease-out; }
+.drawer-in-left { animation: drawer-in-left 0.2s ease-out; }

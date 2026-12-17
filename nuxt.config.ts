@@ -11,6 +11,17 @@ export default defineNuxtConfig({
     '~/assets/css/site.css',
   ],
 
+  // Testpagina voor componenten: niet in de sitemap.
+  sitemap: { exclude: ['/componenten'] },
+
+  // Pagina's waar het menu al naar linkt maar die nog niet bestaan. Haal een regel weg zodra de
+  // pagina er is: dan faalt de build weer op een kapotte link naar dat deel van de site.
+  nitro: {
+    prerender: {
+      ignore: ['/muntthee', '/accessoires', '/beste', '/vergelijk', '/hoe-wij-werken', '/affiliate'],
+    },
+  },
+
   // Niet live: niet laten indexeren tot we dat bewust aanzetten.
   site: {
     name: 'Muntthee.nl',

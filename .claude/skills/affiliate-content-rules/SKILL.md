@@ -26,7 +26,13 @@ Verboden, ook zonder aanhalingstekens, ook in titels en alt-teksten:
 
 Toegestaan: "Op basis van specificaties en kopers-ervaringen", "we vergeleken", "volgens de fabrikant", "kopers noemen vaak". Is een product echt getest, dan staat dat in het issue en de PR, met foto's of metingen als bewijs. Alleen dan mag het woord "getest".
 
-Elk artikel met producten bevat het blok `::how-we-assess` (wat we bekeken, wat we niet deden). De vaste tekst komt uit het component; schrijf hem niet zelf.
+Elk artikel met producten bevat het blok `::how-we-assess` (kop "Zo beoordelen we", daarin "Wat we bekeken" en "Wat we niet deden"). De vaste tekst komt uit het component; schrijf hem niet zelf. De inhoud van het blok is optioneel en bevat alleen de criteria voor deze categorie:
+
+  ```md
+  ::how-we-assess
+  Voor theepotten letten we op inhoud, materiaal en de zeef.
+  ::
+  ```
 
 ## 3. Gezondheid
 
@@ -39,18 +45,29 @@ Thee raakt aan gezondheid, en dat is een gevoelig onderwerp (YMYL). Er gelden EU
 - Gebruik terughoudende bewoordingen met bron: "Er is beperkt onderzoek naar het effect van pepermunt op [onderwerp] ([bron])", "Traditioneel wordt munt gebruikt na de maaltijd; wetenschappelijk bewijs hiervoor is beperkt ([bron])".
 - Veiligheidsinformatie (zwangerschap, borstvoeding, medicijngebruik, kinderen, maximale hoeveelheid) komt **alleen uit een bron**, nooit uit het taalmodel. Staat er geen bron, laat de bewering dan weg.
 - Nooit een gezondheidsclaim in een titel, een meta-description, op een productkaart of in de labels van een kaart.
-- Elk gezondheidsstuk eindigt met `::health-note` (kop "Over gezondheid", bron en controledatum, vaste disclaimer). De disclaimer komt uit het component: "Dit is geen medisch advies. Heb je klachten, gebruik je medicijnen of ben je zwanger? Overleg met je huisarts of apotheker."
+- Elk gezondheidsstuk eindigt met `::health-note` (kop "Over gezondheid", bron en controledatum, vaste disclaimer). De disclaimer komt uit het component: "Dit is geen medisch advies. Heb je klachten, gebruik je medicijnen of ben je zwanger? Overleg met je huisarts of apotheker." Syntax; de inhoud is wat bekend is, in neutrale woorden en met een bron:
+
+  ```md
+  ::health-note{source="Voedingscentrum" url="https://…" checked-at="2026-12-17"}
+  Er is beperkt onderzoek naar het effect van pepermunt op [onderwerp].
+  ::
+  ```
 - Twijfel je of iets een gezondheidsclaim is? Laat het weg of markeer het in de PR voor Stijn.
 
 ## 4. Affiliate en producten
 
-- Elke pagina met links naar bol.com begint, boven de eerste affiliate-link, met `::affiliate-notice` (vaste tekst uit het component).
-- Elke affiliate-link heeft `rel="sponsored nofollow"`. De componenten zorgen hiervoor; schrijf geen kale bol-links in de tekst.
-- Producten gaan met een productkaart: `::bol-card` met de EAN. Een product zonder geldige EAN (13 cijfers) krijgt geen kaart. Verse munt, zelfgemaakte recepten en andere zaken zonder EAN beschrijf je in tekst, zonder kaart en zonder link.
-- Productkaart (voorlopige syntax; het component volgt, pas deze regels dan aan):
+- Elke pagina met links naar bol.com begint, boven de eerste affiliate-link, met `::affiliate-notice` (vaste tekst uit het component, zonder inhoud):
 
   ```md
-  ::bol-card{ean="8712345678901" rank="1" label="Beste algemeen"}
+  ::affiliate-notice
+  ::
+  ```
+- Elke affiliate-link heeft `rel="sponsored nofollow"`. De componenten zorgen hiervoor; schrijf geen kale bol-links in de tekst.
+- Producten gaan met een productkaart: `::bol-card` met de EAN. Een product zonder geldige EAN (13 cijfers met kloppend controlegetal) krijgt geen kaart; het component toont een ongeldige EAN ook niet en meldt dat in de build. Verse munt, zelfgemaakte recepten en andere zaken zonder EAN beschrijf je in tekst, zonder kaart en zonder link.
+- Productkaart (`::bol-card`, gebouwd in `layers/affiliate/app/components/content/BolCard.vue`). De tekst direct onder de regel is de uitleg van één zin, `#pros` en `#cons` zijn optioneel. Zonder `rank` (koopgids, vergelijking) toont de kaart alleen het label:
+
+  ```md
+  ::bol-card{ean="[13 cijfers]" rank="1" label="Beste algemeen"}
   Eén zin uitleg voor wie dit past.
 
   #pros
@@ -60,11 +77,15 @@ Thee raakt aan gezondheid, en dat is een gevoelig onderwerp (YMYL). Er gelden EU
   ::
   ```
 
-  Rang en label zijn onze keuze (kort, geen werkwoord: "Beste budget"). Naam, foto, specificaties, prijs en voorraad komen uit de bol-data. Staat er een gezondheidsclaim op de kaart, dan is de PR fout.
+  Rang en label zijn onze keuze (kort, geen werkwoord: "Beste budget"). Naam, foto, specificaties, prijs en voorraad komen uit de bol-data; zolang die koppeling er niet is, toont de kaart placeholders in blokhaken. De prijs en voorraad zijn een momentopname per build: de kaart zet er de datum bij en de knop heet "Actuele prijs bij bol". Staat er een gezondheidsclaim op de kaart, dan is de PR fout.
 - **Geen verzonnen feiten.** Prijs, voorraad, afmetingen, inhoud, materiaal en merknamen komen uit de productdata van bol. Ontbreekt iets, schrijf dan "de fabrikant geeft hier geen cijfer voor" of een placeholder in blokhaken: `[prijs]`, `[Merk]`, `[datum]`. Verzin nooit een getal om een sectie vollediger te laten lijken.
 - Prijzen in lopende tekst en tabellen alleen uit bol-data en altijd met datum ("per [datum]"). De prijs op de kaart is een momentopname; de knop leidt naar de actuele prijs.
 - Gebruik geen bol-reviewteksten of -foto's anders dan via de kaart. Wek nooit de indruk dat de site van bol is.
 - Een product dat uitverkocht blijkt: kaart laten staan, voorraad tonen, en in de PR markeren voor controle.
+
+## 4b. Tips en waarschuwingen
+
+Voor een korte tip of waarschuwing in de tekst: `::callout{type="tip"}` of `::callout{type="let-op"}` (optioneel `title="…"`), met gewone Markdown erin. Spaarzaam: hooguit een of twee per artikel. Gezondheidsinformatie hoort nooit in een callout maar in `::health-note`; een koopadvies ook niet.
 
 ## 5. Claims
 
@@ -126,7 +147,7 @@ Waar het bestand komt: `content/<map>/<slug>.md`. Slug in het Nederlands, kleine
 Vaste controles (gates), vóór de inhoudelijke beoordeling:
 
 1. Frontmatter volledig en geldig; `type` komt overeen met de map en de opbouw.
-2. Elke `ean` heeft 13 cijfers, komt voor in de tekst als kaart, en omgekeerd.
+2. Elke `ean` heeft 13 cijfers met kloppend controlegetal, komt voor in de tekst als kaart, en omgekeerd.
 3. Geen verboden zinnen uit paragraaf 2, 3 en 6.
 4. `health: true` ⇒ minstens één bron met url en controledatum, en `::health-note` aanwezig. Een gezondheidsstelling zonder bron ⇒ blokkeren.
 5. `::affiliate-notice` boven de eerste kaart; `::how-we-assess` aanwezig bij productartikelen.

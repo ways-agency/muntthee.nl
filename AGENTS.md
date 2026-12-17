@@ -28,14 +28,18 @@ De mens (Stijn) is eindredacteur: elke wijziging gaat via een PR die hij merget.
 ## Mappen
 
 ```
-app/                      Site-specifiek: pagina's, componenten, site.css (3 kleuren + 2 fonts)
+app/                      Site-specifiek: pagina's, layouts, data/navigation.ts (menu, footer), site.css (3 kleuren + 2 fonts), app.config.ts (teksten vaste blokken)
 content/                  Artikelen (Markdown/MDC): muntthee/, accessoires/, beste/, vergelijk/
 layers/affiliate/         GENERIEK deel, auto-registered Nuxt layer (gaat mee naar site 2)
   nuxt.config.ts          modules, Tailwind, shadcn, runtimeConfig
   content-schema.ts       frontmatter van artikelen (zod)
   app/assets/css/affiliate.css   thema-mapping naar shadcn-variabelen
   app/lib/utils.ts        cn()
-  app/components/ui/      shadcn-vue componenten (komen mee zodra ze nodig zijn)
+  app/components/ui/      shadcn-vue componenten (Button, Badge; meer zodra ze nodig zijn)
+  app/components/         SiteHeader (megamenu + MobileMenu), SiteFooter, ProductCard, TypeBadge
+  app/components/content/ MDC-componenten voor artikelen: BolCard, AffiliateNotice, HowWeAssess, HealthNote, Callout
+  app/types/, app/utils/  Navigatie- en producttypes, EAN-controle, bol-link, prijs- en datumopmaak
+  app/app.config.ts       Standaardteksten van de vaste blokken (site overschrijft ze)
 public/                   statische bestanden
 server/                   alleen site-specifieke server-code, voorlopig leeg
 .claude/skills/           regels en templates per paginatype
@@ -92,15 +96,23 @@ Node 22 of nieuwer. Kopieer `.env.example` naar `.env` voor de bol-gegevens.
 
 ## Status en volgende stappen
 
-Gedaan: schone Nuxt 4-basis, layer, thema, frontmatter-schema, regels en templates.
+Gedaan: schone Nuxt 4-basis, layer, thema, frontmatter-schema, regels en templates, en de basiscomponenten (header met megamenu en mobiele lade, footer, productkaart `::bol-card`, `::affiliate-notice`, `::how-we-assess`, `::health-note`, `::callout`, TypeBadge). Alle componenten staan op de testpagina `/componenten` (noindex, niet in de sitemap; verwijderen of afschermen voor livegang).
 
 Nog niet gebouwd (volgende PR's, klein en apart):
 
-1. Pagina's en componenten: SiteHeader, SiteFooter, ArtikelKaart, TypeBadge, ProductCard (`:bol-card`), de drie callouts (affiliate-melding, zo-beoordelen, gezondheid). Voeg de shadcn-vue componenten toe die daarvoor nodig zijn (`components.json` staat klaar; controleer bij de eerste toevoeging dat de CLI de layer-paden goed gebruikt).
+1. Pagina's: homepage, categoriepagina's, artikelpagina met de catch-all route naar de collectie `articles`, ArtikelKaart, zoeken (de zoekknop staat bewust nog niet in het menu), "Over ons". Het menu linkt al naar pagina's die nog niet bestaan; `nitro.prerender.ignore` in `nuxt.config.ts` laat de build daarom slagen. Haal een regel weg zodra de pagina er is.
 2. bol Catalog API bij build: productdata per EAN ophalen en cachen. Eerst de API-voorwaarden (art. 3.7, opslaan van data) nalopen.
 3. Pagina "Hoe wij werken" en een vaste pagina over affiliate-vermelding.
 4. Keyword-analyse (DataForSEO), clusters en de planner-schedule.
 5. Checker: de rubric staat in `affiliate-content-rules`; de vaste controles (gates) nog als script bouwen.
 6. Aanvragen van een eigen bol-subsitecode, als er genoeg goede pagina's staan.
+
+Techniek-notities:
+
+- De shadcn-vue CLI kan in de Claude-sandbox het register (shadcn-vue.com) niet bereiken. Button en Badge zijn handmatig overgenomen uit de `new-york-v4` bron op GitHub (`unovue/shadcn-vue`, `apps/v4/registry/new-york-v4/ui`), met relatieve imports en aanpassingen aan het design (pilvorm, 44px, tekst minimaal 14px). Doe dat voor nieuwe componenten ook zo, of draai de CLI lokaal.
+- Nuxt zet de Vite-root op `app/`. De layer geeft Tailwind daarom met `@source` in `affiliate.css` aan dat hij zijn eigen componenten moet scannen. Zonder die regel ontbreken alle klassen uit de layer.
+- MDC-componenten voor artikelen staan in `components/content/` (ook in de layer). Alleen daar vindt `::naam` ze via Nuxt Content.
+- Omgevingsvariabelen heten `NUXT_BOL_CLIENT_ID`, `NUXT_BOL_CLIENT_SECRET` en `NUXT_PUBLIC_BOL_SITE_CODE` (zie `.env.example`). Zonder subsitecode wijst de kaart naar een gewone bol-zoekpagina op EAN, zonder tracking.
+- Het formaat van de partnerlink (`bolAffiliateUrl` in `app/utils/bol.ts`) is nog niet tegen het partnerdashboard gecontroleerd.
 
 Open punten: budget bevestigen, categorie-indeling commissie controleren bij bol, bol API-voorwaarden art. 3.7.

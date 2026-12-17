@@ -18,9 +18,13 @@ export default defineNuxtConfig({
   },
 
   // Secrets komen uit .env (zie .env.example), nooit in de repo.
+  // Env-namen: NUXT_BOL_CLIENT_ID, NUXT_BOL_CLIENT_SECRET en NUXT_PUBLIC_BOL_SITE_CODE.
+  // De subsitecode is niet geheim (staat in elke affiliatelink) en dus public.
   runtimeConfig: {
     bolClientId: '',
     bolClientSecret: '',
-    bolSiteCode: '',
+    public: {
+      bolSiteCode: '',
+    },
   },
 })

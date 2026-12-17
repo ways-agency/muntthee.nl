@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* Nuxt zet de Vite-root op app/ van de site. Zonder deze regel scant Tailwind de componenten van de layer niet. */
+@source '../../';
+
 /*
  * Generiek thema voor affiliate-sites.
  *
@@ -98,6 +101,9 @@
   --radius-lg: 24px;
   --radius-pill: 999px;
 
+  /* Beweging: een sterke ease-out. Snel op gang, rustig uitlopend. */
+  --ease-snappy: cubic-bezier(0.23, 1, 0.32, 1);
+
   --font-display: var(--site-font-display);
   --font-sans: var(--site-font-body);
 }
@@ -125,11 +131,34 @@
     outline-offset: 2px;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    * {
-      animation-duration: 0.01ms !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
-    }
+}
+
+/* Mobiel menu: de lade schuift van rechts in, een niveau dieper schuift ook van rechts, terug van links. */
+@keyframes drawer-open { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes drawer-close { from { transform: none; } to { transform: translateX(100%); } }
+@keyframes drawer-in-right { from { transform: translateX(32px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes drawer-in-left { from { transform: translateX(-32px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+[data-slot='drawer-content'][data-state='open'] { animation: drawer-open 0.3s cubic-bezier(0.23, 1, 0.32, 1); }
+[data-slot='drawer-content'][data-state='closed'] { animation: drawer-close 0.2s cubic-bezier(0.23, 1, 0.32, 1); }
+.drawer-in-right { animation: drawer-in-right 0.22s cubic-bezier(0.23, 1, 0.32, 1); }
+.drawer-in-left { animation: drawer-in-left 0.22s cubic-bezier(0.23, 1, 0.32, 1); }
+
+/*
+ * Verminderde beweging: gentler, niet nul. Kleur- en opacity-overgangen blijven (die helpen begrijpen
+ * wat er verandert), beweging verdwijnt: geen schuiven, schalen of draaien en geen smooth scroll.
+ */
+@keyframes motion-fade { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition-property: color, background-color, border-color, opacity, box-shadow, visibility !important;
   }
+  *:active { scale: none !important; }
+  *:hover { translate: none !important; }
+  [data-slot='drawer-content'][data-state='open'],
+  .drawer-in-right,
+  .drawer-in-left { animation: motion-fade 0.15s ease-out; }
+  [data-slot='drawer-content'][data-state='closed'] { animation: none; }
 }

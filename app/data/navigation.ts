@@ -48,7 +48,6 @@ export const navigation: SiteNavigation = {
 
 export const notice = {
   text: 'Wij verdienen een kleine commissie als je via onze links bij bol koopt. Dat kost jou niets.',
-  short: 'Commissie via bol.com.',
   linkLabel: 'Hoe we verdienen',
   to: '/affiliate/',
 }

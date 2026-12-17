@@ -4,7 +4,7 @@ import { footer, navigation, notice } from '~/data/navigation'
 
 <template>
   <div class="flex min-h-screen flex-col">
-    <SiteHeader name="muntthee.nl" :navigation="navigation" :notice="notice">
+    <SiteHeader name="muntthee.nl" :navigation="navigation">
       <template #logo>
         <SiteLogo />
       </template>
@@ -12,6 +12,6 @@ import { footer, navigation, notice } from '~/data/navigation'
     <main id="main" tabindex="-1" class="flex-1 outline-none">
       <slot />
     </main>
-    <SiteFooter name="muntthee.nl" :footer="footer" />
+    <SiteFooter name="muntthee.nl" :footer="footer" :notice="notice" />
   </div>
 </template>

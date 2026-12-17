@@ -8,7 +8,6 @@ import type { SiteNavigation } from '../types/navigation'
 const props = defineProps<{
   name: string
   navigation: SiteNavigation
-  notice: { text: string, short?: string, linkLabel: string, to: string }
 }>()
 
 const route = useRoute()
@@ -99,15 +98,6 @@ watch(() => route.fullPath, () => close())
       class="absolute top-3 left-3 z-50 -translate-y-24 rounded-sm bg-foreground px-4 py-3 font-semibold text-background focus:translate-y-0 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-buy"
     >Naar de inhoud</a>
 
-    <div class="relative z-10 bg-primary px-4 py-2 text-center text-sm leading-snug text-primary-foreground md:px-8 md:py-2.5">
-      <span class="hidden md:inline">{{ notice.text }}</span>
-      <span class="md:hidden">{{ notice.short ?? notice.text }}</span>
-      {{ ' ' }}
-      <NuxtLink :to="notice.to" class="underline underline-offset-4 outline-offset-2 focus-visible:outline-white">
-        {{ notice.linkLabel }}
-      </NuxtLink>
-    </div>
-
     <header class="relative z-10 bg-background">
       <div class="mx-auto flex max-w-[1200px] items-center justify-between gap-x-8 px-4 py-3 md:px-8 md:py-5">
         <NuxtLink to="/" :aria-label="`${name}, naar de homepage`" class="inline-flex items-center rounded-sm">
@@ -146,7 +136,7 @@ watch(() => route.fullPath, () => close())
         </nav>
 
         <div class="md:hidden">
-          <MobileMenu :name="name" :navigation="navigation" :notice="notice">
+          <MobileMenu :name="name" :navigation="navigation">
             <template #logo>
               <slot name="logo">
                 <span class="font-display text-2xl font-semibold">{{ name }}</span>

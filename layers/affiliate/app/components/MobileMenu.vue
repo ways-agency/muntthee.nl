@@ -18,7 +18,6 @@ import {
 const props = defineProps<{
   name: string
   navigation: SiteNavigation
-  notice: { text: string, short?: string, linkLabel: string, to: string }
 }>()
 
 const open = ref(false)
@@ -110,10 +109,6 @@ watch(open, (isOpen) => {
         </DialogDescription>
 
         <!-- Kop -->
-        <div v-if="level === 1" class="bg-primary px-4 py-2 text-center text-sm leading-snug text-primary-foreground">
-          {{ notice.short ?? notice.text }}
-          <NuxtLink :to="notice.to" class="underline underline-offset-4 focus-visible:outline-white">{{ notice.linkLabel }}</NuxtLink>
-        </div>
         <div class="flex items-center justify-between px-4 py-3">
           <NuxtLink v-if="level === 1" to="/" :aria-label="`${name}, naar de homepage`" class="inline-flex items-center rounded-sm">
             <slot name="logo">

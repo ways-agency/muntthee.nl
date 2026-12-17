@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { SiteFooterData } from '../types/navigation'
 
-defineProps<{ name: string, footer: SiteFooterData }>()
+defineProps<{ name: string, footer: SiteFooterData, notice?: { text: string, linkLabel: string, to: string } }>()
 </script>
 
 <template>
@@ -26,6 +26,10 @@ defineProps<{ name: string, footer: SiteFooterData }>()
       </nav>
     </div>
     <div class="mx-auto max-w-[1200px] px-4 pb-9 md:px-8">
+      <p v-if="notice" class="pb-5 text-sm opacity-85">
+        {{ notice.text }}
+        <NuxtLink :to="notice.to" class="underline underline-offset-4 outline-offset-2 hover:no-underline focus-visible:outline-background">{{ notice.linkLabel }}</NuxtLink>
+      </p>
       <div class="flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-background/20 pt-5 text-sm opacity-85">
         <span>{{ footer.legalLeft }}</span>
         <span>{{ footer.legalRight }}</span>

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://shadcn-vue.com/schema.json",
+  "style": "new-york",
+  "typescript": true,
+  "tailwind": {
+    "config": "",
+    "css": "layers/affiliate/app/assets/css/affiliate.css",
+    "baseColor": "neutral",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "aliases": {
+    "components": "~~/layers/affiliate/app/components",
+    "composables": "~~/layers/affiliate/app/composables",
+    "utils": "~~/layers/affiliate/app/lib/utils",
+    "ui": "~~/layers/affiliate/app/components/ui",
+    "lib": "~~/layers/affiliate/app/lib"
+  },
+  "iconLibrary": "lucide"
+}

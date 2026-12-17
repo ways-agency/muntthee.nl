@@ -1,18 +1,5 @@
-<script lang="ts" setup>
-import { nl } from "@nuxt/ui/locale";
-</script>
-
 <template>
-  <UApp :locale="nl">
-    <NuxtRouteAnnouncer />
-    <NuxtLoadingIndicator />
-
-    <AppHeader />
-
-    <UMain as="main">
-      <NuxtLayout>
-        <NuxtPage />
-      </NuxtLayout>
-    </UMain>
-  </UApp>
+  <main class="mx-auto max-w-3xl px-8 py-16">
+    <p class="text-muted-foreground">muntthee.nl wordt opnieuw opgebouwd.</p>
+  </main>
 </template>

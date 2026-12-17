@@ -1,0 +1,135 @@
+@import 'tailwindcss';
+
+/*
+ * Generiek thema voor affiliate-sites.
+ *
+ * Een site zet alleen drie kleuren en twee lettertypes (in zijn eigen site.css):
+ *   --site-paper, --site-primary, --site-cta, --site-font-display, --site-font-body
+ * Alle andere tinten worden hier afgeleid en gekoppeld aan de shadcn-vue variabelen.
+ * Mapping: zie design system "muntthee.nl" (shadcn-vue.md).
+ */
+
+:root {
+  /* Afgeleid uit de drie thema-waarden */
+  --paper: var(--site-paper);
+  --primary-soft: color-mix(in oklab, var(--site-primary) 12%, var(--site-paper));
+  --primary-line: color-mix(in oklab, var(--site-primary) 32%, var(--site-paper));
+  --ink: #1c2b22;
+  --muted: #4f5f55;
+  --surface: #fffdf8;
+  --line: color-mix(in oklab, var(--ink) 14%, var(--site-paper));
+
+  --stock-ok: #1f6b3f;
+  --stock-out: #8a3b12;
+
+  /* Type-badges: één tint per paginatype */
+  --badge-beste-bg: #dcebdd;
+  --badge-beste-ink: #1f4d35;
+  --badge-vergelijking-bg: #f8e4b8;
+  --badge-vergelijking-ink: #6b4410;
+  --badge-koopgids-bg: #f2d9ca;
+  --badge-koopgids-ink: #7a3412;
+  --badge-uitleg-bg: #e8e2d0;
+  --badge-uitleg-ink: #3f4a41;
+
+  /* shadcn-vue */
+  --radius: 12px;
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--site-primary);
+  --primary-foreground: #ffffff;
+  --secondary: var(--primary-soft);
+  --secondary-foreground: var(--ink);
+  --muted-bg: var(--primary-soft);
+  --accent: var(--primary-soft);
+  --accent-foreground: var(--ink);
+  --destructive: var(--stock-out);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--site-primary);
+
+  /* Koopknop: alleen in de productkaart (geen shadcn-naam) */
+  --buy: var(--site-cta);
+  --buy-foreground: var(--ink);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-line: var(--primary-line);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted-bg);
+  --color-muted-foreground: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-buy: var(--buy);
+  --color-buy-foreground: var(--buy-foreground);
+  --color-stock-ok: var(--stock-ok);
+  --color-stock-out: var(--stock-out);
+
+  --color-badge-beste: var(--badge-beste-bg);
+  --color-badge-beste-foreground: var(--badge-beste-ink);
+  --color-badge-vergelijking: var(--badge-vergelijking-bg);
+  --color-badge-vergelijking-foreground: var(--badge-vergelijking-ink);
+  --color-badge-koopgids: var(--badge-koopgids-bg);
+  --color-badge-koopgids-foreground: var(--badge-koopgids-ink);
+  --color-badge-uitleg: var(--badge-uitleg-bg);
+  --color-badge-uitleg-foreground: var(--badge-uitleg-ink);
+
+  /* Vorm: sm 12, md 20, lg 24, pil */
+  --radius-sm: var(--radius);
+  --radius-md: 20px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --font-display: var(--site-font-display);
+  --font-sans: var(--site-font-body);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 28px;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

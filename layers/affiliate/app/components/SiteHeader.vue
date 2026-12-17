@@ -151,17 +151,18 @@ watch(() => route.fullPath, () => close())
     <div class="hidden md:block">
       <div
         aria-hidden="true"
-        class="fixed inset-0 z-0 bg-foreground/50 transition-opacity ease-out"
-        :class="[open ? 'visible opacity-100' : 'invisible opacity-0', speed]"
+        class="fixed inset-0 z-0 bg-foreground/50 ease-out"
+        :class="[open ? 'visible opacity-100 transition-opacity' : 'invisible opacity-0 transition-[opacity,visibility]', speed]"
       />
       <!-- Gewone CSS-overgangen (geen Vue <Transition>): als de muis terugkeert tijdens het sluiten draait de animatie
-           vanaf de huidige stand om, in plaats van opnieuw bij nul te beginnen. visibility houdt het paneel uit de tabvolgorde. -->
+           vanaf de huidige stand om, in plaats van opnieuw bij nul te beginnen. visibility houdt het paneel uit de
+           tabvolgorde; die gaat alleen mee in de overgang bij sluiten, zodat het paneel bij openen meteen focusbaar is. -->
       <div
-        class="absolute inset-x-0 top-full z-10 origin-top transition-[opacity,translate,scale,visibility] ease-snappy"
+        class="absolute inset-x-0 top-full z-10 origin-top ease-snappy"
         :class="[
           open
-            ? 'visible translate-y-0 scale-100 opacity-100'
-            : 'invisible -translate-y-1.5 scale-[0.99] opacity-0',
+            ? 'visible translate-y-0 scale-100 opacity-100 transition-[opacity,translate,scale]'
+            : 'invisible -translate-y-1.5 scale-[0.99] opacity-0 transition-[opacity,translate,scale,visibility]',
           speed,
           'motion-reduce:translate-y-0 motion-reduce:scale-100',
         ]"

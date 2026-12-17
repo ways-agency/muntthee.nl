@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { NavSection, NavTopic, SiteNavigation } from '../types/navigation'
+import { useMediaQuery } from '@vueuse/core'
 import {
   DialogClose,
   DialogContent,
@@ -81,9 +82,19 @@ function reset() {
 watch(() => route.fullPath, () => {
   open.value = false
 })
-watch(open, (isOpen) => {
-  if (!isOpen) setTimeout(reset, 300)
+// De lade is alleen voor mobiel: bij desktopbreedte (zelfde breakpoint als de header) gaat hij dicht.
+const isDesktop = useMediaQuery('(min-width: 768px)')
+watch(isDesktop, (desktop) => {
+  if (desktop) open.value = false
 })
+
+// Na het sluiten terug naar niveau 1, maar pas na de sluitanimatie en nooit in een heropende lade.
+let resetTimer: ReturnType<typeof setTimeout> | undefined
+watch(open, (isOpen) => {
+  clearTimeout(resetTimer)
+  if (!isOpen) resetTimer = setTimeout(reset, 300)
+})
+onBeforeUnmount(() => clearTimeout(resetTimer))
 </script>
 
 <template>

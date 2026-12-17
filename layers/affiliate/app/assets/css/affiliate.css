@@ -144,14 +144,6 @@
 .drawer-in-right { animation: drawer-in-right 0.22s cubic-bezier(0.23, 1, 0.32, 1); }
 .drawer-in-left { animation: drawer-in-left 0.22s cubic-bezier(0.23, 1, 0.32, 1); }
 
-/* Megamenu: opent iets rustiger dan het sluit. Beweging van maximaal 6px, vanaf de bovenrand. */
-.menu-enter-active { transition: opacity 0.18s cubic-bezier(0.23, 1, 0.32, 1), transform 0.18s cubic-bezier(0.23, 1, 0.32, 1); }
-.menu-leave-active { transition: opacity 0.1s cubic-bezier(0.23, 1, 0.32, 1), transform 0.1s cubic-bezier(0.23, 1, 0.32, 1); }
-.menu-enter-from, .menu-leave-to { opacity: 0; transform: translateY(-6px) scale(0.99); }
-.fade-enter-active { transition: opacity 0.18s ease-out; }
-.fade-leave-active { transition: opacity 0.1s ease-out; }
-.fade-enter-from, .fade-leave-to { opacity: 0; }
-
 /*
  * Verminderde beweging: gentler, niet nul. Kleur- en opacity-overgangen blijven (die helpen begrijpen
  * wat er verandert), beweging verdwijnt: geen schuiven, schalen of draaien en geen smooth scroll.
@@ -161,11 +153,10 @@
 @media (prefers-reduced-motion: reduce) {
   * {
     scroll-behavior: auto !important;
-    transition-property: color, background-color, border-color, opacity, box-shadow !important;
+    transition-property: color, background-color, border-color, opacity, box-shadow, visibility !important;
   }
   *:active { scale: none !important; }
   *:hover { translate: none !important; }
-  .menu-enter-from, .menu-leave-to { transform: none; }
   [data-slot='drawer-content'][data-state='open'],
   .drawer-in-right,
   .drawer-in-left { animation: motion-fade 0.15s ease-out; }

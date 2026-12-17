@@ -21,6 +21,9 @@ const panel = ref<HTMLElement>()
 const instant = ref(false)
 let hoverTimer: ReturnType<typeof setTimeout> | undefined
 
+// Opent iets rustiger dan het sluit; met het toetsenbord helemaal zonder animatie.
+const speed = computed(() => instant.value ? 'duration-0' : open.value ? 'duration-[180ms]' : 'duration-100')
+
 const sectionActive = computed(() => props.navigation.sections.some(s => route.path.startsWith(s.to)))
 
 // Klik of toets: vastzetten en de focus naar het eerste item.
@@ -59,14 +62,14 @@ function onHoverEnter(e: PointerEvent) {
   clearTimeout(hoverTimer)
   if (open.value) return
   instant.value = false
-  hoverTimer = setTimeout(() => { open.value = true }, 70)
+  hoverTimer = setTimeout(() => { open.value = true }, 80)
 }
 
 function onHoverLeave(e: PointerEvent) {
   if (e.pointerType !== 'mouse') return
   clearTimeout(hoverTimer)
   if (!open.value || pinned.value) return
-  hoverTimer = setTimeout(() => { open.value = false }, 180)
+  hoverTimer = setTimeout(() => { open.value = false }, 220)
 }
 
 function onFocusOut(e: FocusEvent) {
@@ -114,14 +117,15 @@ watch(() => route.fullPath, () => close())
         </NuxtLink>
 
         <nav :aria-label="'Hoofdmenu'" class="hidden items-center gap-1 text-base md:flex">
-          <!-- De ::after is een onzichtbare brug naar het paneel, zodat hover niet wegvalt in de ruimte ertussen. -->
+          <!-- Alleen als het menu open is, wordt het raakvlak groter: ::before vangt een trillende hand op bij de rand
+               van de knop, ::after is een onzichtbare brug naar het paneel. Dicht zijn ze er niet, anders opent hover te vroeg. -->
           <button
             ref="trigger"
             type="button"
             aria-controls="megamenu"
             :aria-expanded="open"
-            class="relative inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-pill px-3.5 font-semibold transition-[color,background-color,transform] duration-150 ease-snappy after:absolute after:inset-x-0 after:top-full after:h-6 after:content-[''] active:scale-[0.97]"
-            :class="open ? 'bg-primary text-primary-foreground' : sectionActive ? 'bg-secondary text-primary' : 'hover:bg-secondary'"
+            class="relative inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-pill px-3.5 font-semibold transition-[color,background-color,transform] duration-150 ease-snappy active:scale-[0.97]"
+            :class="open ? `bg-primary text-primary-foreground before:absolute before:-inset-x-3 before:-top-2 before:bottom-0 before:content-[''] after:absolute after:inset-x-0 after:top-full after:h-6 after:content-['']` : sectionActive ? 'bg-secondary text-primary' : 'hover:bg-secondary'"
             @click="onTriggerClick"
             @focusout="onFocusOut"
             @pointerenter="onHoverEnter"
@@ -155,11 +159,25 @@ watch(() => route.fullPath, () => close())
 
     <!-- Megamenu (desktop): een overlay met scrim; geopend met klik of toets, niet alleen met hover -->
     <div class="hidden md:block">
-      <Transition name="fade" :css="!instant">
-        <div v-show="open" aria-hidden="true" class="fixed inset-0 z-0 bg-foreground/50" />
-      </Transition>
-      <Transition name="menu" :css="!instant">
-      <div v-show="open" class="absolute inset-x-0 top-full z-10 origin-top" @pointerenter="onHoverEnter" @pointerleave="onHoverLeave">
+      <div
+        aria-hidden="true"
+        class="fixed inset-0 z-0 bg-foreground/50 transition-opacity ease-out"
+        :class="[open ? 'visible opacity-100' : 'invisible opacity-0', speed]"
+      />
+      <!-- Gewone CSS-overgangen (geen Vue <Transition>): als de muis terugkeert tijdens het sluiten draait de animatie
+           vanaf de huidige stand om, in plaats van opnieuw bij nul te beginnen. visibility houdt het paneel uit de tabvolgorde. -->
+      <div
+        class="absolute inset-x-0 top-full z-10 origin-top transition-[opacity,translate,scale,visibility] ease-snappy"
+        :class="[
+          open
+            ? 'visible translate-y-0 scale-100 opacity-100'
+            : 'invisible -translate-y-1.5 scale-[0.99] opacity-0',
+          speed,
+          'motion-reduce:translate-y-0 motion-reduce:scale-100',
+        ]"
+        @pointerenter="onHoverEnter"
+        @pointerleave="onHoverLeave"
+      >
         <div class="mx-auto max-w-[1200px] px-8 pt-3 pb-2">
           <div
             id="megamenu"
@@ -226,7 +244,6 @@ watch(() => route.fullPath, () => close())
           </div>
         </div>
       </div>
-      </Transition>
     </div>
   </div>
 </template>

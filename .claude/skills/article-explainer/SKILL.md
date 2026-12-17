@@ -37,6 +37,8 @@ Richtlijn 800 tot 1800 woorden. Kort mag; opvullen niet.
 
 Standaard geen. Een kaart mag als het product echt nodig is om de stap uit te voeren (bijvoorbeeld een theeglas bij "muntthee zetten"). Dan eerst `::affiliate-notice`, en een kaart bij "Wat heb je nodig?". Verse munt, kruiden uit eigen tuin en recepten zonder EAN: alleen tekst, geen kaart, geen link. Verwijs liever naar de passende `best-of` of koopgids dan meerdere kaarten in een uitlegartikel te zetten.
 
+Blokken (zie `affiliate-content-rules` 4c): `::short-answer{size="lg"}` voor het antwoord in twee zinnen, `::chip-list` bij "wat heb je nodig", `::steps` om de stappen (H3 per stap), `::related-link` naar de koopgids of beste lijst. Voorbeeld: `content/muntthee/verse-muntthee-zetten.md`.
+
 ## Eigen bijdrage, voorbeelden
 
 - Een tijd- en temperatuurtabel met bron.

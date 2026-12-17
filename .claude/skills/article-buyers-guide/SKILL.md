@@ -35,6 +35,8 @@ Richtlijn 1000 tot 1500 woorden bij een smal onderwerp, 1500 tot 2200 bij een br
 10. **Gezondheid** alleen als het onderwerp erom vraagt (`::health-note`).
 11. **Veelgestelde vragen**: 4 tot 6, over randgevallen die de criteria niet dekken.
 
+Blokken (zie `affiliate-content-rules` 4c): `::key-points` voor de vijf punten bovenaan, `::callout{type="tip" title="Check voor je koopt"}` voor een korte checklist. Voorbeeld: `content/muntthee/muntthee-kopen.md`.
+
 ## Eigen bijdrage, voorbeelden
 
 - Een checklist of keuzehulp die de top-10 niet heeft.

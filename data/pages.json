@@ -37,7 +37,7 @@
     "health": false,
     "commercialFit": "medium",
     "priority": "medium",
-    "status": "planned",
+    "status": "pr-open",
     "plannedWeek": "2027-01-25",
     "replacesExample": "content/muntthee/verse-muntthee-zetten.md",
     "ownContribution": "Verse munt specifiek: hoeveel takjes per glas, kneuzen of niet, en waar je de munt vandaan haalt (plant of supermarkt).",

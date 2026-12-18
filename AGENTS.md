@@ -114,8 +114,8 @@ Vier **voorbeeldartikelen** met placeholders (frontmatter `example: true`, met e
 
 Nog niet gebouwd (volgende PR's, klein en apart):
 
-1. bol Catalog API bij build: productdata per EAN ophalen en cachen. Eerst de API-voorwaarden (art. 3.7, opslaan van data) nalopen. Er zijn nog geen API-gegevens in `.env`.
-2. De planner is gebouwd (skill `content-planner`, `scripts/plan-issues.mjs`). Nog te doen: de schedule zelf aanmaken, met akkoord van Stijn, en de bron van de EAN's (zonder bol Catalog API blijven beste-lijsten geblokkeerd).
+1. bol Catalog API bij build: gebouwd (zie Techniek-notities), maar nog niet tegen de echte API geprobeerd zolang `NUXT_BOL_CLIENT_ID` en `NUXT_BOL_CLIENT_SECRET` niet in de omgeving staan. Daarna: eerste echte run controleren (prijsveld en voorraad), en de API-voorwaarden over opslaan en afbeeldingen lezen (de pagina's met de voorwaarden zijn voor Claude niet op te halen; Stijn leest ze).
+2. De planner is gebouwd (skill `content-planner`, `scripts/plan-issues.mjs`). Nog te doen: de schedule zelf aanmaken, met akkoord van Stijn, en de bron van de EAN's (kandidaat-EAN's komen uit `node --env-file=.env scripts/bol-lookup.mjs --search "…"`, zodra de bol-gegevens er zijn).
 3. Checker: de rubric staat in `affiliate-content-rules`; de vaste controles (gates) nog als script bouwen.
 4. Eigen bol-subsitecode (1572156) in `NUXT_PUBLIC_BOL_SITE_CODE` zetten in Vercel en het partnerlinkformaat controleren in het partnerdashboard.
 5. Paginering van overzichten, pas als een lijst boven ongeveer 24 artikelen komt. Eerst lange lijsten opsplitsen in onderwerpen. Dan statische pad-URL's (`/beste/pagina/2/`, geen `?pagina=`): pagina 2 en verder met eigen canonical, zonder noindex, niet in de sitemap, intro alleen op pagina 1.
@@ -129,6 +129,7 @@ Techniek-notities:
 - Nuxt zet de Vite-root op `app/`. De layer geeft Tailwind daarom met `@source` in `affiliate.css` aan dat hij zijn eigen componenten moet scannen. Zonder die regel ontbreken alle klassen uit de layer.
 - MDC-componenten voor artikelen staan in `components/content/` (ook in de layer). Alleen daar vindt `::naam` ze via Nuxt Content.
 - Omgevingsvariabelen heten `NUXT_BOL_CLIENT_ID`, `NUXT_BOL_CLIENT_SECRET` en `NUXT_PUBLIC_BOL_SITE_CODE` (zie `.env.example`). Zonder subsitecode wijst de kaart naar een gewone bol-zoekpagina op EAN, zonder tracking.
+- bol Catalog API: `layers/affiliate/server/utils/bol-catalog.ts` (token cachen, `GET /products/{ean}` met naam, foto en aanbod; maximaal 2 aanroepen tegelijk, herhaling bij 429, één aanroep per EAN per build). De route `server/api/bol/[ean].get.ts` wordt bij de prerender aangeroepen door `useBolProduct`; de data komt in de payload van de pagina, de browser belt bol niet. Er wordt niets in de repo of op schijf opgeslagen; de afbeelding is de bol-URL. Zonder gegevens of bij een 404 toont de kaart placeholders; bij andere fouten faalt de build, zodat de vorige versie blijft staan in plaats van een verkeerde prijs. `scripts/bol-lookup.mjs` zoekt EAN's en controleert productdata vanaf de opdrachtregel.
 - Het formaat van de partnerlink (`bolAffiliateUrl` in `app/utils/bol.ts`) is nog niet tegen het partnerdashboard gecontroleerd.
 - Blokhaken in Markdown: MDC leest `[tekst]` als syntax en laat de haken weg. Schrijf een placeholder in de tekst als `\[prijs\]`. In attributen (`::health-note{source="[bron]"}`) en in de frontmatter hoeft dat niet.
 - Geef een MDC-component nooit de naam van een HTML-element: `::summary` werd een `<summary>` (daarom heet het blok `::short-answer`).

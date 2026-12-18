@@ -23,7 +23,7 @@ if (!valid) {
   console.error(`[bol-card] Ongeldige EAN "${props.ean}": de kaart wordt niet getoond.`)
 }
 
-const product = useBolProduct(props.ean)
+const product = await useBolProduct(props.ean)
 const href = bolAffiliateUrl({
   ean: props.ean,
   siteCode: config.public.bolSiteCode,

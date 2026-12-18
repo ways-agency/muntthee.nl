@@ -37,6 +37,8 @@ export interface NavFeatured {
   description: string
   /** Korte tekst in het gekleurde vlak, bijvoorbeeld "Top 7". */
   mark: string
+  /** Paginatype van het uitgelichte artikel: bepaalt de kleur van het vlak. Zonder type: groen. */
+  type?: ArticleType
 }
 
 export interface SiteNavigation {
@@ -47,6 +49,8 @@ export interface SiteNavigation {
   /** Label van de kolom met de directe links in het megamenu. */
   directLabel: string
   megaMenuLabel: string
+  /** Zoekknop in de balk (icoon) en in de mobiele kop. */
+  search?: NavLink
   /** Strook onderaan het megamenu. */
   megaMenuFooter?: { question: string, linkLabel: string, to: string, note: string }
 }

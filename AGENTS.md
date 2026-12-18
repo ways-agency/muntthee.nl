@@ -16,8 +16,8 @@ De mens (Stijn) is eindredacteur: elke wijziging gaat via een PR die hij merget.
 - Site: Nuxt 4 met Nuxt Content, volledig statisch (prerender). Geen Nuxt UI: **shadcn-vue** met Tailwind 4 en ons eigen thema.
 - Affiliate: alleen bol.com. Eigen subsitecode aanvragen zodra er 6–10 goede pagina's staan. Subsitecode 1489097 (van een andere site) is alleen voor een niet-publieke testomgeving. Zie `.env.example`.
 - Productkaarten: prijs en voorraad worden bij de build opgehaald en elke dag via een schedule opnieuw gebouwd. De kaart toont "Prijs en voorraad per [datum]" en de knop "Actuele prijs bij bol". Prijzen in lopende tekst vermijden.
-- Scope: muntthee als kern, accessoires eromheen. URL-structuur: `/muntthee/` (kern), `/accessoires/`, `/beste/`, `/vergelijk/`. Geen losse `/reviews/`.
-- Reviews: eerlijk "op basis van onderzoek" (specificaties en ervaringen van kopers). Nooit "getest" of "geproefd" zolang dat niet echt gebeurd is. Pagina "Hoe wij werken" legt methode, AI-inzet en eindredactie uit.
+- Scope: muntthee als kern, accessoires eromheen. URL-structuur: `/muntthee/` (kern), `/accessoires/`, `/beste/`, `/vergelijk/`, met onderwerpen als `/muntthee/soorten-munt/`. Overzichten: `/koopgidsen/` (alle koopgidsen, waar ze ook staan) en `/zoeken/`. Vaste pagina: `/over-ons/`. Geen losse `/reviews/`. Alle interne links eindigen op een slash.
+- Reviews: eerlijk "op basis van onderzoek" (specificaties en ervaringen van kopers). Nooit "getest" of "geproefd" zolang dat niet echt gebeurd is. Pagina "Over ons" is kort: "wij" en "de redactie", geen persoonsnamen, geen verzonnen auteur, geen AI-blok (Stijn, 17 dec). Ze legt uit hoe we kiezen (`#hoe-we-kiezen`) en hoe we verdienen (`#geld-verdienen`).
 - Gezondheid: alleen met bron en vaste disclaimer, nooit genezing, nooit "helpt tegen". Harde regels staan in `.claude/skills/affiliate-content-rules/`.
 - Keyworddata: DataForSEO. Search Console zodra de site live is. Geen Ahrefs of Semrush.
 - Poort voor content is **toegevoegde waarde per pagina** (veld `ownContribution`), niet "AI of niet". Elke site krijgt eigen teksten; nooit dezelfde artikelen over meerdere sites hergebruiken.
@@ -28,17 +28,23 @@ De mens (Stijn) is eindredacteur: elke wijziging gaat via een PR die hij merget.
 ## Mappen
 
 ```
-app/                      Site-specifiek: pagina's, layouts, data/navigation.ts (menu, footer), site.css (3 kleuren + 2 fonts), app.config.ts (teksten vaste blokken)
+app/                      Site-specifiek: pagina's, layouts, error.vue (404), data/navigation.ts (menu, footer), data/categories.ts (teksten categoriepagina's), site.css (3 kleuren + 2 fonts), app.config.ts (teksten vaste blokken)
+  pages/[...slug].vue     Eén route voor artikelen, rubrieken en onderwerpen (artikel eerst, dan navigatie, anders 404)
 content/                  Artikelen (Markdown/MDC): muntthee/, accessoires/, beste/, vergelijk/
 layers/affiliate/         GENERIEK deel, auto-registered Nuxt layer (gaat mee naar site 2)
-  nuxt.config.ts          modules, Tailwind, shadcn, runtimeConfig
+  nuxt.config.ts          modules, Tailwind, shadcn, runtimeConfig, leestijd-hook, rehype-plugin voor tabellen
   content-schema.ts       frontmatter van artikelen (zod)
+  build/                  draait bij de build: leestijd, tabellen (rijkoppen en data-label voor mobiel)
+  server/routes/          search-index.json, bij de build gemaakt voor de zoekpagina
   app/assets/css/affiliate.css   thema-mapping naar shadcn-variabelen
   app/lib/utils.ts        cn()
   app/components/ui/      shadcn-vue componenten (Button, Badge; meer zodra ze nodig zijn)
-  app/components/         SiteHeader (megamenu + MobileMenu), SiteFooter, ProductCard, TypeBadge
-  app/components/content/ MDC-componenten voor artikelen: BolCard, AffiliateNotice, HowWeAssess, HealthNote, Callout
-  app/types/, app/utils/  Navigatie- en producttypes, EAN-controle, bol-link, prijs- en datumopmaak
+  app/components/         SiteHeader (megamenu + MobileMenu), SiteFooter, ProductCard, TypeBadge, ArticleLayout, ArticleToc,
+                          ArticleCard (ArtikelKaart), ArticleListPage (categorie en overzicht), Breadcrumbs, ChipLink, SearchField
+  app/components/content/ MDC-componenten voor artikelen: BolCard, AffiliateNotice, HowWeAssess, HealthNote, Callout,
+                          ShortAnswer, KeyPoints, Steps, ChipList, RelatedLink, OptionCards/OptionCard
+  app/composables/        useArticles (alle artikelen zonder tekst, gedeeld), withArticles (menu aanvullen uit content)
+  app/types/, app/utils/  Navigatie-, artikel- en producttypes, paginatype-config, inhoudsopgave, zoeken, EAN-controle, bol-link, opmaak
   app/app.config.ts       Standaardteksten van de vaste blokken (site overschrijft ze)
 public/                   statische bestanden
 server/                   alleen site-specifieke server-code, voorlopig leeg
@@ -96,16 +102,18 @@ Node 22 of nieuwer. Kopieer `.env.example` naar `.env` voor de bol-gegevens.
 
 ## Status en volgende stappen
 
-Gedaan: schone Nuxt 4-basis, layer, thema, frontmatter-schema, regels en templates, en de basiscomponenten (header met megamenu en mobiele lade, footer, productkaart `::bol-card`, `::affiliate-notice`, `::how-we-assess`, `::health-note`, `::callout`, TypeBadge). Alle componenten staan op de testpagina `/componenten` (noindex, niet in de sitemap; verwijderen of afschermen voor livegang).
+Gedaan: schone Nuxt 4-basis, layer, thema, frontmatter-schema, regels en templates, de basiscomponenten (header met megamenu en mobiele lade, footer, productkaart `::bol-card`, `::affiliate-notice`, `::how-we-assess`, `::health-note`, `::callout`, TypeBadge) en alle pagina's uit het design: homepage, rubrieken en onderwerpen, overzichten (beste lijsten, vergelijkingen, koopgidsen), de artikelpagina voor alle vier de typen met inhoudsopgave, Over ons, zoeken (met en zonder resultaat) en 404. Het megamenu toont het artikel met `featured: true` (anders Over ons); het mobiele menu krijgt per onderwerp de artikelen uit de content. De testpagina `/componenten` (noindex, niet in de sitemap) verwijderen of afschermen voor livegang.
+
+Vier **voorbeeldartikelen** met placeholders (frontmatter `example: true`, met een gele melding bovenaan): `content/beste/beste-muntthee.md`, `content/vergelijk/losse-munt-of-builtjes.md`, `content/muntthee/muntthee-kopen.md`, `content/muntthee/verse-muntthee-zetten.md`. Ze gebruiken nep-EAN's (`0000000000017` enz.). Verwijderen of vervangen voor livegang; daarna ook de paden in `app/data/categories.ts` (`featured`, `cta`) nalopen.
 
 Nog niet gebouwd (volgende PR's, klein en apart):
 
-1. Pagina's: homepage, categoriepagina's, artikelpagina met de catch-all route naar de collectie `articles`, ArtikelKaart, zoeken (de zoekknop staat bewust nog niet in het menu), "Over ons". Het menu linkt al naar pagina's die nog niet bestaan; `nitro.prerender.ignore` in `nuxt.config.ts` laat de build daarom slagen. Haal een regel weg zodra de pagina er is.
-2. bol Catalog API bij build: productdata per EAN ophalen en cachen. Eerst de API-voorwaarden (art. 3.7, opslaan van data) nalopen.
-3. Pagina "Hoe wij werken" en een vaste pagina over affiliate-vermelding.
-4. Keyword-analyse (DataForSEO), clusters en de planner-schedule.
-5. Checker: de rubric staat in `affiliate-content-rules`; de vaste controles (gates) nog als script bouwen.
-6. Aanvragen van een eigen bol-subsitecode, als er genoeg goede pagina's staan.
+1. bol Catalog API bij build: productdata per EAN ophalen en cachen. Eerst de API-voorwaarden (art. 3.7, opslaan van data) nalopen. Er zijn nog geen API-gegevens in `.env`.
+2. Keyword-analyse (DataForSEO), clusters en de planner-schedule.
+3. Checker: de rubric staat in `affiliate-content-rules`; de vaste controles (gates) nog als script bouwen.
+4. Aanvragen van een eigen bol-subsitecode, als er genoeg goede pagina's staan.
+5. Paginering van overzichten, pas als een lijst boven ongeveer 24 artikelen komt. Eerst lange lijsten opsplitsen in onderwerpen. Dan statische pad-URL's (`/beste/pagina/2/`, geen `?pagina=`): pagina 2 en verder met eigen canonical, zonder noindex, niet in de sitemap, intro alleen op pagina 1.
+6. Redactieteksten buiten de artikelen (Over ons, intro's van rubrieken in `app/data/categories.ts`) eventueel naar een collectie `pages` in `content/pages/`, zodat ze zonder Vue te wijzigen zijn. Pas doen als die teksten vaak veranderen. Homepage en overzichten blijven in code: ze bestaan vooral uit lijsten uit de artikelen, en `content/` is het terrein van de writer (één streng schema, getoetst door de checker).
 
 Techniek-notities:
 
@@ -114,5 +122,10 @@ Techniek-notities:
 - MDC-componenten voor artikelen staan in `components/content/` (ook in de layer). Alleen daar vindt `::naam` ze via Nuxt Content.
 - Omgevingsvariabelen heten `NUXT_BOL_CLIENT_ID`, `NUXT_BOL_CLIENT_SECRET` en `NUXT_PUBLIC_BOL_SITE_CODE` (zie `.env.example`). Zonder subsitecode wijst de kaart naar een gewone bol-zoekpagina op EAN, zonder tracking.
 - Het formaat van de partnerlink (`bolAffiliateUrl` in `app/utils/bol.ts`) is nog niet tegen het partnerdashboard gecontroleerd.
+- Blokhaken in Markdown: MDC leest `[tekst]` als syntax en laat de haken weg. Schrijf een placeholder in de tekst als `\[prijs\]`. In attributen (`::health-note{source="[bron]"}`) en in de frontmatter hoeft dat niet.
+- Geef een MDC-component nooit de naam van een HTML-element: `::summary` werd een `<summary>` (daarom heet het blok `::short-answer`).
+- Een artikel hoort bij een rubriek via zijn map, of via `category` in de frontmatter (pad van een rubriek of onderwerp uit de navigatie). Een artikel mag niet hetzelfde pad hebben als een onderwerp (`/muntthee/verse-munt-zetten/` is een onderwerp; het artikel heet daarom `verse-muntthee-zetten`).
+- De inhoudsopgave komt uit de tekst zelf: alle h2's plus de blokken met een eigen kop (`::how-we-assess`, `::health-note`, zie `tocBlocks`).
+- Zoeken is statisch: `/search-index.json` wordt bij de build gemaakt en de zoekpagina zoekt in de browser. Zonder zoekopdracht toont `/zoeken/` alle artikelen (ook de bestemming van "Alle artikelen" op de homepage).
 
 Open punten: budget bevestigen, categorie-indeling commissie controleren bij bol, bol API-voorwaarden art. 3.7.

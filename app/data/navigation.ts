@@ -1,8 +1,9 @@
-import type { FooterColumn, SiteFooterData, SiteNavigation } from '#layers/affiliate/app/types/navigation'
+import type { FooterColumn, NavFeatured, SiteFooterData, SiteNavigation } from '#layers/affiliate/app/types/navigation'
 
 // Navigatie van muntthee.nl. Onderwerpen in het menu zijn categorieën, geen losse artikelen,
-// zodat het menu vanaf dag één vol is. Pagina's onder een onderwerp (`articles`) komen
-// erbij zodra er artikelen zijn; het mobiele menu toont dan automatisch een derde niveau.
+// zodat het menu vanaf dag één vol is. Pagina's onder een onderwerp (`articles`) en het uitgelichte
+// artikel vult de layout aan uit de content (frontmatter `category` en `featured`); het mobiele menu
+// toont dan automatisch een derde niveau.
 export const navigation: SiteNavigation = {
   megaMenuLabel: 'Ontdek',
   directLabel: 'Kiezen en vergelijken',
@@ -36,12 +37,13 @@ export const navigation: SiteNavigation = {
   direct: [
     { label: 'Beste lijsten', to: '/beste/', description: 'Een kort antwoord, daarna waarom.' },
     { label: 'Vergelijken', to: '/vergelijk/', description: 'Twee opties naast elkaar.' },
-    { label: 'Koopgidsen', to: '/muntthee/koopgidsen/', description: 'Waar je op let voordat je koopt.' },
+    { label: 'Koopgidsen', to: '/koopgidsen/', description: 'Waar je op let voordat je koopt.' },
   ],
+  search: { label: 'Zoeken', to: '/zoeken/' },
   megaMenuFooter: {
     question: 'Nieuw hier?',
     linkLabel: 'Lees hoe we kiezen',
-    to: '/hoe-wij-werken/',
+    to: '/over-ons/#hoe-we-kiezen',
     note: 'Op basis van onderzoek, geen eigen proeven.',
   },
 }
@@ -49,7 +51,7 @@ export const navigation: SiteNavigation = {
 export const notice = {
   text: 'Wij verdienen een kleine commissie als je via onze links bij bol koopt. Dat kost jou niets.',
   linkLabel: 'Hoe we verdienen',
-  to: '/affiliate/',
+  to: '/over-ons/#geld-verdienen',
 }
 
 const columns: FooterColumn[] = [
@@ -60,14 +62,15 @@ const columns: FooterColumn[] = [
       { label: 'Accessoires', to: '/accessoires/' },
       { label: 'Beste lijsten', to: '/beste/' },
       { label: 'Vergelijkingen', to: '/vergelijk/' },
-      { label: 'Koopgidsen', to: '/muntthee/koopgidsen/' },
+      { label: 'Koopgidsen', to: '/koopgidsen/' },
     ],
   },
   {
     title: 'Over de site',
     links: [
-      { label: 'Hoe wij werken', to: '/hoe-wij-werken/' },
-      { label: 'Affiliate en bol.com', to: '/affiliate/' },
+      { label: 'Over ons', to: '/over-ons/' },
+      { label: 'Hoe we verdienen', to: '/over-ons/#geld-verdienen' },
+      { label: 'Zoeken', to: '/zoeken/' },
       { label: 'Gezondheid en bronnen', to: '/muntthee/gezondheid-en-bronnen/' },
     ],
   },
@@ -78,4 +81,14 @@ export const footer: SiteFooterData = {
   columns,
   legalLeft: '© 2026 muntthee.nl. Prijzen en voorraad komen van bol.com en kunnen wijzigen.',
   legalRight: 'Geen medisch advies. Bij klachten: vraag je huisarts.',
+}
+
+// Uitgelicht in het megamenu als geen artikel `featured: true` heeft.
+export const featuredFallback: NavFeatured = {
+  label: 'Over ons',
+  to: '/over-ons/',
+  title: 'Hoe wij kiezen',
+  description: 'Op basis van onderzoek, met open kaarten over hoe we verdienen.',
+  mark: 'Wij',
+  type: 'explainer',
 }

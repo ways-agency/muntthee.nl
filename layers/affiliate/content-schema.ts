@@ -18,6 +18,20 @@ export const articleSchema = z.object({
   primaryKeyword: z.string(),
   cluster: z.string().optional(),
 
+  // Waar het artikel in het menu hoort: het pad van een rubriek of onderwerp uit de navigatie,
+  // bijvoorbeeld /muntthee/ of /accessoires/theepotten/. Zo komt een beste lijst in /beste/
+  // ook op de categoriepagina van zijn onderwerp terecht.
+  category: z.string().optional(),
+
+  // Uitgelicht in het megamenu en bovenaan de homepage. Zet dit bij hooguit één artikel.
+  featured: z.boolean().default(false),
+
+  // Voorbeeldartikel met placeholders: toont een duidelijke melding. Weghalen voor livegang.
+  example: z.boolean().default(false),
+
+  // Leestijd in minuten. Wordt bij de build berekend uit de tekst; niet zelf invullen.
+  readingTime: z.number().optional(),
+
   publishedAt: z.string(),
   updatedAt: z.string(),
 

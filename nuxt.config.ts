@@ -14,18 +14,12 @@ export default defineNuxtConfig({
   // Testpagina voor componenten: niet in de sitemap.
   sitemap: { exclude: ['/componenten'] },
 
-  // Pagina's waar het menu al naar linkt maar die nog niet bestaan. Haal een regel weg zodra de
-  // pagina er is: dan faalt de build weer op een kapotte link naar dat deel van de site.
-  nitro: {
-    prerender: {
-      ignore: ['/muntthee', '/accessoires', '/beste', '/vergelijk', '/hoe-wij-werken', '/affiliate'],
-    },
-  },
-
   // Niet live: niet laten indexeren tot we dat bewust aanzetten.
   site: {
     name: 'Muntthee.nl',
     url: 'https://muntthee.nl',
     indexable: false,
+    // Alle interne links eindigen op een slash (ook in de sitemap).
+    trailingSlash: true,
   },
 })

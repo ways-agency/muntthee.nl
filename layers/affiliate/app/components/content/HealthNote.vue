@@ -15,7 +15,7 @@ const checked = computed(() => formatDate(props.checkedAt))
 </script>
 
 <template>
-  <section class="my-8 rounded-md border bg-card px-5 py-5 sm:px-6">
+  <section id="over-gezondheid" class="my-8 scroll-mt-6 rounded-md border bg-card px-5 py-5 sm:px-6">
     <h2 class="mb-2 font-display text-2xl leading-tight">
       Over gezondheid
     </h2>

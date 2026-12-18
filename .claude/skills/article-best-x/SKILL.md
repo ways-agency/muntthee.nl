@@ -46,6 +46,8 @@ Richtlijn 1200 tot 1800 woorden bij een smal zoekwoord, 1800 tot 2500 bij een mi
 9. **Gezondheid** (alleen als het onderwerp erom vraagt, zie rules): `::health-note`.
 10. **Veelgestelde vragen** (H2): 4 tot 6, volgens de FAQ-regels.
 
+Blokken (zie `affiliate-content-rules` 4c): het korte antwoord is een gewone tabel; links in de tabel naar de H2 van elke keuze. Zet `category` op de rubriek of het onderwerp waar de lijst bij hoort. Voorbeeld: `content/beste/beste-muntthee.md`.
+
 ## Eigen bijdrage, voorbeelden
 
 - Vergelijkingstabel met criteria die de top-10 niet gebruikt (bijvoorbeeld inhoud in ml en hittebestendigheid naast elkaar).

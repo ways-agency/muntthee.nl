@@ -36,6 +36,8 @@ Richtlijn 1200 tot 2500 woorden. Nooit opvullen.
 11. **Gezondheid** alleen als het onderwerp erom vraagt (`::health-note`).
 12. **Veelgestelde vragen**: 4 tot 6.
 
+Blokken (zie `affiliate-content-rules` 4c): `::short-answer{columns}` voor de korte conclusie per optie, een gewone tabel voor de verschillen, `::option-cards` voor "voor wie past wat". Zet `category` op de rubriek of het onderwerp. Voorbeeld: `content/vergelijk/losse-munt-of-builtjes.md`.
+
 ## Eigen bijdrage, voorbeelden
 
 - Een keuzehulp in vragen ("Drink je vooral onderweg? Kies B").

@@ -78,6 +78,7 @@ Thee raakt aan gezondheid, en dat is een gevoelig onderwerp (YMYL). Er gelden EU
   ```
 
   Rang en label zijn onze keuze (kort, geen werkwoord: "Beste budget"). Naam, foto, specificaties, prijs en voorraad komen uit de bol-data; zolang die koppeling er niet is, toont de kaart placeholders in blokhaken. De prijs en voorraad zijn een momentopname per build: de kaart zet er de datum bij en de knop heet "Actuele prijs bij bol". Staat er een gezondheidsclaim op de kaart, dan is de PR fout.
+- Placeholders in de tekst schrijf je met backslashes: `\[prijs\]`, `\[Merk\]`. Zonder backslash leest MDC de blokhaken als syntax en verdwijnen ze. In attributen en frontmatter hoeft dat niet.
 - **Geen verzonnen feiten.** Prijs, voorraad, afmetingen, inhoud, materiaal en merknamen komen uit de productdata van bol. Ontbreekt iets, schrijf dan "de fabrikant geeft hier geen cijfer voor" of een placeholder in blokhaken: `[prijs]`, `[Merk]`, `[datum]`. Verzin nooit een getal om een sectie vollediger te laten lijken.
 - Prijzen in lopende tekst en tabellen alleen uit bol-data en altijd met datum ("per [datum]"). De prijs op de kaart is een momentopname; de knop leidt naar de actuele prijs.
 - Gebruik geen bol-reviewteksten of -foto's anders dan via de kaart. Wek nooit de indruk dat de site van bol is.
@@ -86,6 +87,19 @@ Thee raakt aan gezondheid, en dat is een gevoelig onderwerp (YMYL). Er gelden EU
 ## 4b. Tips en waarschuwingen
 
 Voor een korte tip of waarschuwing in de tekst: `::callout{type="tip"}` of `::callout{type="let-op"}` (optioneel `title="…"`), met gewone Markdown erin. Spaarzaam: hooguit een of twee per artikel. Gezondheidsinformatie hoort nooit in een callout maar in `::health-note`; een koopadvies ook niet.
+
+## 4c. Blokken voor de opbouw
+
+De artikelpagina zelf is voor alle typen gelijk (kop, inhoudsopgave uit de h2's, tekst). Wat per type anders oogt, schrijf je met deze blokken:
+
+- `::short-answer` het korte antwoord in een groen vlak; `{size="lg"}` voor "het antwoord in twee zinnen", `{columns}` voor twee opties naast elkaar (begin elke alinea met een vetgedrukte kop).
+- `::key-points` om een genummerde lijst: per punt een vetgedrukte kop en op de volgende regel de uitleg (koopgids: "wat je moet weten in 5 punten").
+- `::steps` om de h3's van een stappenplan: de nummers komen vanzelf.
+- `::chip-list` om een korte opsomming (bijvoorbeeld "wat heb je nodig").
+- `::related-link{to="/pad/" title="…" label="Koopgids"}` voor één opvallende interne link.
+- `::option-cards` met `:::option-card{title="Kies A als je…"}` voor "voor wie past wat".
+
+Tabellen zijn gewone Markdown-tabellen: de eerste kolom wordt de rijkop, en op mobiel stapelt de tabel als kaartjes per rij.
 
 ## 5. Claims
 
@@ -129,6 +143,8 @@ type: best-of            # best-of | comparison | buyers-guide | explainer
 intent: commercial       # informational | commercial | transactional | navigational (uit de SERP, niet geraden)
 primaryKeyword: beste theeglazen
 cluster: accessoires-glazen
+category: /accessoires/theeglazen/   # rubriek of onderwerp uit het menu; nodig voor artikelen in beste/ en vergelijk/
+featured: false          # true = uitgelicht in het megamenu en op de homepage (hooguit één artikel)
 publishedAt: '2026-12-17'
 updatedAt: '2026-12-17'
 ownContribution: Eigen vergelijkingstabel met inhoud, materiaal en hittebestendigheid per glas.

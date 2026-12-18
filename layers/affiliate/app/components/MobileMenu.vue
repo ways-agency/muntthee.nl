@@ -230,7 +230,7 @@ onBeforeUnmount(() => clearTimeout(resetTimer))
               :to="navigation.featured.to"
               class="mt-4 flex items-center gap-3.5 rounded-md border bg-card p-3"
             >
-              <span aria-hidden="true" class="flex size-[72px] shrink-0 items-end rounded-[14px] bg-badge-beste pb-2 pl-2.5 font-display text-[22px] leading-none font-semibold whitespace-nowrap text-badge-beste-foreground">{{ navigation.featured.mark }}</span>
+              <span aria-hidden="true" class="flex size-[72px] shrink-0 items-end rounded-[14px] pb-2 pl-2.5 font-display text-[22px] leading-none font-semibold whitespace-nowrap" :class="articleTypeConfig[navigation.featured.type ?? 'best-of'].cover">{{ navigation.featured.mark }}</span>
               <span class="flex min-w-0 flex-col gap-0.5">
                 <span class="text-sm font-semibold text-primary">{{ navigation.featured.label }}</span>
                 <span class="font-display text-lg leading-tight font-semibold">{{ navigation.featured.title }}</span>

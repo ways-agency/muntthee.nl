@@ -57,17 +57,21 @@ const volume = n => (n ?? 0).toLocaleString('nl-NL')
 const cell = s => String(s ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ')
 
 // Welke pagina's: gepland en aan de beurt (inclusief achterstand), of expliciet gekozen.
+const fatal = msg => { console.error(msg); process.exit(1) }
+if (flag('create') && flag('json')) fatal('--create en --json sluiten elkaar uit')
 const week = option('week') ?? defaultWeek()
+if (!/^\d{4}-\d{2}-\d{2}$/.test(week) || new Date(`${week}T00:00:00Z`).getUTCDay() !== 1) fatal(`--week moet een maandag zijn (JJJJ-MM-DD): ${week}`)
 const ids = option('ids')?.split(',')
 const priorityRank = { high: 0, medium: 1, low: 2 }
 const selected = ids
-  ? ids.map(id => byId(id) ?? (console.error(`Onbekende pagina: ${id}`), process.exit(1)))
+  ? ids.map(id => byId(id) ?? fatal(`Onbekende pagina: ${id}`))
   : pages
     .filter(p => p.status === 'planned' && p.plannedWeek && p.plannedWeek <= week)
     .sort((a, b) => a.plannedWeek.localeCompare(b.plannedWeek) || priorityRank[a.priority] - priorityRank[b.priority])
 
 const enrichFile = option('enrich')
 const enrich = enrichFile ? JSON.parse(readFileSync(enrichFile, 'utf8')) : {}
+for (const id of Object.keys(enrich)) if (!byId(id)) fatal(`Onbekende pagina in het enrich-bestand: ${id}`)
 
 // Interne links: cluster eerst (bestaande pagina's voor, dan grootste volume, maximaal 8), daarna dezelfde rubriek (maximaal 3).
 const linkTargets = p => {
@@ -215,9 +219,21 @@ const existingBriefs = () => {
   }
 }
 
+// Bij --create eerst kijken welke pagina's al een issue hebben (marker in de tekst): die krijgen geen tweede
+// en worden niet als geblokkeerd gemeld. Bleef de status in data/ achter, dan herstelt het script die.
+const create = flag('create')
+const existing = create ? existingBriefs() : new Map()
+let changed = false
 const ready = []
 const skipped = []
 for (const p of selected) {
+  if (existing.has(p.id)) {
+    console.log(`Overgeslagen, issue bestaat al (#${existing.get(p.id)}): ${p.id}`)
+    if (['idea', 'planned'].includes(p.status)) { p.status = 'issue-open'; p.issue = existing.get(p.id); changed = true }
+    continue
+  }
+  // Een pagina die verder is dan een issue (pr-open, merged, live) krijgt geen nieuw issue.
+  if (!['idea', 'planned'].includes(p.status)) { console.log(`Overgeslagen, status is ${p.status}: ${p.id}`); continue }
   const e = enrich[p.id]
   const problems = blockers(p, e)
   if (problems.length) skipped.push({ page: p, problems })
@@ -226,32 +242,30 @@ for (const p of selected) {
 
 if (flag('json')) {
   console.log(JSON.stringify({ week, ready, skipped: skipped.map(s => ({ id: s.page.id, problems: s.problems })) }, null, 2))
-} else if (!flag('create')) {
+} else if (!create) {
   console.log(`Planner, droge run voor week van ${week}: ${selected.length} pagina('s) aan de beurt, ${ready.length} klaar voor een issue.\n`)
   for (const b of ready) console.log(`${'='.repeat(72)}\n${b.title}\nlabels: ${b.labels.join(', ')}\n${'='.repeat(72)}\n${b.body}\n`)
   for (const s of skipped) console.log(`GEBLOKKEERD ${s.page.id}:\n${s.problems.map(x => `  - ${x}`).join('\n')}\n`)
 }
 
-if (flag('create')) {
-  const existing = existingBriefs()
-  for (const label of ['content-brief', 'type:best-of', 'type:comparison', 'type:buyers-guide', 'type:explainer', 'gezondheid']) {
-    try { gh(`repos/${repo}/labels`, { method: 'POST', body: { name: label, color: '5b8c6a' } }) } catch { /* bestaat al */ }
-  }
-  let changed = false
-  for (const b of ready) {
-    if (existing.has(b.id)) {
-      console.log(`Overgeslagen, issue bestaat al (#${existing.get(b.id)}): ${b.id}`)
-      const page = byId(b.id)
-      if (page.status === 'planned') { page.status = 'issue-open'; page.issue = existing.get(b.id); changed = true }
-      continue
+if (create) {
+  if (ready.length) {
+    for (const label of ['content-brief', 'type:best-of', 'type:comparison', 'type:buyers-guide', 'type:explainer', 'gezondheid']) {
+      try { gh(`repos/${repo}/labels`, { method: 'POST', body: { name: label, color: '5b8c6a' } }) } catch { /* bestaat al */ }
     }
-    const issue = gh(`repos/${repo}/issues`, { method: 'POST', body: { title: b.title, body: b.body, labels: b.labels } })
-    console.log(`#${issue.number} ${b.title} ${issue.html_url}`)
-    const page = byId(b.id)
-    page.status = 'issue-open'
-    page.issue = issue.number
-    changed = true
+  }
+  try {
+    for (const b of ready) {
+      const issue = gh(`repos/${repo}/issues`, { method: 'POST', body: { title: b.title, body: b.body, labels: b.labels } })
+      console.log(`#${issue.number} ${b.title} ${issue.html_url}`)
+      const page = byId(b.id)
+      page.status = 'issue-open'
+      page.issue = issue.number
+      changed = true
+    }
+  } finally {
+    // Ook bij een fout midden in de rij vastleggen wat al is aangemaakt.
+    if (changed) writeFileSync(new URL('data/pages.json', root), `${JSON.stringify(pages, null, 2)}\n`)
   }
   for (const s of skipped) console.log(`GEBLOKKEERD ${s.page.id}: ${s.problems.join('; ')}`)
-  if (changed) writeFileSync(new URL('data/pages.json', root), `${JSON.stringify(pages, null, 2)}\n`)
 }

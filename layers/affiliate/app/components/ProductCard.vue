@@ -120,7 +120,7 @@ const stock = computed(() => {
           </a>
         </Button>
         <span class="text-sm leading-snug text-muted-foreground @min-[441px]:order-last @min-[441px]:basis-full @min-[761px]:order-none @min-[761px]:basis-auto">
-          Prijs per {{ date }}. Affiliatelink.
+          Gegevens van bol.com, prijs per {{ date }}. Affiliatelink.
         </span>
       </div>
     </article>

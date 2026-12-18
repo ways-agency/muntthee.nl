@@ -41,7 +41,7 @@ const toc = computed(() => tocFromBody(props.article.body))
       <p class="text-lg text-muted-foreground md:text-xl">
         {{ article.description }}
       </p>
-      <p class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
+      <p class="flex flex-col gap-y-1.5 text-sm text-muted-foreground sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3 sm:gap-y-2 sm:[&>span]:after:ml-3 sm:[&>span]:after:text-muted-foreground/60 sm:[&>span]:after:content-['·'] sm:[&>span:last-child]:after:hidden">
         <span>{{ affiliate.byline }}</span>
         <span>Bijgewerkt <time :datetime="article.updatedAt">{{ formatDate(article.updatedAt) }}</time></span>
         <span v-if="article.readingTime">{{ article.readingTime }} min lezen</span>

@@ -1,6 +1,6 @@
 import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
-import { readingTime } from './build/reading-time'
+import { computeFields } from './build/computed-fields'
 import tableLabels from './build/table-labels'
 
 // Generiek deel voor affiliate-sites. Geen muntthee-specifieke waarden hierin:
@@ -32,10 +32,11 @@ export default defineNuxtConfig({
   },
 
   hooks: {
-    // Leestijd in minuten, voor de artikelkop en de artikelkaarten.
+    // Berekende velden uit de tekst: leestijd, aantal woorden, EAN's en interne links.
+    // Alleen afgeleide waarden; datums horen in de frontmatter (zie AGENTS.md).
     'content:file:afterParse'(ctx) {
       if (ctx.collection.name !== 'articles') return
-      ctx.content.readingTime = readingTime(ctx.content.body)
+      Object.assign(ctx.content, computeFields(ctx.content.body))
     },
   },
 

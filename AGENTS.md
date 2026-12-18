@@ -32,9 +32,9 @@ app/                      Site-specifiek: pagina's, layouts, error.vue (404), da
   pages/[...slug].vue     Eén route voor artikelen, rubrieken en onderwerpen (artikel eerst, dan navigatie, anders 404)
 content/                  Artikelen (Markdown/MDC): muntthee/, accessoires/, beste/, vergelijk/
 layers/affiliate/         GENERIEK deel, auto-registered Nuxt layer (gaat mee naar site 2)
-  nuxt.config.ts          modules, Tailwind, shadcn, runtimeConfig, leestijd-hook, rehype-plugin voor tabellen
+  nuxt.config.ts          modules, Tailwind, shadcn, runtimeConfig, hook voor berekende velden, rehype-plugin voor tabellen
   content-schema.ts       frontmatter van artikelen (zod)
-  build/                  draait bij de build: leestijd, tabellen (rijkoppen en data-label voor mobiel)
+  build/                  draait bij de build: berekende velden (computed-fields.ts), tabellen (rijkoppen en data-label voor mobiel)
   server/routes/          search-index.json, bij de build gemaakt voor de zoekpagina
   app/assets/css/affiliate.css   thema-mapping naar shadcn-variabelen
   app/lib/utils.ts        cn()
@@ -117,6 +117,7 @@ Nog niet gebouwd (volgende PR's, klein en apart):
 
 Techniek-notities:
 
+- Berekende velden: de hook `content:file:afterParse` (in `layers/affiliate/nuxt.config.ts`, logica in `build/computed-fields.ts`) vult uit de tekst `readingTime`, `wordCount`, `bolEans` (EAN's uit alle `::bol-card`-blokken) en `internalLinks` (interne `a`-links en `::related-link{to}`, zonder anker). Ze staan in het schema en worden dus opgeslagen en selecteerbaar met `queryCollection`. Nooit zelf invullen in de frontmatter. Bedoeld voor de prijs-ophaler, de checker (komt `bolEans` overeen met `products`? bestaan de `internalLinks`?) en gerelateerde artikelen. Alleen waarden die uit de tekst volgen: **datums horen in de frontmatter** (`publishedAt`, `updatedAt`, ingevuld in de PR door writer en onderhouds-checker). Een hook die een datum verzint (bestandstijd, `new Date()`) levert bij elke build en checkout een andere waarde. Transformers hebben we niet nodig (alleen voor eigen bestandsformaten).
 - De shadcn-vue CLI kan in de Claude-sandbox het register (shadcn-vue.com) niet bereiken. Button en Badge zijn handmatig overgenomen uit de `new-york-v4` bron op GitHub (`unovue/shadcn-vue`, `apps/v4/registry/new-york-v4/ui`), met relatieve imports en aanpassingen aan het design (pilvorm, 44px, tekst minimaal 14px). Doe dat voor nieuwe componenten ook zo, of draai de CLI lokaal.
 - Nuxt zet de Vite-root op `app/`. De layer geeft Tailwind daarom met `@source` in `affiliate.css` aan dat hij zijn eigen componenten moet scannen. Zonder die regel ontbreken alle klassen uit de layer.
 - MDC-componenten voor artikelen staan in `components/content/` (ook in de layer). Alleen daar vindt `::naam` ze via Nuxt Content.

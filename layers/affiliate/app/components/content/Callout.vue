@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CircleAlert, Lightbulb } from 'lucide-vue-next'
+import { CircleAlert, Lightbulb } from '@lucide/vue'
 /**
  * ::callout{type="tip"} of ::callout{type="let-op"} (en optioneel title="…").
  * Gezondheidsinformatie hoort NIET hier maar in ::health-note.

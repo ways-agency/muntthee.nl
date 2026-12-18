@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CircleAlert } from 'lucide-vue-next'
+import { CircleAlert } from '@lucide/vue'
 // Homepage, volgens het design: kop met plaat, vier paden, nieuwste artikelen, hoe we werken
 // en één keer de gezondheidsboodschap.
 useSeoMeta({

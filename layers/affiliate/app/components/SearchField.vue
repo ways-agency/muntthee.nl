@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Search } from 'lucide-vue-next'
+import { Search } from '@lucide/vue'
 /**
  * Zoekveld in pilvorm. Werkt ook zonder JavaScript: een gewoon formulier naar de zoekpagina (?q=…).
  * Met JavaScript blijft de bezoeker op de pagina en verandert alleen de zoekopdracht.

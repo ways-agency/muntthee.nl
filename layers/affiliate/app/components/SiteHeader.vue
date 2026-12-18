@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronDown, Search } from 'lucide-vue-next'
+import { ChevronDown, Search } from '@lucide/vue'
 import type { SiteNavigation } from '../types/navigation'
 
 /**

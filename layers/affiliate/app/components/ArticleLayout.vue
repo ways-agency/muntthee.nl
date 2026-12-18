@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Check, CircleAlert } from 'lucide-vue-next'
+import { Check, CircleAlert } from '@lucide/vue'
 import type { ArticleSummary } from '../types/article'
 import type { NavLink } from '../types/navigation'
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowUpRight, Coffee } from 'lucide-vue-next'
+import { ArrowUpRight, Coffee } from '@lucide/vue'
 import type { BolProduct } from '../types/product'
 
 /**

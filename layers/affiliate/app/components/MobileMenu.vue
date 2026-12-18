@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowRight, ChevronLeft, ChevronRight, Menu, X } from 'lucide-vue-next'
+import { ArrowRight, ChevronLeft, ChevronRight, Menu, X } from '@lucide/vue'
 import type { NavSection, NavTopic, SiteNavigation } from '../types/navigation'
 import { useMediaQuery } from '@vueuse/core'
 import {

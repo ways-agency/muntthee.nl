@@ -12,6 +12,7 @@ const links = [
   { label: 'Naar de homepage', to: '/' },
   { label: 'Beste lijsten', to: '/beste/' },
   { label: 'Muntthee', to: '/muntthee/' },
+  { label: 'Kruidenthee', to: '/kruidenthee/' },
   { label: 'Accessoires', to: '/accessoires/' },
 ]
 </script>

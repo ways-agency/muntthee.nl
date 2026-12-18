@@ -22,6 +22,18 @@ export const categories: Record<string, CategoryText> = {
       to: '/muntthee/muntthee-kopen/',
     },
   },
+  '/kruidenthee/': {
+    title: 'Alles over kruidenthee',
+    intro: 'Van kamille tot citroengras: welke kruidenthee er is, hoe je ze zet en waar je op let bij het kopen. Waar het over gezondheid gaat, noemen we de bron en geven we geen beloftes.',
+    listTitle: 'Alle artikelen over kruidenthee',
+    featured: [],
+    cta: {
+      title: 'Nog geen idee welke kruidenthee je wilt?',
+      text: 'Begin bij de koopgidsen. Daar staat waar je op let voordat je koopt, en hoe we dat weten.',
+      label: 'Bekijk de koopgidsen',
+      to: '/koopgidsen/',
+    },
+  },
   '/accessoires/': {
     title: 'Accessoires voor muntthee',
     intro: 'Van theepot tot muntplant: alles om een goede kop muntthee te zetten. Per onderdeel een duidelijke keuze, met uitleg waarom en voor wie niet.',

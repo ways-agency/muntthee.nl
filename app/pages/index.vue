@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CircleAlert } from '@lucide/vue'
+import { CircleAlertIcon } from '@lucide/vue'
 // Homepage, volgens het design: kop met plaat, vier paden, nieuwste artikelen, hoe we werken
 // en één keer de gezondheidsboodschap.
 useSeoMeta({
@@ -133,7 +133,7 @@ const promises = [
     <!-- Gezondheid: op de homepage één keer -->
     <section class="mx-auto max-w-[1200px] px-4 pt-6 pb-14 md:px-8 md:pb-20">
       <div class="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-md border bg-card px-6 py-6 md:px-7">
-        <CircleAlert aria-hidden="true" class="size-7 shrink-0 text-primary" :stroke-width="1.8" />
+        <CircleAlertIcon aria-hidden="true" class="size-7 shrink-0 text-primary" :stroke-width="1.8" />
         <p class="min-w-0 flex-[1_1_360px] text-base text-muted-foreground">
           <strong class="text-foreground">Over gezondheid.</strong>
           Als we over gezondheid schrijven, noemen we onze bronnen en beloven we nooit genezing. Dit is geen medisch advies. Heb je klachten, gebruik je medicijnen of ben je zwanger? Overleg dan met je huisarts of apotheker.

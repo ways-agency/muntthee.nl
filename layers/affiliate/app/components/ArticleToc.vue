@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronDown } from '@lucide/vue'
+import { ChevronDownIcon } from '@lucide/vue'
 import type { TocItem } from '../types/article'
 
 /**
@@ -60,7 +60,7 @@ onBeforeUnmount(() => {
   <details class="group w-full rounded-md border bg-card lg:hidden">
     <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 text-[13px] font-semibold tracking-[0.14em] text-primary uppercase [&::-webkit-details-marker]:hidden">
       {{ label ?? 'In dit artikel' }}
-      <ChevronDown aria-hidden="true" class="size-5 transition-transform duration-200 ease-snappy group-open:rotate-180" :stroke-width="2.2" />
+      <ChevronDownIcon aria-hidden="true" class="size-5 transition-transform duration-200 ease-snappy group-open:rotate-180" :stroke-width="2.2" />
     </summary>
     <nav :aria-label="label ?? 'In dit artikel'" class="border-t px-4 pt-2 pb-3">
       <ul>

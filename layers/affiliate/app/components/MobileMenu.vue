@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowRight, ChevronLeft, ChevronRight, Menu, X } from '@lucide/vue'
+import { ArrowRightIcon, ChevronLeftIcon, ChevronRightIcon, MenuIcon, XIcon } from '@lucide/vue'
 import type { NavSection, NavTopic, SiteNavigation } from '../types/navigation'
 import { useMediaQuery } from '@vueuse/core'
 import {
@@ -105,7 +105,7 @@ onBeforeUnmount(() => clearTimeout(resetTimer))
         type="button"
         class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-pill bg-primary pr-4 pl-3 font-semibold text-primary-foreground transition-transform duration-150 ease-snappy active:scale-[0.97]"
       >
-        <Menu aria-hidden="true" class="size-5" :stroke-width="2.2" />
+        <MenuIcon aria-hidden="true" class="size-5" :stroke-width="2.2" />
         Menu
       </button>
     </DialogTrigger>
@@ -135,7 +135,7 @@ onBeforeUnmount(() => clearTimeout(resetTimer))
             class="inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-pill border bg-card pr-3.5 pl-2 font-semibold transition-transform duration-150 ease-snappy active:scale-[0.97]"
             @click="goBack"
           >
-            <ChevronLeft aria-hidden="true" class="size-5" :stroke-width="2.2" />
+            <ChevronLeftIcon aria-hidden="true" class="size-5" :stroke-width="2.2" />
             {{ backLabel }}
           </button>
           <DialogClose as-child>
@@ -145,7 +145,7 @@ onBeforeUnmount(() => clearTimeout(resetTimer))
               aria-label="Menu sluiten"
               class="inline-flex size-11 cursor-pointer items-center justify-center rounded-pill border bg-card transition-transform duration-150 ease-snappy active:scale-[0.97]"
             >
-              <X aria-hidden="true" class="size-5" />
+              <XIcon aria-hidden="true" class="size-5" />
             </button>
           </DialogClose>
         </div>
@@ -164,7 +164,7 @@ onBeforeUnmount(() => clearTimeout(resetTimer))
               class="mb-2 flex min-h-[52px] items-center justify-between rounded-[16px] bg-secondary px-[18px] font-bold text-primary"
             >
               {{ lead.label }}
-              <ArrowRight aria-hidden="true" class="size-[18px]" :stroke-width="2.2" />
+              <ArrowRightIcon aria-hidden="true" class="size-[18px]" :stroke-width="2.2" />
             </NuxtLink>
 
             <!-- Niveau 1 -->
@@ -180,7 +180,7 @@ onBeforeUnmount(() => clearTimeout(resetTimer))
                   <span class="font-display text-2xl leading-tight font-semibold">{{ s.label }}</span>
                   <span v-if="s.description" class="text-sm leading-snug text-muted-foreground">{{ s.description }}</span>
                 </span>
-                <ChevronRight aria-hidden="true" class="size-[22px] shrink-0 text-primary" :stroke-width="2.2" />
+                <ChevronRightIcon aria-hidden="true" class="size-[22px] shrink-0 text-primary" :stroke-width="2.2" />
               </button>
               <NuxtLink
                 v-for="link in navigation.direct"
@@ -205,7 +205,7 @@ onBeforeUnmount(() => clearTimeout(resetTimer))
                   @click="goDeeper(sectionIndex!, i)"
                 >
                   {{ t.label }}
-                  <ChevronRight aria-hidden="true" class="size-[22px] shrink-0 text-primary" :stroke-width="2.2" />
+                  <ChevronRightIcon aria-hidden="true" class="size-[22px] shrink-0 text-primary" :stroke-width="2.2" />
                 </button>
                 <NuxtLink v-else :to="t.to" class="flex min-h-12 items-center border-t py-1 text-lg font-semibold transition-colors duration-100 first:border-t-0 active:bg-secondary/60">
                   {{ t.label }}

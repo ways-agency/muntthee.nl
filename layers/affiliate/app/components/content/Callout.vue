@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CircleAlert, Lightbulb } from '@lucide/vue'
+import { CircleAlertIcon, LightbulbIcon } from '@lucide/vue'
 /**
  * ::callout{type="tip"} of ::callout{type="let-op"} (en optioneel title="…").
  * Gezondheidsinformatie hoort NIET hier maar in ::health-note.
@@ -19,11 +19,11 @@ const heading = computed(() => props.title ?? (props.type === 'tip' ? 'Tip' : 'L
       ? 'border-primary-line bg-secondary'
       : 'border-badge-koopgids bg-badge-koopgids/40'"
   >
-    <Lightbulb
+    <LightbulbIcon
       v-if="type === 'tip'"
       aria-hidden="true" class="mt-0.5 size-6 shrink-0 text-primary" :stroke-width="1.8"
     />
-    <CircleAlert
+    <CircleAlertIcon
       v-else
       aria-hidden="true" class="mt-0.5 size-6 shrink-0 text-stock-out" :stroke-width="1.8"
     />

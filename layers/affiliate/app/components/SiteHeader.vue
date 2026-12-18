@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronDown, Search } from '@lucide/vue'
+import { ChevronDownIcon, SearchIcon } from '@lucide/vue'
 import type { SiteNavigation } from '../types/navigation'
 
 /**
@@ -126,7 +126,7 @@ watch(() => route.fullPath, () => close())
             @pointerleave="onHoverLeave"
           >
             Ontdek
-            <ChevronDown aria-hidden="true" class="size-4 transition-transform duration-200 ease-snappy" :class="open && 'rotate-180'" :stroke-width="2.2" />
+            <ChevronDownIcon aria-hidden="true" class="size-4 transition-transform duration-200 ease-snappy" :class="open && 'rotate-180'" :stroke-width="2.2" />
           </button>
           <NuxtLink
             v-for="link in navigation.direct"
@@ -144,7 +144,7 @@ watch(() => route.fullPath, () => close())
             active-class="!border-primary !text-primary"
             class="ml-2 inline-flex size-11 items-center justify-center rounded-pill border bg-card transition-[border-color,transform] duration-150 ease-snappy hover:border-primary active:scale-[0.97]"
           >
-            <Search aria-hidden="true" class="size-5" :stroke-width="1.8" />
+            <SearchIcon aria-hidden="true" class="size-5" :stroke-width="1.8" />
           </NuxtLink>
         </nav>
 
@@ -155,7 +155,7 @@ watch(() => route.fullPath, () => close())
             :aria-label="navigation.search.label"
             class="inline-flex size-11 items-center justify-center rounded-pill border bg-card transition-transform duration-150 ease-snappy active:scale-[0.97]"
           >
-            <Search aria-hidden="true" class="size-5" :stroke-width="1.8" />
+            <SearchIcon aria-hidden="true" class="size-5" :stroke-width="1.8" />
           </NuxtLink>
           <MobileMenu :name="name" :navigation="navigation">
             <template #logo>

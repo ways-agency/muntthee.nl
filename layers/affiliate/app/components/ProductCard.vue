@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowUpRight, Coffee } from '@lucide/vue'
+import { ArrowUpRightIcon, CoffeeIcon } from '@lucide/vue'
 import type { BolProduct } from '../types/product'
 
 /**
@@ -46,7 +46,7 @@ const stock = computed(() => {
           v-else
           class="flex aspect-square w-full flex-col items-center justify-center gap-2 rounded-[16px] border border-dashed border-primary-line bg-primary-soft p-3 text-center text-sm text-primary"
         >
-          <Coffee aria-hidden="true" class="size-10" :stroke-width="1.5" />
+          <CoffeeIcon aria-hidden="true" class="size-10" :stroke-width="1.5" />
           Productfoto via bol.com
         </div>
       </div>
@@ -116,7 +116,7 @@ const stock = computed(() => {
         >
           <a :href="href" rel="sponsored nofollow" target="_blank">
             Actuele prijs bij bol<span class="sr-only"> voor {{ name }} (opent in een nieuw tabblad)</span>
-            <ArrowUpRight aria-hidden="true" class="size-4" :stroke-width="2.2" />
+            <ArrowUpRightIcon aria-hidden="true" class="size-4" :stroke-width="2.2" />
           </a>
         </Button>
         <span class="text-sm leading-snug text-muted-foreground @min-[441px]:order-last @min-[441px]:basis-full @min-[761px]:order-none @min-[761px]:basis-auto">

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ChevronDownIcon, SearchIcon } from '@lucide/vue'
 import type { SiteNavigation } from '../types/navigation'
 
 /**
@@ -125,7 +126,7 @@ watch(() => route.fullPath, () => close())
             @pointerleave="onHoverLeave"
           >
             Ontdek
-            <svg aria-hidden="true" class="size-4 transition-transform duration-200 ease-snappy" :class="open && 'rotate-180'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+            <ChevronDownIcon aria-hidden="true" class="size-4 transition-transform duration-200 ease-snappy" :class="open && 'rotate-180'" :stroke-width="2.2" />
           </button>
           <NuxtLink
             v-for="link in navigation.direct"
@@ -143,7 +144,7 @@ watch(() => route.fullPath, () => close())
             active-class="!border-primary !text-primary"
             class="ml-2 inline-flex size-11 items-center justify-center rounded-pill border bg-card transition-[border-color,transform] duration-150 ease-snappy hover:border-primary active:scale-[0.97]"
           >
-            <svg aria-hidden="true" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
+            <SearchIcon aria-hidden="true" class="size-5" :stroke-width="1.8" />
           </NuxtLink>
         </nav>
 
@@ -154,7 +155,7 @@ watch(() => route.fullPath, () => close())
             :aria-label="navigation.search.label"
             class="inline-flex size-11 items-center justify-center rounded-pill border bg-card transition-transform duration-150 ease-snappy active:scale-[0.97]"
           >
-            <svg aria-hidden="true" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
+            <SearchIcon aria-hidden="true" class="size-5" :stroke-width="1.8" />
           </NuxtLink>
           <MobileMenu :name="name" :navigation="navigation">
             <template #logo>

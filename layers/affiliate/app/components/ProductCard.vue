@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ArrowUpRightIcon, CoffeeIcon } from '@lucide/vue'
 import type { BolProduct } from '../types/product'
 
 /**
@@ -45,7 +46,7 @@ const stock = computed(() => {
           v-else
           class="flex aspect-square w-full flex-col items-center justify-center gap-2 rounded-[16px] border border-dashed border-primary-line bg-primary-soft p-3 text-center text-sm text-primary"
         >
-          <svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6V9Z" /><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17" /><path d="M8 3c-1 1.2 1 2 0 3.2M12 3c-1 1.2 1 2 0 3.2" /></svg>
+          <CoffeeIcon aria-hidden="true" class="size-10" :stroke-width="1.5" />
           Productfoto via bol.com
         </div>
       </div>
@@ -115,7 +116,7 @@ const stock = computed(() => {
         >
           <a :href="href" rel="sponsored nofollow" target="_blank">
             Actuele prijs bij bol<span class="sr-only"> voor {{ name }} (opent in een nieuw tabblad)</span>
-            <svg aria-hidden="true" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8" /></svg>
+            <ArrowUpRightIcon aria-hidden="true" class="size-4" :stroke-width="2.2" />
           </a>
         </Button>
         <span class="text-sm leading-snug text-muted-foreground @min-[441px]:order-last @min-[441px]:basis-full @min-[761px]:order-none @min-[761px]:basis-auto">

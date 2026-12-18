@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { CheckIcon, CircleAlertIcon } from '@lucide/vue'
 import type { ArticleSummary } from '../types/article'
 import type { NavLink } from '../types/navigation'
 
@@ -26,7 +27,7 @@ const toc = computed(() => tocFromBody(props.article.body))
       role="note"
       class="mb-8 flex gap-3 rounded-md border-2 border-dashed border-badge-koopgids-foreground/40 bg-badge-koopgids/50 px-5 py-4 text-badge-koopgids-foreground"
     >
-      <svg aria-hidden="true" class="mt-0.5 size-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7.5v5.5M12 16.5v.01" /></svg>
+      <CircleAlertIcon aria-hidden="true" class="mt-0.5 size-6 shrink-0" :stroke-width="1.8" />
       <p>
         <strong>{{ affiliate.example.title }}</strong>
         {{ affiliate.example.text }}
@@ -46,7 +47,7 @@ const toc = computed(() => tocFromBody(props.article.body))
         <span>Bijgewerkt <time :datetime="article.updatedAt">{{ formatDate(article.updatedAt) }}</time></span>
         <span v-if="article.readingTime">{{ article.readingTime }} min lezen</span>
         <span class="inline-flex items-center gap-1.5 font-semibold text-primary">
-          <svg aria-hidden="true" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+          <CheckIcon aria-hidden="true" class="size-4" />
           {{ affiliate.researchLabel }}
         </span>
       </p>

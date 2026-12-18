@@ -50,7 +50,7 @@ layers/affiliate/         GENERIEK deel, auto-registered Nuxt layer (gaat mee na
 public/                   statische bestanden
 server/                   alleen site-specifieke server-code, voorlopig leeg
 data/                     Keyword-analyse en planning als JSON (zie Keyworddata): meta, clusters, pages, keywords, planning
-scripts/                  check-keyword-data.mjs controleert data/ op verwijzingen en regels
+scripts/                  check-keyword-data.mjs controleert data/ op verwijzingen en regels; plan-issues.mjs is de planner (briefs en issues uit data/)
 .claude/skills/           regels en templates per paginatype
 content.config.ts         collectie `articles`, gebruikt het schema uit de layer
 components.json           shadcn-vue configuratie (wijst naar de layer)
@@ -74,7 +74,7 @@ Code, bestandsnamen en frontmatter-sleutels in het Engels (vakterm). Content en 
 
 Pipeline (naar het voorbeeld van wiegeeftwat.nl):
 
-1. **Planner** (schedule): maakt uit keyword-analyse en clusters GitHub issues met een content brief (zoekwoord, intentie uit de SERP, producten met EAN, eigen invalshoek, cluster).
+1. **Planner** (schedule, skill `content-planner`, script `scripts/plan-issues.mjs`): maakt uit keyword-analyse en clusters GitHub issues met een content brief (zoekwoord, intentie uit de SERP, producten met EAN, eigen invalshoek, cluster, interne links). De planner controleert de SERP per pagina, het script bouwt de brief en weigert een issue zonder SERP-samenvatting of (bij een beste-lijst) zonder drie producten met geldige EAN. Een pagina krijgt hooguit één issue (marker `<!-- planner:page-id=… -->`). Na het aanmaken zet het script `status: issue-open` en `issue` in `data/pages.json`; die wijziging gaat in een kleine PR.
 2. **Writer** (schedule): pakt een issue op, schrijft het artikel volgens de skill van het paginatype en opent een PR.
 3. **Checker** (schedule): toetst de PR eerst met vaste controles (gates: geldige EAN, werkende links, verboden zinnen, volledige frontmatter, bron bij gezondheid), daarna met de rubric uit de skills. Maker en checker zijn niet dezelfde run.
 4. **Stijn merget.** Eerste maand altijd handmatig. Tempo: 2–3 artikelen per week.
@@ -90,6 +90,7 @@ Werkafspraken:
 ## Skills (`.claude/skills/`)
 
 - `affiliate-content-rules`: harde regels voor elk artikel (eerlijkheid, gezondheid, affiliate, claims, stijl). Eerst lezen.
+- `content-planner`: de planner-run (SERP-controle, producten, bronnen, issues aanmaken).
 - `article-best-x`, `article-comparison`, `article-buyers-guide`, `article-explainer`: opbouw, verplichte blokken en checklist per paginatype.
 
 ## Commando's
@@ -100,6 +101,7 @@ pnpm dev
 pnpm generate     # volledig statische build naar .output/public
 pnpm typecheck
 node scripts/check-keyword-data.mjs   # controle van data/*.json
+node scripts/plan-issues.mjs          # planner, droge run: toont de briefs voor de komende week (zie skill content-planner)
 ```
 
 Node 22 of nieuwer. Kopieer `.env.example` naar `.env` voor de bol-gegevens.
@@ -113,7 +115,7 @@ Vier **voorbeeldartikelen** met placeholders (frontmatter `example: true`, met e
 Nog niet gebouwd (volgende PR's, klein en apart):
 
 1. bol Catalog API bij build: productdata per EAN ophalen en cachen. Eerst de API-voorwaarden (art. 3.7, opslaan van data) nalopen. Er zijn nog geen API-gegevens in `.env`.
-2. De planner-schedule: maakt uit `data/` GitHub issues met een content brief. De keyword-analyse zelf staat er (18 dec 2026, zie Keyworddata).
+2. De planner is gebouwd (skill `content-planner`, `scripts/plan-issues.mjs`). Nog te doen: de schedule zelf aanmaken, met akkoord van Stijn, en de bron van de EAN's (zonder bol Catalog API blijven beste-lijsten geblokkeerd).
 3. Checker: de rubric staat in `affiliate-content-rules`; de vaste controles (gates) nog als script bouwen.
 4. Aanvragen van een eigen bol-subsitecode, als er genoeg goede pagina's staan.
 5. Paginering van overzichten, pas als een lijst boven ongeveer 24 artikelen komt. Eerst lange lijsten opsplitsen in onderwerpen. Dan statische pad-URL's (`/beste/pagina/2/`, geen `?pagina=`): pagina 2 en verder met eigen canonical, zonder noindex, niet in de sitemap, intro alleen op pagina 1.
@@ -145,7 +147,7 @@ Eerste keyword-analyse van 18 dec 2026 (SE Ranking, Google.nl, NL). De repo is d
 - `keywords.json`: alle keywords met volume, moeilijkheid, cpc en intentie, gekoppeld aan een pagina (`pageId`, `kind`: primary, variant, related, head, skipped). Bewust niet gekozen keywords hebben een `skipReason`.
 - `planning.json`: weken (maandag) met 2 tot 3 pagina's, de ongeplande rest, en `launch`: het eerste moment waarop de inhoud genoeg is om live te gaan (na week 7, 21 pagina's, alle onderwerpen gedekt, voorbeeldartikelen vervangen). Of en wanneer de site live gaat beslist Stijn.
 
-Regels: het volume van een pagina is het primaire keyword plus de `related`-keywords; varianten tellen niet mee (voorzichtige ondergrens). `status` loopt `idea`, `planned`, `issue-open`, `pr-open`, `merged`, `live`. Alleen de SERP's van `muntthee`, `theepot glas` en `muntplant kopen` zijn bekeken; de writer controleert de SERP per issue en past de intentie aan als die afwijkt. Het veld `ownContribution` in `pages.json` is een voorstel, geen tekst voor de frontmatter. Draai na elke wijziging `node scripts/check-keyword-data.mjs`.
+Regels: het volume van een pagina is het primaire keyword plus de `related`-keywords; varianten tellen niet mee (voorzichtige ondergrens). `status` loopt `idea`, `planned`, `issue-open`, `pr-open`, `merged`, `live`. Alleen de SERP's van `muntthee`, `theepot glas` en `muntplant kopen` zijn bekeken bij de analyse; de planner controleert de SERP per pagina bij het maken van het issue en meldt in het issue als de intentie afwijkt (de writer volgt dan de SERP). Zodra een pagina een issue heeft, staat het issuenummer in `issue`. Het veld `ownContribution` in `pages.json` is een voorstel, geen tekst voor de frontmatter. Draai na elke wijziging `node scripts/check-keyword-data.mjs`.
 
 ## Afbeeldingen (voorstel, nog niet besloten)
 

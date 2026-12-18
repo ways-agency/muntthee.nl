@@ -49,7 +49,7 @@ nav[role=tablist]::-webkit-scrollbar{display:none}
 .tab[aria-selected=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(28,43,34,.12)}
 .tab .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);margin-left:8px}
 
-main{padding:32px 0 64px}
+main.wrap{padding-top:32px;padding-bottom:64px}
 .pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
 .pagehead p{margin-top:6px}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:14px;font-weight:600;white-space:nowrap}
@@ -185,7 +185,20 @@ td .kw{font-size:14px;color:var(--muted)}
 
 footer.f{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 .err{padding:48px 24px;text-align:center}
-.stale{margin-bottom:24px;padding:12px 16px;border-radius:12px;background:var(--koopgids-bg);color:var(--koopgids-ink);font-weight:600;font-size:15px}
+.src{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-bottom:24px;padding:8px 8px 8px 16px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:14px;line-height:20px;color:var(--muted)}
+.src>i{width:8px;height:8px;border-radius:50%;background:var(--s-idea);flex:none}
+.src>span{flex:1 1 240px;padding:6px 0}
+.src.on>i{background:var(--primary)}
+.src.part>i{background:var(--s-pr)}
+.src.busy>i{background:var(--s-issue);animation:pulse 1.2s ease-in-out infinite}
+.src.warn{background:var(--koopgids-bg);border-color:transparent;color:var(--koopgids-ink);font-weight:600}
+.src.warn>i{background:var(--koopgids-ink)}
+.src details{flex-basis:100%;padding:0 0 6px;font-weight:400}
+.src summary{cursor:pointer;font-weight:600}
+.src ul{margin:6px 0 0;padding-left:20px}
+.btn.sm{padding:8px 18px;font-size:14px;background:var(--surface)}
+@keyframes pulse{50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.src.busy>i{animation:none}}
 .nowrap{white-space:nowrap}
 a.ref{color:var(--primary);font-weight:600;font-size:14px;text-decoration:underline;text-decoration-color:var(--primary-line);text-underline-offset:3px}
 details.topics{margin-top:8px}
@@ -290,19 +303,350 @@ details.topics summary{cursor:pointer;color:var(--primary);font-weight:600;font-
     { id: 'gezondheid', label: 'Gezondheid', later: true }
   ];
 
-  /* ---------- data ---------- */
-  fetch('data.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
-    D = d;
+  /* ---------- data ----------
+     Live: de pagina leest de repo via de GitHub-koppeling van wie hem opent (capability mcp, connector "github").
+     Vangnet: data.json ernaast, een momentopname van dezelfde bestanden (dashboard/build-data.mjs).
+     Beide geven een bundel { generatedAt, files: { pad: tekst }, github: { available, prs, issues } }.
+     assemble() rekent daar alles uit, zodat live en momentopname op dezelfde manier tellen.
+     Mislukt live een deel (een bestand, de PR's), dan komt alleen dat deel uit de momentopname. */
+  var OWNER = 'ways-agency', REPO = 'muntthee.nl', GH = 'github';
+  var DATA_FILES = ['meta', 'clusters', 'pages', 'keywords', 'planning'].map(function (n) { return 'data/' + n + '.json'; });
+  var NAV_FILE = 'app/data/navigation.ts';
+  var OFF_CODES = ['not_granted', 'capability_disabled', 'capability_removed', 'user_changed'];
+  var DENIED = ['needs_reauth', 'server_not_connected', 'server_not_found', 'selection_required', 'not_in_manifest', 'approval_required', 'consent_required', 'blocked_by_policy', 'held_export'];
+  var snapshot = null, snapDone = false, live = null, mcp = null;
+  var src = { state: 'wait', code: '', message: '', note: '', at: null, parts: [] };   // wait | loading | live | off | error
+
+  function lower(s) { return String(s == null ? '' : s).toLowerCase(); }
+  function all(text, re, g) { var out = [], m; re.lastIndex = 0; while ((m = re.exec(text))) out.push(m[g]); return out; }
+  function isMd(f) { return /^content\/.+\.md$/.test(f); }
+  function hm(d) { return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+  function when(d) { return dShort(d) + ' om ' + hm(d); }
+
+  fetch('data.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (s) {
+    snapshot = s && s.files ? s : null; snapDone = true;
+    if (!D || !live || src.parts.length) show();
+  });
+
+  // claude.use bestaat alleen in de viewer van claude.ai; elders blijft het bij de momentopname.
+  if (window.claude && typeof window.claude.use === 'function') {
+    var waitTimer = setTimeout(function () { if (src.state === 'wait') { src.state = 'off'; drawSource(); } }, 20000);
+    window.claude.use('mcp').then(function (m) {
+      clearTimeout(waitTimer);
+      if (!m) { src.state = 'off'; drawSource(); if (snapDone && !D) show(); return; }
+      mcp = m; fetchLive(false);
+    }, function () { clearTimeout(waitTimer); src.state = 'off'; drawSource(); if (snapDone && !D) show(); });
+  } else src.state = 'off';
+
+  // Hooguit zes aanroepen tegelijk.
+  var active = 0, queue = [];
+  function limited(fn) {
+    return new Promise(function (res, rej) {
+      queue.push(function () { active++; fn().then(res, rej).then(function () { active--; pump(); }); });
+      pump();
+    });
+  }
+  function pump() { while (active < 6 && queue.length) queue.shift()(); }
+  function pause(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function shapeErr(what) { return { code: 'shape', message: what }; }
+
+  function fetchLive(refresh) {
+    src.state = 'loading'; src.parts = []; src.note = ''; drawSource();
+    var opts = { cache: { staleTime: 60000, gcTime: 864e5 } };
+    if (refresh) opts.cache.refresh = true;
+    var parts = [], files = {}, missing = [], gh = { prs: null, issues: null };
+    function call(tool, input) {
+      var args = { owner: OWNER, repo: REPO };
+      for (var k in input) args[k] = input[k];
+      var once = function () { return limited(function () { return mcp.callTool(GH, tool, args, opts); }); };
+      // Alleen leesacties; één nieuwe poging als de fout dat toestaat.
+      return once().catch(function (e) {
+        if (e && e.retryable) return pause(e.retryAfterMs || 500 + Math.random() * 1000).then(once);
+        throw e;
+      });
+    }
+    function fail(part) { return function (e) { parts.push({ part: part, code: (e && e.code) || 'error', message: (e && e.message) || String(e) }); }; }
+    function readFile(path) {
+      return call('get_file_contents', { path: path }).then(function (r) {
+        var t = fileText(r);
+        if (t == null || !looksRight(path, t)) throw shapeErr('get_file_contents, ' + path);
+        files[path] = t;
+      });
+    }
+    function listDir(path, depth) {
+      return call('get_file_contents', { path: path + '/' }).then(function (r) {
+        var list = listOf(r, ['entries', 'items', 'contents', 'files']);
+        if (!list) throw shapeErr('get_file_contents, ' + path + '/');
+        return Promise.all(list.map(function (e) {
+          var p = e.path || (path + '/' + e.name);
+          if (e.type === 'dir' && depth < 3) return listDir(p, depth + 1);
+          if (e.type !== 'dir' && /\.md$/.test(p)) return readFile(p).catch(function (err) { missing.push(p); fail(p)(err); });
+        }));
+      });
+    }
+    // Eerst één aanroep alleen: daarbij vraagt claude.ai zo nodig om toestemming.
+    readFile('data/pages.json').then(function () {
+      return Promise.all([stateFor('list_pull_requests'), stateFor('list_issues')]);
+    }).then(function (st) {
+      var jobs = DATA_FILES.concat([NAV_FILE]).filter(function (f) { return f !== 'data/pages.json'; }).map(function (f) { return readFile(f).catch(fail(f)); });
+      jobs.push(call('list_pull_requests', withState({ perPage: 100 }, st[0])).then(function (r) {
+        var l = listOf(r, ['pull_requests', 'pullRequests', 'items']); if (!l) throw shapeErr('list_pull_requests'); gh.prs = l;
+      }).catch(fail('open PR\'s')));
+      jobs.push(call('list_issues', withState({ perPage: 100 }, st[1])).then(function (r) {
+        var l = listOf(r, ['issues', 'items']); if (!l) throw shapeErr('list_issues'); gh.issues = l;
+      }).catch(fail('issues')));
+      var contentOk = false;
+      jobs.push(listDir('content', 0).then(function () { contentOk = true; }).catch(fail('content/')));
+      return Promise.all(jobs).then(function () {
+        live = { generatedAt: new Date().toISOString(), files: files, contentOk: contentOk, missing: missing, github: gh };
+        src.state = 'live'; src.at = new Date(); src.parts = parts;
+        show();
+      });
+    }).catch(function (e) {
+      // De eerste aanroep mislukte. Bij een tijdelijke fout na een eerdere live stand blijft die staan;
+      // zonder toegang (of zonder koppelingen in deze weergave) gaat het terug naar de momentopname.
+      var code = (e && e.code) || 'error', msg = (e && e.message) || '';
+      if (live && DENIED.indexOf(code) < 0 && OFF_CODES.indexOf(code) < 0) { src.state = 'live'; src.note = 'Vernieuwen lukte niet: ' + errText(code, msg); drawSource(); return; }
+      live = null;
+      if (OFF_CODES.indexOf(code) >= 0) src.state = 'off';
+      else { src.state = 'error'; src.code = code; src.message = msg; }
+      if (snapDone) show();
+    });
+  }
+  function withState(input, s) { if (s) input.state = s; return input; }
+  // De open-waarde van het state-filter verschilt per versie (open of OPEN); lees hem uit het schema van de tool.
+  function stateFor(tool) {
+    var fallback = tool === 'list_issues' ? 'OPEN' : 'open';
+    if (typeof mcp.describeTool !== 'function') return Promise.resolve(fallback);
+    return mcp.describeTool(GH, tool).then(function (t) {
+      var p = t && t.inputSchema && t.inputSchema.properties, s = p && p.state;
+      if (!p) return fallback;
+      if (!s) return null;
+      var e = s.enum || (s.items && s.items.enum);
+      if (!e) return fallback;
+      for (var i = 0; i < e.length; i++) if (lower(e[i]) === 'open') return e[i];
+      return null;
+    }, function () { return fallback; });
+  }
+  function b64(s) {
+    var bin = atob(String(s).replace(/\s/g, '')), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+  function tryJson(t) { try { return JSON.parse(t); } catch (e) { return null; } }
+  // Bestandsinhoud: als embedded resource (GitHub MCP), als base64 zoals de REST API, of als gewone tekst.
+  function fileText(r) {
+    var c = (r && r.content) || [], i, b;
+    for (i = 0; i < c.length; i++) {
+      b = c[i];
+      if (b && b.type === 'resource' && b.resource) {
+        if (typeof b.resource.text === 'string') return b.resource.text;
+        if (typeof b.resource.blob === 'string') return b64(b.resource.blob);
+      }
+    }
+    var p = r && r.payload;
+    if (p && typeof p === 'object' && !Array.isArray(p) && typeof p.content === 'string') return p.encoding === 'base64' ? b64(p.content) : p.content;
+    for (i = 0; i < c.length; i++) {
+      b = c[i];
+      if (b && b.type === 'text' && typeof b.text === 'string' && !/^successfully downloaded/i.test(b.text)) return b.text;
+    }
+    return null;
+  }
+  function looksRight(path, t) {
+    if (/\.json$/.test(path)) return tryJson(t) != null;
+    if (path === NAV_FILE) return t.indexOf('sections:') >= 0;
+    if (/\.md$/.test(path)) return /^---\r?\n/.test(t);
+    return true;
+  }
+  // Een lijst uit een antwoord: als array, onder een bekende sleutel, of één JSON-blok per item.
+  function listOf(r, keys) {
+    var c = [r && r.payload], items = [];
+    ((r && r.content) || []).forEach(function (b) { if (b && b.type === 'text') c.push(tryJson(b.text)); });
+    for (var i = 0; i < c.length; i++) {
+      var x = c[i];
+      if (Array.isArray(x)) return x;
+      if (x && typeof x === 'object') {
+        for (var k = 0; k < keys.length; k++) if (Array.isArray(x[keys[k]])) return x[keys[k]];
+        if (i > 0 && (x.number != null || x.path != null)) items.push(x);
+      }
+    }
+    return items.length ? items : null;
+  }
+
+  // Live waar het lukte, de rest uit de momentopname.
+  function combine() {
+    var s = snapshot, l = live, files = {}, from = [];
+    if (!s && !l) return null;
+    DATA_FILES.concat([NAV_FILE]).forEach(function (f) {
+      if (l && l.files[f] != null) files[f] = l.files[f];
+      else if (s && s.files[f] != null) { files[f] = s.files[f]; if (l) from.push(f); }
+    });
+    if (l && l.contentOk) {
+      Object.keys(l.files).filter(isMd).forEach(function (f) { files[f] = l.files[f]; });
+      l.missing.forEach(function (f) { if (s && s.files[f] != null) { files[f] = s.files[f]; from.push(f); } });
+    } else if (s) {
+      Object.keys(s.files).filter(isMd).forEach(function (f) { files[f] = s.files[f]; });
+      if (l) from.push('content/');
+    }
+    var sg = (s && s.github) || { available: false, prs: [], issues: [] };
+    var liveGh = l && l.github.prs && l.github.issues;
+    if (l && !liveGh) from.push('issues en PR\'s');
+    var gh = liveGh ? { available: true, prs: l.github.prs, issues: l.github.issues, live: true } : { available: !!sg.available, prs: sg.prs || [], issues: sg.issues || [], live: false };
+    return { generatedAt: l ? l.generatedAt : s.generatedAt, files: files, github: gh, live: !!l, from: from };
+  }
+
+  function frontmatter(text) {
+    var m = text.match(/^---\r?\n([\s\S]*?)\r?\n---/), fm = {};
+    if (!m) return { fm: { productEans: [] }, body: text };
+    m[1].split(/\r?\n/).forEach(function (line) {
+      var kv = line.match(/^([A-Za-z]+):\s*(.*)$/);
+      if (!kv) return;
+      var v = kv[2].trim();
+      if (/^'.*'$/.test(v)) v = v.slice(1, -1).replace(/''/g, '\'');
+      else if (/^".*"$/.test(v)) v = v.slice(1, -1);
+      fm[kv[1]] = v;
+    });
+    fm.productEans = all(m[1], /^\s+- ean:\s*'?"?(\d+)/gm, 1);
+    return { fm: fm, body: text.slice(m[0].length) };
+  }
+  function article(file, text) {
+    var x = frontmatter(text), fm = x.fm, seen = {}, eans = [];
+    fm.productEans.concat(all(x.body, /::bol-card\{[^}]*ean="(\d+)"/g, 1)).forEach(function (e) { if (!seen[e]) { seen[e] = 1; eans.push(e); } });
+    return {
+      file: file, path: '/' + file.replace(/^content\//, '').replace(/\.md$/, '') + '/',
+      title: fm.title || null, type: fm.type || null, cluster: fm.cluster || null, category: fm.category || null,
+      example: fm.example === 'true', featured: fm.featured === 'true',
+      publishedAt: fm.publishedAt || null, updatedAt: fm.updatedAt || null,
+      eans: eans.length, fakeEans: eans.filter(function (e) { return /^0{8}/.test(e); }).length
+    };
+  }
+  function labelNames(ls) {
+    if (ls && !Array.isArray(ls)) ls = ls.nodes || [];
+    return (ls || []).map(function (l) { return typeof l === 'string' ? l : l && l.name; }).filter(Boolean);
+  }
+  var isOpen = function (x) { return !x.state || lower(x.state) === 'open'; };
+  var ORDER = ['idea', 'planned', 'issue-open', 'pr-open', 'merged', 'live'];
+
+  function assemble(b) {
+    var j = function (n) { return JSON.parse(b.files['data/' + n + '.json']); };
+    var d = { generatedAt: b.generatedAt, repo: OWNER + '/' + REPO, meta: j('meta'), clusters: j('clusters'), pages: j('pages'), keywords: j('keywords'), planning: j('planning') };
+    d.articles = Object.keys(b.files).filter(isMd).sort().map(function (f) { return article(f, b.files[f]); });
+    var nav = b.files[NAV_FILE] || '', sec = nav.slice(nav.indexOf('sections:'), nav.indexOf('direct:'));
+    var pairs = function (re) { var out = [], m; re.lastIndex = 0; while ((m = re.exec(sec))) out.push({ label: m[1], path: m[2] }); return out; };
+    d.navigation = {
+      topics: pairs(/label: '([^']+)', to: '(\/[a-z0-9-]+\/[a-z0-9-]+\/)'/g),
+      sections: pairs(/label: '([^']+)',\s*\n\s*to: '(\/[a-z0-9-]+\/)'/g)
+    };
+    var base = 'https://github.com/' + OWNER + '/' + REPO;
+    var openPrs = (b.github.prs || []).filter(isOpen).map(function (p) {
+      return { number: +p.number, title: String(p.title || ''), url: base + '/pull/' + (+p.number), draft: !!(p.draft || p.isDraft),
+        closes: all(String(p.body || ''), /\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+#(\d+)/gi, 1).map(Number) };
+    }).sort(function (a, b2) { return b2.number - a.number; });
+    var openIssues = (b.github.issues || []).filter(function (i) { return isOpen(i) && !i.pull_request && !i.pullRequest; }).map(function (i) {
+      var m = String(i.body || '').match(/<!-- planner:page-id=(\S+) -->/);
+      return { number: +i.number, title: String(i.title || ''), url: base + '/issues/' + (+i.number), brief: labelNames(i.labels).indexOf('content-brief') >= 0, pageId: m ? m[1] : null };
+    });
+    d.github = { available: b.github.available, live: b.github.live, openPrs: openPrs, openIssues: openIssues };
+    // Status per pagina: die uit pages.json, of verder als de repo dat laat zien.
+    var brief = {}, real = {};
+    openIssues.forEach(function (i) { if (i.pageId) brief[i.pageId] = i.number; });
+    d.articles.forEach(function (a) { if (!a.example) real[a.path] = a; });
+    d.statusLag = [];
+    d.pages.forEach(function (p) {
+      var issue = p.issue || brief[p.id] || null, derived = p.status;
+      var bump = function (s) { if (ORDER.indexOf(s) > ORDER.indexOf(derived)) derived = s; };
+      if (issue) bump('issue-open');
+      var pr = issue ? openPrs.filter(function (x) { return x.closes.indexOf(issue) >= 0; })[0] : null;
+      if (pr) bump('pr-open');
+      if (real[p.path]) bump('merged');
+      p.issue = issue; p.pr = pr ? pr.number : null;
+      if (derived !== p.status) d.statusLag.push({ id: p.id, inData: p.status, inRepo: derived });
+      p.dataStatus = p.status; p.status = derived;
+    });
+    d.src = { live: b.live, from: b.from, ghLive: b.github.live };
+    return d;
+  }
+
+  function show() {
+    var b = combine(), d;
+    if (!b) { if (snapDone && src.state !== 'wait' && src.state !== 'loading') fatal(); return; }
+    try { d = assemble(b); } catch (e) {
+      if (b.live && snapshot) { live = null; src.state = 'error'; src.code = 'shape'; src.message = 'verwerken: ' + e.message; return show(); }
+      return fatal(e);
+    }
+    var first = !D, y = window.scrollY, act = document.activeElement && document.activeElement.id;
+    D = d; byId = {}; clById = {};
     D.pages.forEach(function (p) { byId[p.id] = p; });
     D.clusters.forEach(function (c) { clById[c.id] = c; });
-    state.week = defaultWeek();
-    var h = location.hash.replace('#', '');
-    if (TABS.some(function (t) { return t.id === h; })) state.tab = h;
-    buildTabs();
-    render();
-  }).catch(function (e) {
-    document.getElementById('app').innerHTML = '<div class="err"><h2>De data kon niet geladen worden</h2><p class="muted" style="margin-top:8px">Het bestand data.json ontbreekt of is stuk (' + esc(e.message) + '). Laat Claude het dashboard opnieuw publiceren.</p></div>';
-  });
+    if (first) {
+      state.week = defaultWeek();
+      var h = location.hash.replace('#', '');
+      if (TABS.some(function (t) { return t.id === h; })) state.tab = h;
+      buildTabs(); render();
+    } else {
+      state.week = Math.min(state.week, D.planning.weeks.length - 1);
+      render(); window.scrollTo(0, y);
+      var el = act && document.getElementById(act); if (el) el.focus();
+    }
+  }
+  function fatal(e) {
+    document.getElementById('app').innerHTML = '<div class="err"><h2>De data kon niet geladen worden</h2><p class="muted" style="margin-top:8px">' +
+      esc(src.state === 'error' ? errText(src.code, src.message) : 'Live ophalen uit GitHub werkt niet in deze weergave.') + ' ' +
+      esc(e ? 'De momentopname is stuk (' + e.message + ').' : 'De momentopname data.json ontbreekt.') + '</p></div>';
+  }
+
+  /* --- bronregel: live of momentopname --- */
+  function errText(code, msg) {
+    switch (code) {
+      case 'needs_reauth': return 'Je GitHub-koppeling in claude.ai is verlopen. Koppel hem opnieuw onder Instellingen, Connectors.';
+      case 'server_not_connected': case 'server_not_found': return 'GitHub is niet gekoppeld in claude.ai. Koppel het onder Instellingen, Connectors.';
+      case 'selection_required': return 'Je hebt meer dan één GitHub-koppeling. Kies er een in de melding van claude.ai.';
+      case 'not_in_manifest': case 'approval_required': case 'consent_required': return 'Het dashboard mag GitHub nog niet lezen.';
+      case 'blocked_by_policy': return 'GitHub lezen is niet beschikbaar voor dit dashboard.';
+      case 'held_export': return msg || 'Koppelingen werken niet in deze weergave.';
+      case 'server_unavailable': case 'upstream_error': case 'rate_limited': return 'GitHub reageert nu niet.';
+      case 'tool_error': return 'GitHub gaf een fout: ' + msg;
+      case 'response_too_large': return 'Het antwoord van GitHub was te groot.';
+      case 'shape': return 'GitHub antwoordde in een vorm die het dashboard niet kent (' + msg + ').';
+      default: return 'Live ophalen uit GitHub lukte niet (' + code + ').';
+    }
+  }
+  function srcBar() {
+    var snapAt = snapshot ? new Date(snapshot.generatedAt) : null;
+    var old = snapAt && (Date.now() - snapAt.getTime()) / 36e5 > 36;
+    var snapText = snapAt ? 'Je ziet de momentopname van ' + when(snapAt) + (old ? ', ' + Math.round((Date.now() - snapAt.getTime()) / 864e5) + ' dagen oud' : '') + '.' : '';
+    var cls = '', t, btn = '', more = '';
+    if (src.state === 'live') {
+      cls = 'on';
+      t = 'Live uit GitHub, opgehaald om ' + hm(src.at) + '.' + (src.note ? ' ' + src.note : '');
+      if (D && D.src.from.length) {
+        cls = 'part';
+        t += ' Niet alles lukte; uit de momentopname' + (snapAt ? ' van ' + dShort(snapAt) : '') + ': ' + D.src.from.join(', ') + '.';
+      }
+      btn = '<button class="btn sm" data-live="1">Vernieuwen</button>';
+    } else if (src.state === 'wait' || src.state === 'loading') {
+      cls = 'busy'; t = 'Live gegevens ophalen uit GitHub…' + (snapText ? ' ' + snapText : '');
+    } else if (src.state === 'error') {
+      cls = 'warn'; t = errText(src.code, src.message) + (snapText ? ' ' + snapText : '');
+      btn = '<button class="btn sm" data-live="1">' + (['not_in_manifest', 'approval_required', 'consent_required'].indexOf(src.code) >= 0 ? 'GitHub toestaan' : 'Opnieuw proberen') + '</button>';
+    } else {
+      cls = old ? 'warn' : ''; t = (snapText || 'Geen momentopname.') + ' Live gegevens uit GitHub laden alleen als je het dashboard in claude.ai opent.';
+    }
+    if (src.parts.length) {
+      more = '<details><summary>Wat lukte er niet?</summary><ul>' + src.parts.map(function (p) { return '<li>' + esc(p.part) + ': ' + esc(errText(p.code, p.message)) + '</li>'; }).join('') + '</ul></details>';
+    }
+    return '<div class="src ' + cls + '" id="srcbar" role="status"><i aria-hidden="true"></i><span>' + esc(t) + '</span>' + btn + more + '</div>';
+  }
+  function drawSource() {
+    var el = document.getElementById('srcbar');
+    if (!el) return;
+    el.outerHTML = srcBar();
+    bindSource();
+  }
+  function bindSource() {
+    var b = document.querySelector('#srcbar [data-live]');
+    if (b) b.addEventListener('click', function () { if (mcp && src.state !== 'loading') fetchLive(true); });
+  }
 
   window.addEventListener('hashchange', function () {
     var h = location.hash.replace('#', '');
@@ -380,8 +724,8 @@ details.topics summary{cursor:pointer;color:var(--primary);font-weight:600;font-
     var f = { overzicht: vOverzicht, keywords: vKeywords, kalender: vKalender, prestaties: vPrestaties, gezondheid: vGezondheid }[state.tab];
     app.setAttribute('role', 'tabpanel');
     app.setAttribute('aria-labelledby', 'tab-' + state.tab);
-    app.innerHTML = staleBanner() + f();
-    bind();
+    app.innerHTML = srcBar() + f();
+    bind(); bindSource();
   }
 
   function head(eyebrow, title, sub, right) {
@@ -389,7 +733,7 @@ details.topics summary{cursor:pointer;color:var(--primary);font-weight:600;font-
   }
   function updated() {
     var g = new Date(D.generatedAt);
-    return 'Bijgewerkt ' + dLong(g) + ' om ' + String(g.getHours()).padStart(2, '0') + ':' + String(g.getMinutes()).padStart(2, '0');
+    return (D.src.live ? 'Live uit GitHub, opgehaald op ' : 'Momentopname van ') + dLong(g) + ' om ' + hm(g);
   }
 
   /* --- Overzicht --- */
@@ -397,13 +741,13 @@ details.topics summary{cursor:pointer;color:var(--primary);font-weight:600;font-
     var c = counts(), L = launchState(), M = D.meta, P = D.planning;
     var live = c.live, inPipe = c['issue-open'] + c['pr-open'];
     var plannedAll = c.planned + c['issue-open'] + c['pr-open'] + c.merged + c.live;
-    var ex = D.articles.filter(function (a) { return a.example; }).length;
+    var ex = D.articles.filter(function (a) { return a.example; }).length, real = D.articles.length - ex;
     var prs = D.github.openPrs;
     var firstWeek = pd(P.weeks[0].start);
     var total = D.pages.length;
 
     var stats = '<div class="grid g4">' +
-      stat('Artikelen live', fmt(live), ex ? ex + ' voorbeeldartikelen in de repo, nog geen echte' : 'Site is nog niet live') +
+      stat('Artikelen live', fmt(live), live ? 'Op muntthee.nl' : real ? real + ' gemerged, de site is nog niet live' : ex ? ex + ' voorbeeldartikelen in de repo, nog geen echte' : 'Site is nog niet live') +
       stat('Gepland', fmt(plannedAll), 'van ' + total + ' pagina\'s, ' + P.weeks.length + ' weken vanaf ' + dShort(firstWeek)) +
       stat('In de pijplijn', fmt(inPipe), inPipe ? c['issue-open'] + ' issue open, ' + c['pr-open'] + ' PR open' : 'Geen issues of PR\'s onderweg') +
       stat('Wacht op jou', D.github.available ? fmt(prs.length) : '–', D.github.available ? (prs.length ? 'open PR\'s om te mergen' : 'Niets te mergen') : 'GitHub niet bereikbaar') +
@@ -427,10 +771,10 @@ details.topics summary{cursor:pointer;color:var(--primary);font-weight:600;font-
       chk(true, 'Eigen bol-subsitecode', 'Muntthee.nl staat sinds 18 dec als eigen site bij bol') +
       '</ul></section>';
 
-    var wait = '<aside class="stack"><section class="card"><header><h2>Wacht op jou</h2></header>' +
+    var wait = '<aside class="stack"><section class="card"><header><h2>Wacht op jou</h2>' + (D.github.available && !D.github.live ? '<span class="cap">Stand van ' + when(new Date(snapshot.generatedAt)) + '</span>' : '') + '</header>' +
       (D.github.available ? (prs.length ? '<ul class="pill-list">' + prs.map(function (p) {
         return '<li><a href="' + esc(p.url) + '" target="_blank" rel="noopener">#' + p.number + ' ' + esc(p.title) + '</a>' + (p.draft ? ' <span class="cap">(concept)</span>' : '') + '</li>';
-      }).join('') + '</ul>' : '<div class="empty-line">Geen open PR\'s. Er is niets om te mergen.</div>') : '<div class="empty-line">GitHub was niet bereikbaar bij het bijwerken.</div>') +
+      }).join('') + '</ul>' : '<div class="empty-line">Geen open PR\'s. Er is niets om te mergen.</div>') : '<div class="empty-line">Geen gegevens over open PR\'s: GitHub was niet bereikbaar.</div>') +
       '</section>' +
       '<section class="card"><header><h2>Uit de keyword-analyse</h2><span class="cap">Notities van ' + dShort(pd(M.generatedAt)) + '</span></header><ul class="pill-list">' +
       M.decisionsForStijn.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></section></aside>';
@@ -449,14 +793,9 @@ details.topics summary{cursor:pointer;color:var(--primary);font-weight:600;font-
 
     var cl = '<section class="card"><header><h2>Clusters naar zoekvolume</h2><button class="btn" data-go="keywords">Alle keywords</button></header>' + clusterRows(true) + '</section>';
 
-    return head('Overzicht', 'Muntthee.nl', 'Niet live en op noindex. ' + updated() + '.',
+    return head('Overzicht', 'Muntthee.nl', 'Niet live en op noindex.',
       '<span class="pill"><i></i>Site niet live</span>') +
       '<div class="stack">' + stats + '<div class="grid g21">' + launchCard + wait + '</div>' + pipe + next + cl + '</div>' + foot();
-  }
-  function ageHours() { return (Date.now() - new Date(D.generatedAt).getTime()) / 36e5; }
-  function staleBanner() {
-    var h = ageHours();
-    return h > 36 ? '<div class="stale" role="status">Deze cijfers zijn van ' + dLong(new Date(D.generatedAt)) + ', ' + Math.round(h / 24) + ' dagen oud. De dagelijkse update is waarschijnlijk niet gelopen.</div>' : '';
   }
   function issueRef(p) {
     var out = [];

@@ -1,0 +1,3384 @@
+[
+  {
+    "keyword": "theepot",
+    "volume": 8100,
+    "difficulty": 61,
+    "cpc": 0.09,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "theepot-kopen",
+    "kind": "head"
+  },
+  {
+    "keyword": "theeglazen",
+    "volume": 8100,
+    "difficulty": 73,
+    "cpc": 0.11,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "theeglazen-kiezen",
+    "kind": "head"
+  },
+  {
+    "keyword": "theeglas",
+    "volume": 1800,
+    "difficulty": 79,
+    "cpc": 0.11,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "theeglazen-kiezen",
+    "kind": "head"
+  },
+  {
+    "keyword": "thee glazen",
+    "volume": 1500,
+    "difficulty": 74,
+    "cpc": 0.11,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "theeglazen-kiezen",
+    "kind": "head"
+  },
+  {
+    "keyword": "thee glas",
+    "volume": 590,
+    "difficulty": 13,
+    "cpc": 0.16,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "theeglazen-kiezen",
+    "kind": "primary"
+  },
+  {
+    "keyword": "muntthee",
+    "volume": 1100,
+    "difficulty": 65,
+    "cpc": 0.29,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntthee-maken",
+    "kind": "head",
+    "serpFeatures": [
+      "ai_overview",
+      "reviews",
+      "people_also_ask",
+      "related_searches",
+      "images",
+      "video"
+    ]
+  },
+  {
+    "keyword": "munt thee",
+    "volume": 470,
+    "difficulty": 7,
+    "cpc": 0.36,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntthee-maken",
+    "kind": "head"
+  },
+  {
+    "keyword": "theepot glas",
+    "volume": 590,
+    "difficulty": 7,
+    "cpc": 0.09,
+    "intents": [
+      "local",
+      "commercial"
+    ],
+    "hasData": true,
+    "pageId": "beste-glazen-theepot",
+    "kind": "primary",
+    "serpFeatures": [
+      "places_sites_products",
+      "people_also_ask",
+      "images",
+      "reviews",
+      "related_searches",
+      "video"
+    ]
+  },
+  {
+    "keyword": "theepotten glas",
+    "volume": 590,
+    "difficulty": 6,
+    "cpc": 0.09,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-glazen-theepot",
+    "kind": "variant"
+  },
+  {
+    "keyword": "glazen theepot",
+    "volume": 470,
+    "difficulty": 9,
+    "cpc": 0.09,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-glazen-theepot",
+    "kind": "variant"
+  },
+  {
+    "keyword": "glazen theepotjes",
+    "volume": 470,
+    "difficulty": 5,
+    "cpc": 0.09,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-glazen-theepot",
+    "kind": "variant"
+  },
+  {
+    "keyword": "glazen theepot met filter",
+    "volume": 210,
+    "difficulty": 5,
+    "cpc": 0.09,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-glazen-theepot",
+    "kind": "related"
+  },
+  {
+    "keyword": "dubbelwandige theepot glas",
+    "volume": 140,
+    "difficulty": 8,
+    "cpc": 0.14,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-glazen-theepot",
+    "kind": "related"
+  },
+  {
+    "keyword": "theepot dubbelwandig glas",
+    "volume": 140,
+    "difficulty": 5,
+    "cpc": 0.14,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-glazen-theepot",
+    "kind": "variant"
+  },
+  {
+    "keyword": "glazen theepot met warmhouder",
+    "volume": 170,
+    "difficulty": 7,
+    "cpc": 0.08,
+    "intents": [
+      "commercial"
+    ],
+    "hasData": true,
+    "pageId": "beste-theepot-met-warmhouder",
+    "kind": "primary"
+  },
+  {
+    "keyword": "theepot en theelicht",
+    "volume": 170,
+    "difficulty": 6,
+    "cpc": 0.22,
+    "intents": [
+      "commercial"
+    ],
+    "hasData": true,
+    "pageId": "beste-theepot-met-warmhouder",
+    "kind": "related"
+  },
+  {
+    "keyword": "theepot met theelicht",
+    "volume": 170,
+    "difficulty": 5,
+    "cpc": 0.22,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-theepot-met-warmhouder",
+    "kind": "variant"
+  },
+  {
+    "keyword": "theepot met warmhouder",
+    "volume": 50,
+    "difficulty": 5,
+    "cpc": 0.1,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-theepot-met-warmhouder",
+    "kind": "related"
+  },
+  {
+    "keyword": "theepot voor losse thee",
+    "volume": 390,
+    "difficulty": 5,
+    "cpc": 0.13,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-theepot-voor-losse-thee",
+    "kind": "primary"
+  },
+  {
+    "keyword": "theepot losse thee",
+    "volume": 390,
+    "difficulty": 5,
+    "cpc": 0.13,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-theepot-voor-losse-thee",
+    "kind": "variant"
+  },
+  {
+    "keyword": "theepotjes voor losse thee",
+    "volume": 390,
+    "difficulty": 6,
+    "cpc": 0.13,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-theepot-voor-losse-thee",
+    "kind": "variant"
+  },
+  {
+    "keyword": "theepot met zeef",
+    "volume": 390,
+    "difficulty": 5,
+    "cpc": 0.1,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-theepot-voor-losse-thee",
+    "kind": "related"
+  },
+  {
+    "keyword": "theepot met filter",
+    "volume": 30,
+    "difficulty": 9,
+    "cpc": 0.09,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-theepot-voor-losse-thee",
+    "kind": "related"
+  },
+  {
+    "keyword": "theepotten keramiek",
+    "volume": 390,
+    "difficulty": 6,
+    "cpc": 0.05,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-keramische-theepot",
+    "kind": "primary"
+  },
+  {
+    "keyword": "theepot porselein",
+    "volume": 210,
+    "difficulty": 9,
+    "cpc": 0.06,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-keramische-theepot",
+    "kind": "related"
+  },
+  {
+    "keyword": "porselein theepot",
+    "volume": 210,
+    "difficulty": 9,
+    "cpc": 0.06,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-keramische-theepot",
+    "kind": "variant"
+  },
+  {
+    "keyword": "porseleinen theepot",
+    "volume": 210,
+    "difficulty": 6,
+    "cpc": 0.06,
+    "intents": [
+      "commercial"
+    ],
+    "hasData": true,
+    "pageId": "beste-keramische-theepot",
+    "kind": "variant"
+  },
+  {
+    "keyword": "theepotten porselein",
+    "volume": 210,
+    "difficulty": 9,
+    "cpc": 0.06,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-keramische-theepot",
+    "kind": "variant"
+  },
+  {
+    "keyword": "theepot kopen",
+    "volume": 260,
+    "difficulty": 7,
+    "cpc": 0.12,
+    "intents": [
+      "local",
+      "transactional"
+    ],
+    "hasData": true,
+    "pageId": "theepot-kopen",
+    "kind": "primary"
+  },
+  {
+    "keyword": "theepotten kopen",
+    "volume": 260,
+    "difficulty": 6,
+    "cpc": 0.12,
+    "intents": [
+      "local",
+      "transactional"
+    ],
+    "hasData": true,
+    "pageId": "theepot-kopen",
+    "kind": "variant"
+  },
+  {
+    "keyword": "thee pot kopen",
+    "volume": 260,
+    "difficulty": 7,
+    "cpc": 0.12,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "theepot-kopen",
+    "kind": "variant"
+  },
+  {
+    "keyword": "theepotjes kopen",
+    "volume": 260,
+    "difficulty": 7,
+    "cpc": 0.12,
+    "intents": [
+      "local",
+      "transactional"
+    ],
+    "hasData": true,
+    "pageId": "theepot-kopen",
+    "kind": "variant"
+  },
+  {
+    "keyword": "theepotten",
+    "volume": 260,
+    "difficulty": 10,
+    "cpc": 0.11,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "theepot-kopen",
+    "kind": "related"
+  },
+  {
+    "keyword": "beste theepot",
+    "volume": 70,
+    "difficulty": 7,
+    "cpc": 0.1,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "theepot-kopen",
+    "kind": "related"
+  },
+  {
+    "keyword": "theepot voor inductie",
+    "volume": 260,
+    "difficulty": 5,
+    "cpc": 0.12,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "theepot-voor-inductie",
+    "kind": "primary"
+  },
+  {
+    "keyword": "theepot inductie",
+    "volume": 260,
+    "difficulty": 8,
+    "cpc": 0.12,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "theepot-voor-inductie",
+    "kind": "variant"
+  },
+  {
+    "keyword": "kleine theepot",
+    "volume": 260,
+    "difficulty": 6,
+    "cpc": 0.05,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-kleine-theepot",
+    "kind": "primary"
+  },
+  {
+    "keyword": "kleine theepotjes",
+    "volume": 260,
+    "difficulty": 6,
+    "cpc": 0.05,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-kleine-theepot",
+    "kind": "variant"
+  },
+  {
+    "keyword": "theepot klein",
+    "volume": 260,
+    "difficulty": 14,
+    "cpc": 0.05,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-kleine-theepot",
+    "kind": "variant"
+  },
+  {
+    "keyword": "theepot rvs",
+    "volume": 320,
+    "difficulty": 5,
+    "cpc": 0.09,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-rvs-theepot",
+    "kind": "primary"
+  },
+  {
+    "keyword": "grote theepot",
+    "volume": 170,
+    "difficulty": 6,
+    "cpc": 0.07,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-grote-theepot",
+    "kind": "primary"
+  },
+  {
+    "keyword": "theepot design",
+    "volume": 210,
+    "difficulty": 6,
+    "cpc": 0.06,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-mooie-theepot",
+    "kind": "primary"
+  },
+  {
+    "keyword": "theepotten design",
+    "volume": 210,
+    "difficulty": 5,
+    "cpc": 0.06,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-mooie-theepot",
+    "kind": "variant"
+  },
+  {
+    "keyword": "design theepot",
+    "volume": 210,
+    "difficulty": 5,
+    "cpc": 0.06,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-mooie-theepot",
+    "kind": "variant"
+  },
+  {
+    "keyword": "leuke theepot",
+    "volume": 170,
+    "difficulty": 5,
+    "cpc": 0.13,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-mooie-theepot",
+    "kind": "related"
+  },
+  {
+    "keyword": "leuke theepotten",
+    "volume": 170,
+    "difficulty": 5,
+    "cpc": 0.13,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-mooie-theepot",
+    "kind": "variant"
+  },
+  {
+    "keyword": "leuke theepotjes",
+    "volume": 170,
+    "difficulty": 5,
+    "cpc": 0.13,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-mooie-theepot",
+    "kind": "variant"
+  },
+  {
+    "keyword": "theepot roze",
+    "volume": 210,
+    "difficulty": 6,
+    "cpc": 0.07,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-mooie-theepot",
+    "kind": "related"
+  },
+  {
+    "keyword": "roze theepot",
+    "volume": 210,
+    "difficulty": 5,
+    "cpc": 0.07,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-mooie-theepot",
+    "kind": "variant"
+  },
+  {
+    "keyword": "theepot wit",
+    "volume": 140,
+    "difficulty": 7,
+    "cpc": 0.08,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-mooie-theepot",
+    "kind": "related"
+  },
+  {
+    "keyword": "emaille theepot",
+    "volume": 170,
+    "difficulty": 5,
+    "cpc": 0.06,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-emaille-theepot",
+    "kind": "primary"
+  },
+  {
+    "keyword": "theepot emaille",
+    "volume": 170,
+    "difficulty": 5,
+    "cpc": 0.06,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-emaille-theepot",
+    "kind": "variant"
+  },
+  {
+    "keyword": "koperen theepot",
+    "volume": 170,
+    "difficulty": 5,
+    "cpc": 0.04,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-koperen-theepot",
+    "kind": "primary"
+  },
+  {
+    "keyword": "theepot koper",
+    "volume": 170,
+    "difficulty": 11,
+    "cpc": 0.04,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-koperen-theepot",
+    "kind": "variant"
+  },
+  {
+    "keyword": "theepot met kopjes",
+    "volume": 210,
+    "difficulty": 5,
+    "cpc": 0.13,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-theepot-met-kopjes",
+    "kind": "primary"
+  },
+  {
+    "keyword": "theepot met kopje",
+    "volume": 210,
+    "difficulty": 4,
+    "cpc": 0.13,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-theepot-met-kopjes",
+    "kind": "variant"
+  },
+  {
+    "keyword": "theepot met kop",
+    "volume": 210,
+    "difficulty": 5,
+    "cpc": 0.13,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-theepot-met-kopjes",
+    "kind": "variant"
+  },
+  {
+    "keyword": "marokkaanse theepot",
+    "volume": 10,
+    "difficulty": 5,
+    "cpc": 0.09,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "marokkaanse-theepot",
+    "kind": "primary"
+  },
+  {
+    "keyword": "theepot marokkaans",
+    "volume": 10,
+    "difficulty": 5,
+    "cpc": 0.09,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "marokkaanse-theepot",
+    "kind": "variant"
+  },
+  {
+    "keyword": "mooie theeglazen",
+    "volume": 480,
+    "difficulty": 8,
+    "cpc": 0.11,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-mooie-theeglazen",
+    "kind": "primary"
+  },
+  {
+    "keyword": "mooi theeglas",
+    "volume": 480,
+    "difficulty": 5,
+    "cpc": 0.11,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-mooie-theeglazen",
+    "kind": "variant"
+  },
+  {
+    "keyword": "luxe theeglazen",
+    "volume": 320,
+    "difficulty": 7,
+    "cpc": 0.1,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-mooie-theeglazen",
+    "kind": "related"
+  },
+  {
+    "keyword": "leuke theeglazen",
+    "volume": 210,
+    "difficulty": 13,
+    "cpc": 0.06,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-mooie-theeglazen",
+    "kind": "related"
+  },
+  {
+    "keyword": "leuk theeglas",
+    "volume": 210,
+    "difficulty": 6,
+    "cpc": 0.06,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-mooie-theeglazen",
+    "kind": "variant"
+  },
+  {
+    "keyword": "theeglazen design",
+    "volume": 170,
+    "difficulty": 11,
+    "cpc": 0.1,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-mooie-theeglazen",
+    "kind": "related"
+  },
+  {
+    "keyword": "design theeglazen",
+    "volume": 170,
+    "difficulty": 11,
+    "cpc": 0.1,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-mooie-theeglazen",
+    "kind": "variant"
+  },
+  {
+    "keyword": "theeglazen set",
+    "volume": 140,
+    "difficulty": 13,
+    "cpc": 0.14,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "theeglazen-kiezen",
+    "kind": "related"
+  },
+  {
+    "keyword": "thee glazen set",
+    "volume": 140,
+    "difficulty": 13,
+    "cpc": 0.14,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "theeglazen-kiezen",
+    "kind": "variant"
+  },
+  {
+    "keyword": "theeglazen dubbelwandig",
+    "volume": 390,
+    "difficulty": 8,
+    "cpc": 0.12,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-dubbelwandige-theeglazen",
+    "kind": "primary"
+  },
+  {
+    "keyword": "theeglas dubbelwandig",
+    "volume": 10,
+    "difficulty": 7,
+    "cpc": 0.11,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-dubbelwandige-theeglazen",
+    "kind": "variant"
+  },
+  {
+    "keyword": "dubbelwandige theeglazen",
+    "volume": 10,
+    "difficulty": 8,
+    "cpc": 0.11,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-dubbelwandige-theeglazen",
+    "kind": "variant"
+  },
+  {
+    "keyword": "dunne theeglazen",
+    "volume": 110,
+    "difficulty": 7,
+    "cpc": 0.09,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-dubbelwandige-theeglazen",
+    "kind": "related"
+  },
+  {
+    "keyword": "theeglas 500 ml",
+    "volume": 140,
+    "difficulty": 8,
+    "cpc": 0.1,
+    "intents": [
+      "commercial"
+    ],
+    "hasData": true,
+    "pageId": "beste-grote-theeglazen",
+    "kind": "primary"
+  },
+  {
+    "keyword": "theeglas 500ml",
+    "volume": 140,
+    "difficulty": 7,
+    "cpc": 0.1,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-grote-theeglazen",
+    "kind": "variant"
+  },
+  {
+    "keyword": "groot theeglas 500 ml",
+    "volume": 140,
+    "difficulty": 8,
+    "cpc": 0.09,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-grote-theeglazen",
+    "kind": "variant"
+  },
+  {
+    "keyword": "thee glazen groot",
+    "volume": 110,
+    "difficulty": 7,
+    "cpc": 0.09,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-grote-theeglazen",
+    "kind": "related"
+  },
+  {
+    "keyword": "hoge theeglazen",
+    "volume": 110,
+    "difficulty": 13,
+    "cpc": 0.1,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-grote-theeglazen",
+    "kind": "related"
+  },
+  {
+    "keyword": "theeglas ribbel",
+    "volume": 210,
+    "difficulty": 7,
+    "cpc": 0.22,
+    "intents": [
+      "commercial"
+    ],
+    "hasData": true,
+    "pageId": "beste-theeglazen-ribbel",
+    "kind": "primary"
+  },
+  {
+    "keyword": "theeglas zonder oor",
+    "volume": 140,
+    "difficulty": 7,
+    "cpc": 0.18,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "theeglazen-met-of-zonder-oor",
+    "kind": "primary"
+  },
+  {
+    "keyword": "theeglazen zonder oor",
+    "volume": 140,
+    "difficulty": 7,
+    "cpc": 0.18,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "theeglazen-met-of-zonder-oor",
+    "kind": "variant"
+  },
+  {
+    "keyword": "theeglazen met oor",
+    "volume": 50,
+    "difficulty": 7,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "theeglazen-met-of-zonder-oor",
+    "kind": "related"
+  },
+  {
+    "keyword": "theeglazen stapelbaar",
+    "volume": 140,
+    "difficulty": 7,
+    "cpc": 0.21,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-stapelbare-theeglazen",
+    "kind": "primary"
+  },
+  {
+    "keyword": "theeglas stapelbaar",
+    "volume": 140,
+    "difficulty": 6,
+    "cpc": 0.21,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-stapelbare-theeglazen",
+    "kind": "variant"
+  },
+  {
+    "keyword": "theeglazen met schotel",
+    "volume": 110,
+    "difficulty": 6,
+    "cpc": 0.29,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-theeglazen-met-schotel",
+    "kind": "primary"
+  },
+  {
+    "keyword": "theeglas met schotel",
+    "volume": 110,
+    "difficulty": 5,
+    "cpc": 0.29,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-theeglazen-met-schotel",
+    "kind": "variant"
+  },
+  {
+    "keyword": "gekleurde theeglazen",
+    "volume": 110,
+    "difficulty": 6,
+    "cpc": 0.07,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-gekleurde-theeglazen",
+    "kind": "primary"
+  },
+  {
+    "keyword": "theeglazen gekleurd",
+    "volume": 30,
+    "difficulty": 6,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-gekleurde-theeglazen",
+    "kind": "related"
+  },
+  {
+    "keyword": "glazen theemok",
+    "volume": 110,
+    "difficulty": 7,
+    "cpc": 0.11,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-glazen-theemokken",
+    "kind": "primary"
+  },
+  {
+    "keyword": "glazen thee mokken",
+    "volume": 110,
+    "difficulty": 7,
+    "cpc": 0.11,
+    "intents": [
+      "commercial"
+    ],
+    "hasData": true,
+    "pageId": "beste-glazen-theemokken",
+    "kind": "variant"
+  },
+  {
+    "keyword": "theeglazen horeca",
+    "volume": 110,
+    "difficulty": 6,
+    "cpc": 0.74,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-theeglazen-horeca",
+    "kind": "primary"
+  },
+  {
+    "keyword": "horeca theeglazen",
+    "volume": 110,
+    "difficulty": 11,
+    "cpc": 0.74,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-theeglazen-horeca",
+    "kind": "variant"
+  },
+  {
+    "keyword": "theeglas met filter",
+    "volume": 140,
+    "difficulty": 6,
+    "cpc": 0.09,
+    "intents": [
+      "commercial"
+    ],
+    "hasData": true,
+    "pageId": "beste-theeglas-met-filter",
+    "kind": "primary"
+  },
+  {
+    "keyword": "theemok met zeef",
+    "volume": 70,
+    "difficulty": 8,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-theeglas-met-filter",
+    "kind": "related"
+  },
+  {
+    "keyword": "thee mok met filter",
+    "volume": 20,
+    "difficulty": 4,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-theeglas-met-filter",
+    "kind": "related"
+  },
+  {
+    "keyword": "theemok met deksel",
+    "volume": 50,
+    "difficulty": 8,
+    "cpc": 0.19,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-theeglas-met-filter",
+    "kind": "related"
+  },
+  {
+    "keyword": "theeglazen marokkaans",
+    "volume": 70,
+    "difficulty": 4,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-marokkaanse-theeglaasjes",
+    "kind": "related"
+  },
+  {
+    "keyword": "marokkaanse theeglaasjes",
+    "volume": 40,
+    "difficulty": 5,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-marokkaanse-theeglaasjes",
+    "kind": "primary"
+  },
+  {
+    "keyword": "marokkaanse theeglazen",
+    "volume": 10,
+    "difficulty": 12,
+    "cpc": 0.1,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-marokkaanse-theeglaasjes",
+    "kind": "variant"
+  },
+  {
+    "keyword": "theeglaasjes",
+    "volume": 10,
+    "difficulty": 7,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-marokkaanse-theeglaasjes",
+    "kind": "variant"
+  },
+  {
+    "keyword": "muntthee glazen",
+    "volume": 30,
+    "difficulty": 6,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-glazen-voor-muntthee",
+    "kind": "primary"
+  },
+  {
+    "keyword": "glazen voor muntthee",
+    "volume": 30,
+    "difficulty": 6,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-glazen-voor-muntthee",
+    "kind": "variant"
+  },
+  {
+    "keyword": "theezeef",
+    "volume": 740,
+    "difficulty": 6,
+    "cpc": 0.1,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-theezeef",
+    "kind": "primary"
+  },
+  {
+    "keyword": "theezeefje",
+    "volume": 40,
+    "difficulty": 6,
+    "cpc": 0.08,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-theezeef",
+    "kind": "related"
+  },
+  {
+    "keyword": "beste theezeef",
+    "volume": 20,
+    "difficulty": 6,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-theezeef",
+    "kind": "related"
+  },
+  {
+    "keyword": "thee ei",
+    "volume": 610,
+    "difficulty": 7,
+    "cpc": 0.09,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-thee-ei",
+    "kind": "primary"
+  },
+  {
+    "keyword": "theefilter",
+    "volume": 480,
+    "difficulty": 6,
+    "cpc": 0.18,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "theezeef-thee-ei-of-infuser",
+    "kind": "related"
+  },
+  {
+    "keyword": "thee infuser",
+    "volume": 320,
+    "difficulty": 6,
+    "cpc": 0.21,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "theezeef-thee-ei-of-infuser",
+    "kind": "primary"
+  },
+  {
+    "keyword": "theekan",
+    "volume": 270,
+    "difficulty": 10,
+    "cpc": 0.11,
+    "intents": [
+      "local",
+      "commercial"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Aangrenzend (ketels), buiten de scope 'accessoires eromheen' voor nu; fluitketel heeft moeilijkheid 74. Later bekijken, SERP eerst controleren."
+  },
+  {
+    "keyword": "theeketel",
+    "volume": 140,
+    "difficulty": 5,
+    "cpc": 0.09,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Aangrenzend (ketels), buiten de scope 'accessoires eromheen' voor nu; fluitketel heeft moeilijkheid 74. Later bekijken, SERP eerst controleren."
+  },
+  {
+    "keyword": "marokkaanse muntthee",
+    "volume": 390,
+    "difficulty": 12,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "marokkaanse-muntthee",
+    "kind": "primary"
+  },
+  {
+    "keyword": "muntthee marokkaans",
+    "volume": 390,
+    "difficulty": 12,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "marokkaanse-muntthee",
+    "kind": "variant"
+  },
+  {
+    "keyword": "muntthee marokko",
+    "volume": 70,
+    "difficulty": 12,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "marokkaanse-muntthee",
+    "kind": "variant"
+  },
+  {
+    "keyword": "marokko muntthee",
+    "volume": 70,
+    "difficulty": 9,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "marokkaanse-muntthee",
+    "kind": "variant"
+  },
+  {
+    "keyword": "marokkaanse muntthee maken",
+    "volume": 70,
+    "difficulty": 7,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "marokkaanse-muntthee-maken",
+    "kind": "primary"
+  },
+  {
+    "keyword": "hoe maak je marokkaanse muntthee",
+    "volume": 40,
+    "difficulty": 11,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "marokkaanse-muntthee-maken",
+    "kind": "variant"
+  },
+  {
+    "keyword": "marokkaanse muntthee recept",
+    "volume": 20,
+    "difficulty": 8,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "marokkaanse-muntthee-maken",
+    "kind": "variant"
+  },
+  {
+    "keyword": "marokkaanse muntthee kopen",
+    "volume": 30,
+    "difficulty": 13,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "marokkaanse-muntthee-kopen",
+    "kind": "primary"
+  },
+  {
+    "keyword": "marokkaanse thee",
+    "volume": 390,
+    "difficulty": 7,
+    "cpc": 0.28,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "marokkaanse-muntthee",
+    "kind": "related"
+  },
+  {
+    "keyword": "marokkaanse munt thee",
+    "volume": 70,
+    "difficulty": 11,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "marokkaanse-muntthee",
+    "kind": "variant"
+  },
+  {
+    "keyword": "marokkaanse munt plant",
+    "volume": 170,
+    "difficulty": 5,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "marokkaanse-munt-plant",
+    "kind": "primary"
+  },
+  {
+    "keyword": "marokkaanse munt planten",
+    "volume": 170,
+    "difficulty": 6,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "marokkaanse-munt-plant",
+    "kind": "variant"
+  },
+  {
+    "keyword": "marokkaanse munt",
+    "volume": 20,
+    "difficulty": 6,
+    "cpc": 0.57,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "marokkaanse-munt-plant",
+    "kind": "related"
+  },
+  {
+    "keyword": "muntthee maken",
+    "volume": 320,
+    "difficulty": 6,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntthee-maken",
+    "kind": "primary"
+  },
+  {
+    "keyword": "munt thee maken",
+    "volume": 320,
+    "difficulty": 7,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntthee-maken",
+    "kind": "variant"
+  },
+  {
+    "keyword": "hoe maak je muntthee",
+    "volume": 90,
+    "difficulty": 9,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntthee-maken",
+    "kind": "variant"
+  },
+  {
+    "keyword": "hoe maak je munt thee",
+    "volume": 90,
+    "difficulty": 8,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntthee-maken",
+    "kind": "variant"
+  },
+  {
+    "keyword": "verse muntthee maken",
+    "volume": 70,
+    "difficulty": 8,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "verse-muntthee-zetten",
+    "kind": "primary"
+  },
+  {
+    "keyword": "verse munt thee maken",
+    "volume": 70,
+    "difficulty": 13,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "verse-muntthee-zetten",
+    "kind": "variant"
+  },
+  {
+    "keyword": "hoe maak je verse muntthee",
+    "volume": 50,
+    "difficulty": 9,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "verse-muntthee-zetten",
+    "kind": "variant"
+  },
+  {
+    "keyword": "verse muntthee",
+    "volume": 10,
+    "difficulty": 7,
+    "cpc": 0.29,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "verse-muntthee-zetten",
+    "kind": "variant"
+  },
+  {
+    "keyword": "muntthee zetten",
+    "volume": 10,
+    "difficulty": 13,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntthee-maken",
+    "kind": "variant"
+  },
+  {
+    "keyword": "muntthee recept",
+    "volume": 20,
+    "difficulty": 7,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntthee-maken",
+    "kind": "variant"
+  },
+  {
+    "keyword": "muntthee zelf maken",
+    "volume": 20,
+    "difficulty": 8,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntthee-maken",
+    "kind": "variant"
+  },
+  {
+    "keyword": "gember muntthee",
+    "volume": 170,
+    "difficulty": 6,
+    "cpc": 0.55,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntthee-met-gember",
+    "kind": "primary"
+  },
+  {
+    "keyword": "munt gember thee",
+    "volume": 170,
+    "difficulty": 6,
+    "cpc": 0.55,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntthee-met-gember",
+    "kind": "variant"
+  },
+  {
+    "keyword": "gember munt thee",
+    "volume": 170,
+    "difficulty": 7,
+    "cpc": 0.55,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntthee-met-gember",
+    "kind": "variant"
+  },
+  {
+    "keyword": "thee munt gember",
+    "volume": 170,
+    "difficulty": 5,
+    "cpc": 0.55,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntthee-met-gember",
+    "kind": "variant"
+  },
+  {
+    "keyword": "koude muntthee",
+    "volume": 10,
+    "difficulty": 6,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "koude-muntthee",
+    "kind": "primary"
+  },
+  {
+    "keyword": "ijsthee munt",
+    "volume": 10,
+    "difficulty": 6,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "koude-muntthee",
+    "kind": "variant"
+  },
+  {
+    "keyword": "chocolade munt thee",
+    "volume": 50,
+    "difficulty": 6,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "chocolade-muntthee",
+    "kind": "primary"
+  },
+  {
+    "keyword": "munt citroen thee",
+    "volume": 10,
+    "difficulty": 5,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntthee-met-gember",
+    "kind": "related"
+  },
+  {
+    "keyword": "soorten munt",
+    "volume": 90,
+    "difficulty": 6,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "soorten-munt-voor-thee",
+    "kind": "primary"
+  },
+  {
+    "keyword": "muntsoorten",
+    "volume": 90,
+    "difficulty": 14,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "soorten-munt-voor-thee",
+    "kind": "variant"
+  },
+  {
+    "keyword": "kruizemunt",
+    "volume": 220,
+    "difficulty": 6,
+    "cpc": 0.75,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "kruizemunt-aarmunt-spearmint",
+    "kind": "primary"
+  },
+  {
+    "keyword": "aarmunt",
+    "volume": 170,
+    "difficulty": 14,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "kruizemunt-aarmunt-spearmint",
+    "kind": "related"
+  },
+  {
+    "keyword": "spearmint",
+    "volume": 720,
+    "difficulty": 23,
+    "cpc": 0.45,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "kruizemunt-aarmunt-spearmint",
+    "kind": "related"
+  },
+  {
+    "keyword": "spearmint thee",
+    "volume": 910,
+    "difficulty": 6,
+    "cpc": 0.2,
+    "intents": [
+      "commercial"
+    ],
+    "hasData": true,
+    "pageId": "spearmint-thee",
+    "kind": "primary"
+  },
+  {
+    "keyword": "kruizemunt thee",
+    "volume": 20,
+    "difficulty": 5,
+    "cpc": 0.73,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "kruizemunt-aarmunt-spearmint",
+    "kind": "related"
+  },
+  {
+    "keyword": "pepermuntthee",
+    "volume": 80,
+    "difficulty": 6,
+    "cpc": 0.14,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "pepermuntthee-of-muntthee",
+    "kind": "primary"
+  },
+  {
+    "keyword": "pepermunt thee",
+    "volume": 80,
+    "difficulty": 5,
+    "cpc": 0.14,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "pepermuntthee-of-muntthee",
+    "kind": "variant"
+  },
+  {
+    "keyword": "is pepermunt thee hetzelfde als muntthee",
+    "volume": 20,
+    "difficulty": 7,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "pepermuntthee-of-muntthee",
+    "kind": "related"
+  },
+  {
+    "keyword": "munt of mint",
+    "volume": 50,
+    "difficulty": 16,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "mint-of-munt",
+    "kind": "primary"
+  },
+  {
+    "keyword": "mint of munt",
+    "volume": 50,
+    "difficulty": 10,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "mint-of-munt",
+    "kind": "variant"
+  },
+  {
+    "keyword": "mint thee",
+    "volume": 170,
+    "difficulty": 16,
+    "cpc": 0.68,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "mint-of-munt",
+    "kind": "related"
+  },
+  {
+    "keyword": "groene munt thee",
+    "volume": 170,
+    "difficulty": 7,
+    "cpc": 0.28,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "groene-munt-thee",
+    "kind": "primary"
+  },
+  {
+    "keyword": "groene munt",
+    "volume": 110,
+    "difficulty": 15,
+    "cpc": 0.49,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "groene-munt-thee",
+    "kind": "related"
+  },
+  {
+    "keyword": "muntthee kopen",
+    "volume": 50,
+    "difficulty": 8,
+    "cpc": 0.37,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntthee-kopen",
+    "kind": "primary"
+  },
+  {
+    "keyword": "beste muntthee",
+    "volume": 10,
+    "difficulty": 10,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-muntthee",
+    "kind": "primary"
+  },
+  {
+    "keyword": "losse thee of theezakjes",
+    "volume": 10,
+    "difficulty": 7,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "losse-munt-of-builtjes",
+    "kind": "primary"
+  },
+  {
+    "keyword": "waar is muntthee goed voor",
+    "volume": 480,
+    "difficulty": 6,
+    "cpc": 0.14,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "is-muntthee-gezond",
+    "kind": "primary"
+  },
+  {
+    "keyword": "waar is munt thee goed voor",
+    "volume": 480,
+    "difficulty": 7,
+    "cpc": 0.14,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "is-muntthee-gezond",
+    "kind": "variant"
+  },
+  {
+    "keyword": "verse muntthee gezond",
+    "volume": 390,
+    "difficulty": 7,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "is-muntthee-gezond",
+    "kind": "related"
+  },
+  {
+    "keyword": "verse munt thee gezond",
+    "volume": 390,
+    "difficulty": 7,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "is-muntthee-gezond",
+    "kind": "variant"
+  },
+  {
+    "keyword": "is verse muntthee gezond",
+    "volume": 320,
+    "difficulty": 7,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "is-muntthee-gezond",
+    "kind": "related"
+  },
+  {
+    "keyword": "is verse munt thee gezond",
+    "volume": 320,
+    "difficulty": 7,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "is-muntthee-gezond",
+    "kind": "variant"
+  },
+  {
+    "keyword": "muntthee goed voor",
+    "volume": 210,
+    "difficulty": 6,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "is-muntthee-gezond",
+    "kind": "related"
+  },
+  {
+    "keyword": "munt thee goed voor",
+    "volume": 210,
+    "difficulty": 6,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "is-muntthee-gezond",
+    "kind": "variant"
+  },
+  {
+    "keyword": "waar is munt goed voor",
+    "volume": 170,
+    "difficulty": 6,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "is-munt-gezond",
+    "kind": "related"
+  },
+  {
+    "keyword": "waar is verse muntthee goed voor",
+    "volume": 110,
+    "difficulty": 6,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "is-muntthee-gezond",
+    "kind": "related"
+  },
+  {
+    "keyword": "voordelen muntthee",
+    "volume": 50,
+    "difficulty": 11,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "is-muntthee-gezond",
+    "kind": "variant"
+  },
+  {
+    "keyword": "muntthee voordelen",
+    "volume": 50,
+    "difficulty": 11,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "is-muntthee-gezond",
+    "kind": "related"
+  },
+  {
+    "keyword": "muntthee werking",
+    "volume": 30,
+    "difficulty": 11,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "is-muntthee-gezond",
+    "kind": "related"
+  },
+  {
+    "keyword": "werking muntthee",
+    "volume": 30,
+    "difficulty": 6,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "is-muntthee-gezond",
+    "kind": "variant"
+  },
+  {
+    "keyword": "wat doet muntthee met je lichaam",
+    "volume": 50,
+    "difficulty": 6,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "is-muntthee-gezond",
+    "kind": "related"
+  },
+  {
+    "keyword": "is muntthee goed voor je",
+    "volume": 50,
+    "difficulty": 6,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "is-muntthee-gezond",
+    "kind": "related"
+  },
+  {
+    "keyword": "muntthee zwanger",
+    "volume": 170,
+    "difficulty": 8,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntthee-zwanger-borstvoeding",
+    "kind": "primary"
+  },
+  {
+    "keyword": "munt thee zwanger",
+    "volume": 170,
+    "difficulty": 7,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntthee-zwanger-borstvoeding",
+    "kind": "variant"
+  },
+  {
+    "keyword": "verse muntthee zwanger",
+    "volume": 50,
+    "difficulty": 8,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntthee-zwanger-borstvoeding",
+    "kind": "related"
+  },
+  {
+    "keyword": "mag je muntthee als je zwanger bent",
+    "volume": 30,
+    "difficulty": 7,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntthee-zwanger-borstvoeding",
+    "kind": "related"
+  },
+  {
+    "keyword": "muntthee borstvoeding",
+    "volume": 50,
+    "difficulty": 17,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntthee-zwanger-borstvoeding",
+    "kind": "related"
+  },
+  {
+    "keyword": "muntthee slecht voor bloeddruk",
+    "volume": 170,
+    "difficulty": 14,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntthee-en-bloeddruk",
+    "kind": "primary"
+  },
+  {
+    "keyword": "muntthee hoge bloeddruk",
+    "volume": 70,
+    "difficulty": 10,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntthee-en-bloeddruk",
+    "kind": "related"
+  },
+  {
+    "keyword": "muntthee hartkloppingen",
+    "volume": 50,
+    "difficulty": 8,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntthee-en-bloeddruk",
+    "kind": "related"
+  },
+  {
+    "keyword": "nadelen muntthee",
+    "volume": 260,
+    "difficulty": 11,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "nadelen-muntthee",
+    "kind": "primary"
+  },
+  {
+    "keyword": "muntthee en bloedverdunners",
+    "volume": 40,
+    "difficulty": 15,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "nadelen-muntthee",
+    "kind": "related"
+  },
+  {
+    "keyword": "muntthee maagzuur",
+    "volume": 30,
+    "difficulty": 5,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "nadelen-muntthee",
+    "kind": "related"
+  },
+  {
+    "keyword": "muntthee hormonen",
+    "volume": 30,
+    "difficulty": 24,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "nadelen-muntthee",
+    "kind": "related"
+  },
+  {
+    "keyword": "hoeveel muntthee per dag",
+    "volume": 40,
+    "difficulty": 20,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "nadelen-muntthee",
+    "kind": "related"
+  },
+  {
+    "keyword": "is munt gezond",
+    "volume": 140,
+    "difficulty": 11,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "is-munt-gezond",
+    "kind": "primary"
+  },
+  {
+    "keyword": "munt gezond",
+    "volume": 110,
+    "difficulty": 6,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "is-munt-gezond",
+    "kind": "variant"
+  },
+  {
+    "keyword": "munt plant gezond",
+    "volume": 50,
+    "difficulty": 11,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "is-munt-gezond",
+    "kind": "related"
+  },
+  {
+    "keyword": "kan je munt eten",
+    "volume": 50,
+    "difficulty": 8,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "is-munt-gezond",
+    "kind": "related"
+  },
+  {
+    "keyword": "is muntthee met honing gezond",
+    "volume": 140,
+    "difficulty": 6,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntthee-met-honing-gezond",
+    "kind": "primary"
+  },
+  {
+    "keyword": "muntthee met honing",
+    "volume": 30,
+    "difficulty": 5,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntthee-met-honing-gezond",
+    "kind": "related"
+  },
+  {
+    "keyword": "muntthee voor slapen",
+    "volume": 30,
+    "difficulty": 5,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntthee-voor-het-slapen",
+    "kind": "primary"
+  },
+  {
+    "keyword": "is muntthee goed voor het slapen",
+    "volume": 10,
+    "difficulty": 0,
+    "cpc": 0.0,
+    "intents": [],
+    "hasData": true,
+    "pageId": "muntthee-voor-het-slapen",
+    "kind": "related"
+  },
+  {
+    "keyword": "muntthee voor het slapen",
+    "volume": 20,
+    "difficulty": 6,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntthee-voor-het-slapen",
+    "kind": "variant"
+  },
+  {
+    "keyword": "pepermunt thee gezond",
+    "volume": 90,
+    "difficulty": 6,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "pepermuntthee-gezond",
+    "kind": "related"
+  },
+  {
+    "keyword": "pepermuntthee gezond",
+    "volume": 90,
+    "difficulty": 6,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "pepermuntthee-gezond",
+    "kind": "variant"
+  },
+  {
+    "keyword": "pepermuntthee goed voor",
+    "volume": 90,
+    "difficulty": 6,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "pepermuntthee-gezond",
+    "kind": "related"
+  },
+  {
+    "keyword": "waar is pepermuntthee goed voor",
+    "volume": 110,
+    "difficulty": 7,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "pepermuntthee-gezond",
+    "kind": "primary"
+  },
+  {
+    "keyword": "munt bewaren",
+    "volume": 320,
+    "difficulty": 9,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "verse-munt-bewaren",
+    "kind": "primary"
+  },
+  {
+    "keyword": "muntthee bewaren",
+    "volume": 50,
+    "difficulty": 8,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "verse-munt-bewaren",
+    "kind": "related"
+  },
+  {
+    "keyword": "verse munt",
+    "volume": 320,
+    "difficulty": 13,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "verse-munt-bewaren",
+    "kind": "head"
+  },
+  {
+    "keyword": "munt invriezen",
+    "volume": 260,
+    "difficulty": 8,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "munt-invriezen",
+    "kind": "primary"
+  },
+  {
+    "keyword": "munt drogen",
+    "volume": 170,
+    "difficulty": 6,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "munt-drogen",
+    "kind": "primary"
+  },
+  {
+    "keyword": "munt drogen voor thee",
+    "volume": 70,
+    "difficulty": 6,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "munt-drogen",
+    "kind": "related"
+  },
+  {
+    "keyword": "theeblikken",
+    "volume": 210,
+    "difficulty": 10,
+    "cpc": 0.18,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-theeblikken",
+    "kind": "primary"
+  },
+  {
+    "keyword": "theeblik",
+    "volume": 40,
+    "difficulty": 5,
+    "cpc": 0.21,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-theeblikken",
+    "kind": "related"
+  },
+  {
+    "keyword": "thee organizer",
+    "volume": 320,
+    "difficulty": 9,
+    "cpc": 0.21,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-thee-organizer",
+    "kind": "primary"
+  },
+  {
+    "keyword": "thee opbergen",
+    "volume": 110,
+    "difficulty": 7,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "thee-bewaren",
+    "kind": "primary"
+  },
+  {
+    "keyword": "thee bewaren",
+    "volume": 90,
+    "difficulty": 7,
+    "cpc": 0.22,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "thee-bewaren",
+    "kind": "related"
+  },
+  {
+    "keyword": "muntplant",
+    "volume": 590,
+    "difficulty": 7,
+    "cpc": 0.14,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntplant",
+    "kind": "primary"
+  },
+  {
+    "keyword": "munt plant",
+    "volume": 440,
+    "difficulty": 16,
+    "cpc": 0.15,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntplant",
+    "kind": "variant"
+  },
+  {
+    "keyword": "munt planten",
+    "volume": 320,
+    "difficulty": 6,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntplant",
+    "kind": "variant"
+  },
+  {
+    "keyword": "munt plantje",
+    "volume": 320,
+    "difficulty": 7,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntplant",
+    "kind": "variant"
+  },
+  {
+    "keyword": "muntplantje",
+    "volume": 90,
+    "difficulty": 8,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntplant",
+    "kind": "variant"
+  },
+  {
+    "keyword": "muntplant verzorgen",
+    "volume": 110,
+    "difficulty": 6,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntplant-verzorgen",
+    "kind": "primary"
+  },
+  {
+    "keyword": "munt plant verzorgen",
+    "volume": 110,
+    "difficulty": 6,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntplant-verzorgen",
+    "kind": "variant"
+  },
+  {
+    "keyword": "verzorging muntplant",
+    "volume": 110,
+    "difficulty": 6,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntplant-verzorgen",
+    "kind": "variant"
+  },
+  {
+    "keyword": "munt planten verzorgen",
+    "volume": 110,
+    "difficulty": 6,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntplant-verzorgen",
+    "kind": "variant"
+  },
+  {
+    "keyword": "munt plant verzorgen binnen",
+    "volume": 90,
+    "difficulty": 6,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "muntplant-verzorgen",
+    "kind": "related"
+  },
+  {
+    "keyword": "munt stekjes",
+    "volume": 390,
+    "difficulty": 5,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "munt-stekken",
+    "kind": "primary"
+  },
+  {
+    "keyword": "muntplant stekken",
+    "volume": 90,
+    "difficulty": 7,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "munt-stekken",
+    "kind": "related"
+  },
+  {
+    "keyword": "munt snoeien",
+    "volume": 210,
+    "difficulty": 7,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "munt-snoeien-en-oogsten",
+    "kind": "primary"
+  },
+  {
+    "keyword": "munt oogsten",
+    "volume": 90,
+    "difficulty": 7,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "munt-snoeien-en-oogsten",
+    "kind": "related"
+  },
+  {
+    "keyword": "munt zaaien",
+    "volume": 170,
+    "difficulty": 6,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "munt-zaaien",
+    "kind": "primary"
+  },
+  {
+    "keyword": "munt kweken",
+    "volume": 110,
+    "difficulty": 7,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "munt-kweken-in-pot",
+    "kind": "primary"
+  },
+  {
+    "keyword": "munt in pot",
+    "volume": 70,
+    "difficulty": 7,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "munt-kweken-in-pot",
+    "kind": "related"
+  },
+  {
+    "keyword": "is munt winterhard",
+    "volume": 90,
+    "difficulty": 5,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "munt-kweken-in-pot",
+    "kind": "related"
+  },
+  {
+    "keyword": "munt bloem",
+    "volume": 110,
+    "difficulty": 7,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "munt-bloeit",
+    "kind": "primary"
+  },
+  {
+    "keyword": "bloemen munt",
+    "volume": 110,
+    "difficulty": 7,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "munt-bloeit",
+    "kind": "variant"
+  },
+  {
+    "keyword": "muntblaadjes",
+    "volume": 260,
+    "difficulty": 6,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Dubbelzinnig (opbergpot, kweekpot, kopen of gebruiken?). SERP controleren voordat we het plannen."
+  },
+  {
+    "keyword": "muntplant kopen",
+    "volume": 210,
+    "difficulty": 6,
+    "cpc": 0.06,
+    "intents": [
+      "local",
+      "transactional"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "SERP bestaat uit kwekerijen en tuincentra; bol komt alleen met zaden op plek ~37. Niet nu.",
+    "serpFeatures": [
+      "people_also_ask",
+      "places_sites_products",
+      "reviews",
+      "related_searches",
+      "images",
+      "video"
+    ]
+  },
+  {
+    "keyword": "munt plant kopen",
+    "volume": 320,
+    "difficulty": 7,
+    "cpc": 0.11,
+    "intents": [
+      "local",
+      "transactional"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "SERP bestaat uit kwekerijen en tuincentra; bol komt alleen met zaden op plek ~37. Niet nu."
+  },
+  {
+    "keyword": "muntplantje kopen",
+    "volume": 210,
+    "difficulty": 7,
+    "cpc": 0.06,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "SERP bestaat uit kwekerijen en tuincentra; bol komt alleen met zaden op plek ~37. Niet nu."
+  },
+  {
+    "keyword": "kruiden kweken binnen",
+    "volume": 210,
+    "difficulty": 6,
+    "cpc": 0.47,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "kruiden-kweken-binnen",
+    "kind": "primary"
+  },
+  {
+    "keyword": "kruidentuin binnen",
+    "volume": 140,
+    "difficulty": 8,
+    "cpc": 0.49,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "kruiden-kweken-binnen",
+    "kind": "related"
+  },
+  {
+    "keyword": "kruiden in pot",
+    "volume": 170,
+    "difficulty": 7,
+    "cpc": 0.22,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "kruiden-kweken-binnen",
+    "kind": "related"
+  },
+  {
+    "keyword": "kweekset kruiden",
+    "volume": 70,
+    "difficulty": 7,
+    "cpc": 0.27,
+    "intents": [
+      "local",
+      "commercial"
+    ],
+    "hasData": true,
+    "pageId": "beste-kweekset-kruiden",
+    "kind": "primary"
+  },
+  {
+    "keyword": "kruidenplanten kopen",
+    "volume": 390,
+    "difficulty": 6,
+    "cpc": 0.17,
+    "intents": [
+      "local",
+      "transactional"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "SERP bestaat uit kwekerijen en tuincentra; bol komt alleen met zaden op plek ~37. Niet nu."
+  },
+  {
+    "keyword": "kruidenplanten",
+    "volume": 320,
+    "difficulty": 8,
+    "cpc": 0.11,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "SERP bestaat uit kwekerijen en tuincentra; bol komt alleen met zaden op plek ~37. Niet nu."
+  },
+  {
+    "keyword": "kruidenpot",
+    "volume": 480,
+    "difficulty": 8,
+    "cpc": 0.17,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Dubbelzinnig (opbergpot, kweekpot, kopen of gebruiken?). SERP controleren voordat we het plannen."
+  },
+  {
+    "keyword": "theedoos",
+    "volume": 10800,
+    "difficulty": 94,
+    "cpc": 0.09,
+    "intents": [
+      "informational",
+      "navigational"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Volume 10.800 maar moeilijkheid 94 en intentie niet gecontroleerd (navigatie vermoed)."
+  },
+  {
+    "keyword": "fluitketel",
+    "volume": 3600,
+    "difficulty": 74,
+    "cpc": 0.08,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Aangrenzend (ketels), buiten de scope 'accessoires eromheen' voor nu; fluitketel heeft moeilijkheid 74. Later bekijken, SERP eerst controleren."
+  },
+  {
+    "keyword": "kruidentuin",
+    "volume": 6600,
+    "difficulty": 70,
+    "cpc": 0.22,
+    "intents": [
+      "local",
+      "commercial"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Lokaal en tuincentra-intentie, moeilijkheid 70. Buiten scope."
+  },
+  {
+    "keyword": "losse thee",
+    "volume": 2900,
+    "difficulty": 55,
+    "cpc": 0.67,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Kruidenthee in het algemeen: mogelijk een tiende cluster na de eerste muntthee-pagina's. Besluit voor Stijn; 'pepermunt' is ook snoep (moeilijkheid 61)."
+  },
+  {
+    "keyword": "pepermunt",
+    "volume": 2400,
+    "difficulty": 61,
+    "cpc": 0.53,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Kruidenthee in het algemeen: mogelijk een tiende cluster na de eerste muntthee-pagina's. Besluit voor Stijn; 'pepermunt' is ook snoep (moeilijkheid 61)."
+  },
+  {
+    "keyword": "tisane",
+    "volume": 590,
+    "difficulty": 14,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Kruidenthee in het algemeen: mogelijk een tiende cluster na de eerste muntthee-pagina's. Besluit voor Stijn; 'pepermunt' is ook snoep (moeilijkheid 61)."
+  },
+  {
+    "keyword": "thee kruiden",
+    "volume": 320,
+    "difficulty": 7,
+    "cpc": 0.38,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Kruidenthee in het algemeen: mogelijk een tiende cluster na de eerste muntthee-pagina's. Besluit voor Stijn; 'pepermunt' is ook snoep (moeilijkheid 61)."
+  },
+  {
+    "keyword": "kruidenthee kopen",
+    "volume": 210,
+    "difficulty": 9,
+    "cpc": 0.34,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Kruidenthee in het algemeen: mogelijk een tiende cluster na de eerste muntthee-pagina's. Besluit voor Stijn; 'pepermunt' is ook snoep (moeilijkheid 61)."
+  },
+  {
+    "keyword": "gezonde kruidenthee",
+    "volume": 170,
+    "difficulty": 8,
+    "cpc": 0.16,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Kruidenthee in het algemeen: mogelijk een tiende cluster na de eerste muntthee-pagina's. Besluit voor Stijn; 'pepermunt' is ook snoep (moeilijkheid 61)."
+  },
+  {
+    "keyword": "kruidenthee soorten",
+    "volume": 140,
+    "difficulty": 18,
+    "cpc": 0.16,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Kruidenthee in het algemeen: mogelijk een tiende cluster na de eerste muntthee-pagina's. Besluit voor Stijn; 'pepermunt' is ook snoep (moeilijkheid 61)."
+  },
+  {
+    "keyword": "kruidenthee",
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "intents": [],
+    "hasData": false,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Kruidenthee in het algemeen: mogelijk een tiende cluster na de eerste muntthee-pagina's. Besluit voor Stijn; 'pepermunt' is ook snoep (moeilijkheid 61)."
+  },
+  {
+    "keyword": "pickwick muntthee",
+    "volume": 110,
+    "difficulty": 13,
+    "cpc": 0.2,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Merk- of winkelnaam: de lezer wil naar die winkel. Geen bol-aanbod gegarandeerd."
+  },
+  {
+    "keyword": "muntthee ah",
+    "volume": 110,
+    "difficulty": 12,
+    "cpc": 0.02,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Merk- of winkelnaam: de lezer wil naar die winkel. Geen bol-aanbod gegarandeerd."
+  },
+  {
+    "keyword": "muntthee albert heijn",
+    "volume": 110,
+    "difficulty": 8,
+    "cpc": 0.02,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Merk- of winkelnaam: de lezer wil naar die winkel. Geen bol-aanbod gegarandeerd."
+  },
+  {
+    "keyword": "pepermunt thee albert heijn",
+    "volume": 260,
+    "difficulty": 8,
+    "cpc": 0.01,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Merk- of winkelnaam: de lezer wil naar die winkel. Geen bol-aanbod gegarandeerd."
+  },
+  {
+    "keyword": "muntthee jumbo",
+    "volume": 50,
+    "difficulty": 9,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Merk- of winkelnaam: de lezer wil naar die winkel. Geen bol-aanbod gegarandeerd."
+  },
+  {
+    "keyword": "zonnatura muntthee",
+    "volume": 50,
+    "difficulty": 7,
+    "cpc": 0.44,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Merk- of winkelnaam: de lezer wil naar die winkel. Geen bol-aanbod gegarandeerd."
+  },
+  {
+    "keyword": "lipton muntthee",
+    "volume": 30,
+    "difficulty": 6,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Merk- of winkelnaam: de lezer wil naar die winkel. Geen bol-aanbod gegarandeerd."
+  },
+  {
+    "keyword": "theeglazen douwe egberts",
+    "volume": 320,
+    "difficulty": 26,
+    "cpc": 0.18,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Winkel- of merknaam (navigatie), niet voor bol."
+  },
+  {
+    "keyword": "hema theeglazen",
+    "volume": 590,
+    "difficulty": 14,
+    "cpc": 0.06,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Winkel- of merknaam (navigatie), niet voor bol."
+  },
+  {
+    "keyword": "theeglazen blokker",
+    "volume": 260,
+    "difficulty": 17,
+    "cpc": 0.09,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Winkel- of merknaam (navigatie), niet voor bol."
+  },
+  {
+    "keyword": "kwantum theeglazen",
+    "volume": 140,
+    "difficulty": 17,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Winkel- of merknaam (navigatie), niet voor bol."
+  },
+  {
+    "keyword": "bijenkorf theepot",
+    "volume": 260,
+    "difficulty": 10,
+    "cpc": 0.01,
+    "intents": [
+      "informational",
+      "navigational"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Winkel- of merknaam (navigatie), niet voor bol."
+  },
+  {
+    "keyword": "hema glazen theepot",
+    "volume": 170,
+    "difficulty": 10,
+    "cpc": 0.07,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Winkel- of merknaam (navigatie), niet voor bol."
+  },
+  {
+    "keyword": "theepot douwe egberts",
+    "volume": 140,
+    "difficulty": 24,
+    "cpc": 0.0,
+    "intents": [
+      "commercial"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Winkel- of merknaam (navigatie), niet voor bol."
+  },
+  {
+    "keyword": "beste glazen theepot",
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "intents": [],
+    "hasData": false,
+    "pageId": "beste-glazen-theepot",
+    "kind": "variant"
+  },
+  {
+    "keyword": "beste theeglazen",
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "intents": [],
+    "hasData": false,
+    "pageId": "theeglazen-kiezen",
+    "kind": "related"
+  },
+  {
+    "keyword": "beste thee infuser",
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "intents": [],
+    "hasData": false,
+    "pageId": "theezeef-thee-ei-of-infuser",
+    "kind": "variant"
+  },
+  {
+    "keyword": "beste pepermuntthee",
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "intents": [],
+    "hasData": false,
+    "pageId": "beste-muntthee",
+    "kind": "variant"
+  },
+  {
+    "keyword": "theepot keramiek of glas",
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "intents": [],
+    "hasData": false,
+    "pageId": "theepot-glas-of-keramiek",
+    "kind": "primary"
+  },
+  {
+    "keyword": "theepot glas of keramiek",
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "intents": [],
+    "hasData": false,
+    "pageId": "theepot-glas-of-keramiek",
+    "kind": "variant"
+  },
+  {
+    "keyword": "theeglas met handvat",
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "intents": [],
+    "hasData": false,
+    "pageId": "theeglazen-met-of-zonder-oor",
+    "kind": "variant"
+  },
+  {
+    "keyword": "muntthee trektijd",
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "intents": [],
+    "hasData": false,
+    "pageId": "muntthee-maken",
+    "kind": "variant"
+  },
+  {
+    "keyword": "muntthee cafeine",
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "intents": [],
+    "hasData": false,
+    "pageId": "is-muntthee-gezond",
+    "kind": "related"
+  },
+  {
+    "keyword": "theezeef of thee-ei",
+    "volume": null,
+    "difficulty": null,
+    "cpc": null,
+    "intents": [],
+    "hasData": false,
+    "pageId": "thee-ei-of-theezeef",
+    "kind": "primary"
+  }
+]

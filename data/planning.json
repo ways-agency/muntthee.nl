@@ -1,0 +1,123 @@
+{
+  "tempo": "2 tot 3 artikelen per week; Stijn merget de eerste maand zelf",
+  "weekStartsOn": "maandag",
+  "weeks": [
+    {
+      "start": "2026-12-21",
+      "pages": [
+        "marokkaanse-muntthee",
+        "theepot-kopen",
+        "beste-glazen-theepot"
+      ]
+    },
+    {
+      "start": "2026-12-28",
+      "pages": [
+        "muntthee-maken",
+        "beste-theepot-voor-losse-thee",
+        "beste-dubbelwandige-theeglazen"
+      ]
+    },
+    {
+      "start": "2027-01-04",
+      "pages": [
+        "verse-munt-bewaren",
+        "theeglazen-kiezen",
+        "beste-theezeef"
+      ]
+    },
+    {
+      "start": "2027-01-11",
+      "pages": [
+        "soorten-munt-voor-thee",
+        "spearmint-thee",
+        "beste-keramische-theepot"
+      ]
+    },
+    {
+      "start": "2027-01-18",
+      "pages": [
+        "beste-mooie-theeglazen",
+        "theezeef-thee-ei-of-infuser",
+        "muntplant"
+      ]
+    },
+    {
+      "start": "2027-01-25",
+      "pages": [
+        "verse-muntthee-zetten",
+        "marokkaanse-muntthee-maken",
+        "is-muntthee-gezond"
+      ]
+    },
+    {
+      "start": "2027-02-01",
+      "pages": [
+        "muntthee-kopen",
+        "munt-invriezen",
+        "beste-thee-ei"
+      ]
+    },
+    {
+      "start": "2027-02-08",
+      "pages": [
+        "beste-marokkaanse-theeglaasjes",
+        "beste-muntthee",
+        "beste-theeblikken"
+      ]
+    }
+  ],
+  "unscheduled": [
+    "muntthee-met-gember",
+    "koude-muntthee",
+    "chocolade-muntthee",
+    "beste-glazen-voor-muntthee",
+    "marokkaanse-muntthee-kopen",
+    "marokkaanse-theepot",
+    "kruizemunt-aarmunt-spearmint",
+    "pepermuntthee-of-muntthee",
+    "mint-of-munt",
+    "groene-munt-thee",
+    "losse-munt-of-builtjes",
+    "muntthee-zwanger-borstvoeding",
+    "muntthee-en-bloeddruk",
+    "nadelen-muntthee",
+    "is-munt-gezond",
+    "muntthee-met-honing-gezond",
+    "muntthee-voor-het-slapen",
+    "pepermuntthee-gezond",
+    "munt-drogen",
+    "beste-thee-organizer",
+    "thee-bewaren",
+    "theepot-voor-inductie",
+    "beste-kleine-theepot",
+    "beste-rvs-theepot",
+    "beste-grote-theepot",
+    "beste-mooie-theepot",
+    "beste-emaille-theepot",
+    "beste-koperen-theepot",
+    "beste-theepot-met-kopjes",
+    "beste-theepot-met-warmhouder",
+    "theepot-glas-of-keramiek",
+    "beste-grote-theeglazen",
+    "beste-theeglazen-ribbel",
+    "theeglazen-met-of-zonder-oor",
+    "beste-stapelbare-theeglazen",
+    "beste-theeglazen-met-schotel",
+    "beste-gekleurde-theeglazen",
+    "beste-glazen-theemokken",
+    "beste-theeglazen-horeca",
+    "beste-theeglas-met-filter",
+    "thee-ei-of-theezeef",
+    "muntplant-verzorgen",
+    "munt-stekken",
+    "munt-snoeien-en-oogsten",
+    "munt-zaaien",
+    "munt-kweken-in-pot",
+    "marokkaanse-munt-plant",
+    "kruiden-kweken-binnen",
+    "beste-kweekset-kruiden",
+    "munt-bloeit"
+  ],
+  "rationale": "Eerst pagina's met commerciële intentie, lage moeilijkheid en bol-aanbod (theepotten, theeglazen, Marokkaanse muntthee), zodat de site vroeg iets heeft om de subsitecode op aan te vragen. De gezondheidspagina komt pas in week 6, na de eerste kooppagina's en met bronnen. Voorbeeldartikelen worden in de weken 6 tot 8 vervangen."
+}

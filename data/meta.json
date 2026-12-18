@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-18",
+  "site": "muntthee.nl",
+  "market": {
+    "country": "nl",
+    "language": "nl",
+    "engine": "google.nl",
+    "device": "desktop"
+  },
+  "source": {
+    "tool": "SE Ranking Data API (MCP, alleen lezende DATA_-tools)",
+    "volumeNote": "Maandelijks zoekvolume (gemiddelde, afgerond door SE Ranking). Waarden van 10 zijn vaak een ondergrens, geen echte telling. Geen data betekent niet dat er geen vraag is.",
+    "serpChecked": [
+      "muntthee",
+      "theepot glas",
+      "muntplant kopen"
+    ],
+    "serpNote": "Intentie van de andere pagina's komt uit SE Ranking (intentiecodes en SERP-kenmerken) en de formulering van het zoekwoord, niet uit een eigen SERP-controle. De writer controleert de SERP bij elk issue (veld intentBasis).",
+    "creditsUsed": 3270,
+    "creditsLeftAfterRun": 246730,
+    "subscriptionNote": "getSubscription meldt status 'expired' met einddatum 2026-07-01, maar de API leverde gewoon data en er stonden 250.000 units. Controleer in SE Ranking of het abonnement echt loopt."
+  },
+  "definitions": {
+    "volume": "Pagina: volume van het primaire keyword plus de related-keywords. Varianten (spelling, spatie, woordvolgorde, enkelvoud en meervoud) tellen niet mee. Dit is bewust een voorzichtige ondergrens.",
+    "keywordKind": {
+      "primary": "Hoofdzoekwoord van de pagina.",
+      "variant": "Zelfde zoekopdracht in andere vorm; wordt door dezelfde pagina bediend, volume telt niet mee.",
+      "related": "Eigen onderwerp of eigen zoekvraag die dezelfde pagina ook beantwoordt; volume telt mee.",
+      "head": "Kopterm die te moeilijk is voor nu; telt niet mee. Pillar-pagina's richten zich er pas op als de spokes staan.",
+      "skipped": "Bewust niet gepland, reden in skipReason.",
+      "unassigned": "Nog geen pagina."
+    },
+    "difficulty": "SE Ranking keyword difficulty (0 tot 100) van het primaire keyword.",
+    "commercialFit": "Inschatting hoe goed er bol-producten bij passen: high, medium, low. Controleer met de bol Catalog API zodra die gekoppeld is.",
+    "priority": "high, medium of low, op basis van volume, moeilijkheid, intentie en bol-aanbod.",
+    "status": [
+      "idea",
+      "planned",
+      "issue-open",
+      "pr-open",
+      "merged",
+      "live"
+    ],
+    "intentBasis": [
+      "serp",
+      "keyword"
+    ],
+    "role": [
+      "pillar",
+      "spoke"
+    ]
+  },
+  "decisionsForStijn": [
+    "Kruidenthee in het algemeen is nu geen cluster. De data (tisane 590, thee kruiden 320, kruidenthee kopen 210) is klein en vol merknamen. Wil je er later een tiende cluster van maken?",
+    "Het kerngebied muntthee is klein: de hele muntthee-kern bij elkaar is enkele duizenden zoekopdrachten per maand. Het verkeer zit vooral bij accessoires (theepotten, theeglazen). Dat past bij de keuze om accessoires erbij te nemen, maar het betekent dat de omzet eerder uit theepotten dan uit muntthee komt."
+  ],
+  "counts": {
+    "clusters": 9,
+    "pages": 74,
+    "keywords": 278,
+    "planned": 24,
+    "skippedKeywords": 34
+  }
+}

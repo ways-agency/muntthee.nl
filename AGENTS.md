@@ -20,7 +20,7 @@ De mens (Stijn) is eindredacteur: elke wijziging gaat via een PR die hij merget.
 - Scope: muntthee als kern, accessoires eromheen. URL-structuur: `/muntthee/` (kern), `/accessoires/`, `/beste/`, `/vergelijk/`, met onderwerpen als `/muntthee/soorten-munt/`. Overzichten: `/koopgidsen/` (alle koopgidsen, waar ze ook staan) en `/zoeken/`. Vaste pagina: `/over-ons/`. Geen losse `/reviews/`. Alle interne links eindigen op een slash.
 - Reviews: eerlijk "op basis van onderzoek" (specificaties en ervaringen van kopers). Nooit "getest" of "geproefd" zolang dat niet echt gebeurd is. Pagina "Over ons" is kort: "wij" en "de redactie", geen persoonsnamen, geen verzonnen auteur, geen AI-blok (Stijn, 17 dec). Ze legt uit hoe we kiezen (`#hoe-we-kiezen`) en hoe we verdienen (`#geld-verdienen`).
 - Gezondheid: alleen met bron en vaste disclaimer, nooit genezing, nooit "helpt tegen". Harde regels staan in `.claude/skills/affiliate-content-rules/`.
-- Keyworddata: DataForSEO. Search Console zodra de site live is. Geen Ahrefs of Semrush.
+- Keyworddata: SE Ranking (Data API via de MCP-connector, abonnement van Stijn), DataForSEO alleen als SE Ranking iets mist. Search Console zodra de site live is. Geen Ahrefs of Semrush.
 - Poort voor content is **toegevoegde waarde per pagina** (veld `ownContribution`), niet "AI of niet". Elke site krijgt eigen teksten; nooit dezelfde artikelen over meerdere sites hergebruiken.
 - Evaluatie na ongeveer zes maanden, met vooraf afgesproken criteria, voordat we opschalen naar meer sites.
 - Budget: zo laag mogelijk. Voorstel (nog niet bevestigd): eenmalig €25–50 research, daarna ongeveer €10 per maand.
@@ -49,6 +49,8 @@ layers/affiliate/         GENERIEK deel, auto-registered Nuxt layer (gaat mee na
   app/app.config.ts       Standaardteksten van de vaste blokken (site overschrijft ze)
 public/                   statische bestanden
 server/                   alleen site-specifieke server-code, voorlopig leeg
+data/                     Keyword-analyse en planning als JSON (zie Keyworddata): meta, clusters, pages, keywords, planning
+scripts/                  check-keyword-data.mjs controleert data/ op verwijzingen en regels
 .claude/skills/           regels en templates per paginatype
 content.config.ts         collectie `articles`, gebruikt het schema uit de layer
 components.json           shadcn-vue configuratie (wijst naar de layer)
@@ -97,6 +99,7 @@ pnpm install
 pnpm dev
 pnpm generate     # volledig statische build naar .output/public
 pnpm typecheck
+node scripts/check-keyword-data.mjs   # controle van data/*.json
 ```
 
 Node 22 of nieuwer. Kopieer `.env.example` naar `.env` voor de bol-gegevens.
@@ -110,7 +113,7 @@ Vier **voorbeeldartikelen** met placeholders (frontmatter `example: true`, met e
 Nog niet gebouwd (volgende PR's, klein en apart):
 
 1. bol Catalog API bij build: productdata per EAN ophalen en cachen. Eerst de API-voorwaarden (art. 3.7, opslaan van data) nalopen. Er zijn nog geen API-gegevens in `.env`.
-2. Keyword-analyse (DataForSEO), clusters en de planner-schedule.
+2. De planner-schedule: maakt uit `data/` GitHub issues met een content brief. De keyword-analyse zelf staat er (18 dec 2026, zie Keyworddata).
 3. Checker: de rubric staat in `affiliate-content-rules`; de vaste controles (gates) nog als script bouwen.
 4. Aanvragen van een eigen bol-subsitecode, als er genoeg goede pagina's staan.
 5. Paginering van overzichten, pas als een lijst boven ongeveer 24 artikelen komt. Eerst lange lijsten opsplitsen in onderwerpen. Dan statische pad-URL's (`/beste/pagina/2/`, geen `?pagina=`): pagina 2 en verder met eigen canonical, zonder noindex, niet in de sitemap, intro alleen op pagina 1.
@@ -129,5 +132,17 @@ Techniek-notities:
 - Een artikel hoort bij een rubriek via zijn map, of via `category` in de frontmatter (pad van een rubriek of onderwerp uit de navigatie). Een artikel mag niet hetzelfde pad hebben als een onderwerp (`/muntthee/verse-munt-zetten/` is een onderwerp; het artikel heet daarom `verse-muntthee-zetten`).
 - De inhoudsopgave komt uit de tekst zelf: alle h2's plus de blokken met een eigen kop (`::how-we-assess`, `::health-note`, zie `tocBlocks`).
 - Zoeken is statisch: `/search-index.json` wordt bij de build gemaakt en de zoekpagina zoekt in de browser. Zonder zoekopdracht toont `/zoeken/` alle artikelen (ook de bestemming van "Alle artikelen" op de homepage).
+
+## Keyworddata (`data/`)
+
+Eerste keyword-analyse van 18 dec 2026 (SE Ranking, Google.nl, NL). De repo is de bron; het dashboard leest alleen. Vijf bestanden:
+
+- `meta.json`: bron, markt, definities, wat is gecontroleerd en wat niet, open beslissingen.
+- `clusters.json`: 9 clusters (hub-and-spoke), met pijler, spokes en totaalvolume. Elk cluster hoort bij een onderwerp uit de navigatie (`hubPath`).
+- `pages.json`: één record per geplande pagina: type, pad, werktitel, `category`, intentie (`intentBasis`: `serp` of `keyword`), hoofdzoekwoord, volume, moeilijkheid, `health`, `commercialFit`, `priority`, `status`, `plannedWeek`, voorstel voor `ownContribution`. Een voorbeeldartikel dat vervangen wordt staat in `replacesExample`.
+- `keywords.json`: alle keywords met volume, moeilijkheid, cpc en intentie, gekoppeld aan een pagina (`pageId`, `kind`: primary, variant, related, head, skipped). Bewust niet gekozen keywords hebben een `skipReason`.
+- `planning.json`: weken (maandag) met 2 tot 3 pagina's, plus de ongeplande rest.
+
+Regels: het volume van een pagina is het primaire keyword plus de `related`-keywords; varianten tellen niet mee (voorzichtige ondergrens). `status` loopt `idea`, `planned`, `issue-open`, `pr-open`, `merged`, `live`. Alleen de SERP's van `muntthee`, `theepot glas` en `muntplant kopen` zijn bekeken; de writer controleert de SERP per issue en past de intentie aan als die afwijkt. Het veld `ownContribution` in `pages.json` is een voorstel, geen tekst voor de frontmatter. Draai na elke wijziging `node scripts/check-keyword-data.mjs`.
 
 Open punten: budget bevestigen, categorie-indeling commissie controleren bij bol, bol API-voorwaarden art. 3.7.

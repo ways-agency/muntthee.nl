@@ -1,0 +1,175 @@
+[
+  {
+    "id": "muntthee-maken",
+    "title": "Muntthee maken",
+    "hubPath": "/muntthee/verse-munt-zetten/",
+    "pillar": "muntthee-maken",
+    "spokes": [
+      "verse-muntthee-zetten",
+      "muntthee-met-gember",
+      "koude-muntthee",
+      "chocolade-muntthee",
+      "beste-glazen-voor-muntthee"
+    ],
+    "pageCount": 6,
+    "spokeCount": 5,
+    "volume": 660,
+    "note": "Veel receptensites in de zoekresultaten. Alleen een eigen invalshoek (welke munt, welk glas of pot, wat je nodig hebt) maakt hier verschil."
+  },
+  {
+    "id": "marokkaanse-muntthee",
+    "title": "Marokkaanse muntthee",
+    "hubPath": "/muntthee/recepten/",
+    "pillar": "marokkaanse-muntthee",
+    "spokes": [
+      "marokkaanse-muntthee-maken",
+      "marokkaanse-muntthee-kopen",
+      "beste-marokkaanse-theeglaasjes",
+      "marokkaanse-theepot"
+    ],
+    "pageCount": 5,
+    "spokeCount": 4,
+    "volume": 1000,
+    "note": "Beste kans in het kerngebied: lage moeilijkheid, duidelijke aankoopkoppeling (glaasjes, theepot, losse thee)."
+  },
+  {
+    "id": "soorten-munt",
+    "title": "Soorten munt en muntthee kiezen",
+    "hubPath": "/muntthee/soorten-munt/",
+    "pillar": "soorten-munt-voor-thee",
+    "spokes": [
+      "kruizemunt-aarmunt-spearmint",
+      "spearmint-thee",
+      "pepermuntthee-of-muntthee",
+      "mint-of-munt",
+      "groene-munt-thee",
+      "muntthee-kopen",
+      "beste-muntthee",
+      "losse-munt-of-builtjes"
+    ],
+    "pageCount": 9,
+    "spokeCount": 8,
+    "volume": 2800,
+    "note": "Spearmint thee is een commerciële zoekterm met lage moeilijkheid. Het volume schommelt per maand sterk."
+  },
+  {
+    "id": "gezondheid",
+    "title": "Gezondheid en bronnen",
+    "hubPath": "/muntthee/gezondheid-en-bronnen/",
+    "pillar": "is-muntthee-gezond",
+    "spokes": [
+      "muntthee-zwanger-borstvoeding",
+      "muntthee-en-bloeddruk",
+      "nadelen-muntthee",
+      "is-munt-gezond",
+      "muntthee-met-honing-gezond",
+      "muntthee-voor-het-slapen",
+      "pepermuntthee-gezond"
+    ],
+    "pageCount": 8,
+    "spokeCount": 7,
+    "volume": 3590,
+    "note": "Meeste zoekvolume in het kerngebied, maar weinig affiliate-waarde en gevoelig onderwerp. Alleen met bron en vaste disclaimer, nooit genezing of 'helpt tegen'."
+  },
+  {
+    "id": "bewaren-en-drogen",
+    "title": "Munt bewaren, drogen en thee opbergen",
+    "hubPath": "/muntthee/bewaren-en-drogen/",
+    "pillar": "verse-munt-bewaren",
+    "spokes": [
+      "munt-invriezen",
+      "munt-drogen",
+      "beste-theeblikken",
+      "beste-thee-organizer",
+      "thee-bewaren"
+    ],
+    "pageCount": 6,
+    "spokeCount": 5,
+    "volume": 1640,
+    "note": "Informatief (munt) plus twee producttypen met bol-aanbod (theeblikken, organizers)."
+  },
+  {
+    "id": "theepotten",
+    "title": "Theepotten",
+    "hubPath": "/accessoires/theepotten/",
+    "pillar": "theepot-kopen",
+    "spokes": [
+      "beste-glazen-theepot",
+      "beste-theepot-voor-losse-thee",
+      "beste-keramische-theepot",
+      "theepot-voor-inductie",
+      "beste-kleine-theepot",
+      "beste-rvs-theepot",
+      "beste-grote-theepot",
+      "beste-mooie-theepot",
+      "beste-emaille-theepot",
+      "beste-koperen-theepot",
+      "beste-theepot-met-kopjes",
+      "beste-theepot-met-warmhouder",
+      "theepot-glas-of-keramiek"
+    ],
+    "pageCount": 14,
+    "spokeCount": 13,
+    "volume": 5620,
+    "note": "Grootste commerciële cluster. De kopterm 'theepot' (8.100) is te moeilijk; de lange staart is laag in moeilijkheid. Zoekresultaten zijn webwinkels, maar redactionele lijsten ranken ook."
+  },
+  {
+    "id": "theeglazen",
+    "title": "Theeglazen",
+    "hubPath": "/accessoires/theeglazen/",
+    "pillar": "theeglazen-kiezen",
+    "spokes": [
+      "beste-dubbelwandige-theeglazen",
+      "beste-mooie-theeglazen",
+      "beste-grote-theeglazen",
+      "beste-theeglazen-ribbel",
+      "theeglazen-met-of-zonder-oor",
+      "beste-stapelbare-theeglazen",
+      "beste-theeglazen-met-schotel",
+      "beste-gekleurde-theeglazen",
+      "beste-glazen-theemokken",
+      "beste-theeglazen-horeca"
+    ],
+    "pageCount": 11,
+    "spokeCount": 10,
+    "volume": 3780,
+    "note": "Koptermen (theeglazen 8.100, theeglas 1.800) zijn erg moeilijk (73–79). Winkelnamen (HEMA, Blokker, Douwe Egberts) laten we liggen."
+  },
+  {
+    "id": "infusers-en-zeefjes",
+    "title": "Infusers en zeefjes",
+    "hubPath": "/accessoires/infusers-en-zeefjes/",
+    "pillar": "theezeef-thee-ei-of-infuser",
+    "spokes": [
+      "beste-theezeef",
+      "beste-thee-ei",
+      "beste-theeglas-met-filter",
+      "thee-ei-of-theezeef"
+    ],
+    "pageCount": 5,
+    "spokeCount": 4,
+    "volume": 2490,
+    "note": "Klein cluster, wel laag in moeilijkheid en met duidelijk bol-aanbod."
+  },
+  {
+    "id": "munt-kweken",
+    "title": "Munt kweken en verzorgen",
+    "hubPath": "/accessoires/planten-en-kweken/",
+    "pillar": "muntplant",
+    "spokes": [
+      "muntplant-verzorgen",
+      "munt-stekken",
+      "munt-snoeien-en-oogsten",
+      "munt-zaaien",
+      "munt-kweken-in-pot",
+      "marokkaanse-munt-plant",
+      "kruiden-kweken-binnen",
+      "beste-kweekset-kruiden",
+      "munt-bloeit"
+    ],
+    "pageCount": 10,
+    "spokeCount": 9,
+    "volume": 2900,
+    "note": "Vooral informatief. 'Muntplant kopen' laten we liggen: de zoekresultaten zijn kwekerijen en tuincentra."
+  }
+]

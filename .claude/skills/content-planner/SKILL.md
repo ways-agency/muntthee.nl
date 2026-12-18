@@ -46,7 +46,7 @@ Jij levert wat het script niet uit `data/` kan halen: de SERP-samenvatting, prod
 5. **Bronnen** bij `health: true`: Voedingscentrum, EFSA, NVWA, RIVM, Europees claimsregister, peer-reviewed. Geen affiliate-blogs of webshops. Vind je er geen, laat `sources` weg; de writer zoekt dan zelf of stopt.
 6. Schrijf het JSON-bestand (formaat hieronder) en draai opnieuw droog: `node scripts/plan-issues.mjs --enrich /tmp/planner-2026-12-21.json`. Lees de briefs door, en let op GEBLOKKEERD-regels.
 7. Maak de issues met `--create`: `node scripts/plan-issues.mjs --enrich /tmp/planner-2026-12-21.json --create`. Het script maakt de labels `content-brief`, `type:<type>` en `gezondheid` zelf aan. Draai `node scripts/check-keyword-data.mjs` opnieuw.
-8. Zet de wijziging in `data/pages.json` in een kleine PR op de branch `planner/week-2026-12-21` met als titel "Planner: issues voor week van 21 december". De PR bevat alleen `data/pages.json`. Noem in de beschrijving de issues, de geblokkeerde pagina's en waarom.
+8. Zet de wijziging in `data/pages.json` in een kleine PR op de branch `claude/planner-week-2026-12-21` met als titel "Planner: issues voor week van 21 december". De PR bevat alleen `data/pages.json`. Noem in de beschrijving de issues, de geblokkeerde pagina's en waarom.
 9. Meld het resultaat: welke issues zijn aangemaakt (met nummer), welke pagina's geblokkeerd zijn en wat ervoor nodig is, en waar de SERP afweek van de keyword-data.
 
 ## Formaat van het enrich-bestand

@@ -29,8 +29,11 @@ export const articleSchema = z.object({
   // Voorbeeldartikel met placeholders: toont een duidelijke melding. Weghalen voor livegang.
   example: z.boolean().default(false),
 
-  // Leestijd in minuten. Wordt bij de build berekend uit de tekst; niet zelf invullen.
-  readingTime: z.number().optional(),
+  // Berekende velden: bij de build uit de tekst gehaald (build/computed-fields.ts). Niet zelf invullen.
+  readingTime: z.number().optional(), // minuten
+  wordCount: z.number().optional(),
+  bolEans: z.array(z.string()).default([]), // EAN's uit de ::bol-card-blokken in de tekst
+  internalLinks: z.array(z.string()).default([]), // interne links in de tekst (pad, zonder anker)
 
   publishedAt: z.string(),
   updatedAt: z.string(),

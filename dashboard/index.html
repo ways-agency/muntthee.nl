@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muntthee.nl dashboard</title>
+<meta name="claude:search" content="Privé dashboard voor de affiliate-site muntthee.nl. Vijf schermen: overzicht met launch-voortgang, keywords en clusters met zoekvolume en moeilijkheid, een weekkalender met geplande artikelen, prestaties en gezondheid. Warm papier, diepgroen, Fraunces en Figtree, naar het design system van de site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f1e4;--surface:#fffdf8;--ink:#1c2b22;--muted:#4f5f55;
+  --primary:#2b6848;--primary-soft:#dee1d1;--primary-line:#b5c5b2;--cta:#f0b13f;--line:#d7d5c9;
+  --stock-out:#8a3b12;
+  --beste-bg:#dcebdd;--beste-ink:#1f4d35;--vergelijking-bg:#f8e4b8;--vergelijking-ink:#6b4410;
+  --koopgids-bg:#f2d9ca;--koopgids-ink:#7a3412;--uitleg-bg:#e8e2d0;--uitleg-ink:#3f4a41;
+  --s-idea:#b9b5a4;--s-planned:#8fae9a;--s-issue:#5f8fa8;--s-pr:#e0a431;--s-merged:#2b6848;--s-live:#17402c;
+  --display:"Fraunces",Georgia,serif;--body:"Figtree",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;letter-spacing:-.005em}
+h1{font-size:40px;line-height:1.1}
+h2{font-size:24px;line-height:1.2}
+h3{font-size:18px;line-height:1.25}
+p{margin:0}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--primary)}
+.muted{color:var(--muted)}
+.small{font-size:15px;line-height:22px}
+.cap{font-size:14px;line-height:20px;color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:600;font-size:22px;color:var(--ink);white-space:nowrap}
+.brand svg{color:var(--primary)}
+.brand small{font-family:var(--body);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-left:4px}
+nav[role=tablist]{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto;padding:4px;background:var(--primary-soft);border-radius:999px;max-width:100%}
+nav[role=tablist]::-webkit-scrollbar{display:none}
+.tab{border:0;background:transparent;padding:8px 16px;border-radius:999px;font-weight:600;font-size:15px;color:var(--muted);white-space:nowrap;min-height:40px}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(28,43,34,.12)}
+.tab .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);margin-left:8px}
+
+main.wrap{padding-top:32px;padding-bottom:64px}
+.pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.pagehead p{margin-top:6px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:14px;font-weight:600;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--s-pr);display:inline-block}
+
+/* cards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:24px}
+.card>header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.grid{display:grid;gap:24px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g21{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start}
+.g2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.stack{display:grid;gap:24px}
+.stack>*,.grid>*{min-width:0}
+.stat{padding:20px 24px;border-radius:20px}
+.stat .l{font-size:15px;color:var(--muted)}
+.stat .v{font-family:var(--display);font-weight:600;font-size:44px;line-height:1.1;margin:6px 0 4px}
+.stat .s{font-size:14px;line-height:20px;color:var(--muted)}
+.bar{height:10px;border-radius:999px;background:var(--primary-soft);overflow:hidden;display:flex}
+.bar>span{display:block;height:100%}
+
+/* badges */
+.badge{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.04em;padding:2px 12px;border-radius:999px;white-space:nowrap}
+.t-best-of{background:var(--beste-bg);color:var(--beste-ink)}
+.t-comparison{background:var(--vergelijking-bg);color:var(--vergelijking-ink)}
+.t-buyers-guide{background:var(--koopgids-bg);color:var(--koopgids-ink)}
+.t-explainer{background:var(--uitleg-bg);color:var(--uitleg-ink)}
+.st{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;white-space:nowrap}
+.st i{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+
+/* lists */
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.checks li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:22px}
+.ck{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--primary-line);display:grid;place-items:center;margin-top:0;color:#fff}
+.ck.on{background:var(--primary);border-color:var(--primary)}
+.ck svg{display:none}.ck.on svg{display:block}
+.pill-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pill-list li{padding:12px 16px;border-radius:12px;background:var(--paper);border:1px solid var(--line);font-size:15px;line-height:22px}
+.pill-list a{color:var(--primary);font-weight:600}
+.empty-line{padding:14px 16px;border-radius:12px;border:1px dashed var(--primary-line);color:var(--muted);font-size:15px}
+
+/* weekkaarten */
+.mini{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.mini .tt{font-family:var(--display);font-weight:600;font-size:16px;line-height:1.25;margin:6px 0 4px}
+.mini .mm{font-size:14px;color:var(--muted)}
+.mini.live{background:var(--beste-bg)}
+.minis{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+
+/* clusters */
+.cl{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr) 300px;gap:8px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;color:inherit;border-radius:0}
+.cl:first-of-type{border-top:0}
+.cl:hover .cl-n{color:var(--primary)}
+.cl-n{font-weight:600}
+.cl-bar{height:14px;border-radius:999px;background:var(--primary-soft);overflow:hidden;display:flex}
+.cl-bar span{display:block;height:100%;background:var(--primary)}
+.cl-bar span.q{background:var(--primary-line)}
+.cl-v{font-size:14px;color:var(--muted);text-align:right}
+.cls-full .cl{grid-template-columns:minmax(150px,220px) minmax(0,1fr) 410px}
+.cl-v b{color:var(--ink)}
+
+/* tabel */
+.tools{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.tools select,.tools input{height:44px;border-radius:999px;border:1px solid var(--line);background:var(--surface);padding:0 16px;font-size:15px;min-width:0}
+.tools input{flex:1 1 200px}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:var(--primary-soft);gap:4px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px;color:var(--muted);min-height:36px}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(28,43,34,.12)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:22px}
+th{background:var(--primary-soft);text-align:left;font-weight:600;padding:10px 14px;white-space:nowrap;position:sticky;top:0}
+th button{border:0;background:none;font-weight:600;padding:0;display:inline-flex;gap:6px;align-items:center}
+td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+td.r,th.r{text-align:right}
+td .kw{font-size:14px;color:var(--muted)}
+.kd{display:inline-flex;align-items:center;gap:8px;justify-content:flex-end}
+.kd i{width:44px;height:6px;border-radius:99px;background:var(--primary-soft);display:inline-block;position:relative;overflow:hidden}
+.kd i b{position:absolute;left:0;top:0;bottom:0}
+.more{margin-top:16px;display:flex;justify-content:center}
+.btn{border:1px solid var(--primary);background:transparent;color:var(--primary);border-radius:999px;padding:10px 20px;font-weight:600;min-height:44px}
+.btn:hover{background:var(--primary-soft)}
+.iconbtn{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center}
+.iconbtn:hover{background:var(--primary-soft)}
+.iconbtn:disabled{opacity:.4;cursor:default}
+
+/* scatter */
+.scatter{position:relative}
+.scatter svg{display:block;width:100%;height:auto;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;padding:8px 12px;border-radius:12px;font-size:14px;line-height:20px;max-width:260px;z-index:5;opacity:0;transition:opacity .1s}
+.tip b{display:block;font-family:var(--display);font-weight:600;font-size:15px}
+.dotp{cursor:pointer}
+
+/* kalender */
+.calhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.calhead h2{margin:0 8px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:24px;background:var(--surface);overflow:hidden}
+.day{border-left:1px solid var(--line);min-height:260px;display:flex;flex-direction:column}
+.day:first-child{border-left:0}
+.day .dh{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
+.day .dh b{font-family:var(--display);font-size:20px;margin-left:6px}
+.day .dh small{font-size:14px;color:var(--muted);font-weight:400}
+.day.today{background:color-mix(in srgb,var(--cta) 10%,var(--surface))}
+.day.today .dh b{color:var(--primary)}
+.day .db{padding:10px;display:grid;gap:10px;align-content:start}
+.post{display:block;padding:10px 12px;border-radius:14px;background:var(--paper);border:1px solid var(--line);position:relative}
+.post .tt{font-weight:600;font-size:15px;line-height:20px;margin:6px 0 4px}
+.post .mm{font-size:14px;color:var(--muted);line-height:20px}
+.post .sd{position:absolute;top:12px;right:12px;width:10px;height:10px;border-radius:50%}
+.post.live{background:var(--beste-bg)}
+.weeklist{display:grid;gap:0}
+.wk{display:grid;grid-template-columns:150px 1fr;gap:12px 20px;padding:14px 0;border-top:1px solid var(--line);align-items:start}
+.wk:first-child{border-top:0}
+.wk .wd{font-weight:600}
+.wk .chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:14px;line-height:20px}
+.chip i{width:10px;height:10px;border-radius:50%}
+.launch{margin:10px 0;padding:10px 16px;border-radius:12px;background:var(--vergelijking-bg);color:var(--vergelijking-ink);font-weight:600;font-size:15px;display:flex;gap:10px;align-items:center}
+
+/* lege staat */
+.emptyhero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.ghost{display:grid;gap:16px;opacity:.7}
+.ghost .gs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ghost .gs div,.ghost .gc{border:1px dashed var(--primary-line);border-radius:16px;padding:14px;background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(43,104,72,.05) 10px 20px)}
+.ghost .gs b{display:block;height:28px}
+.ghost .gc{height:140px;display:flex;align-items:flex-end;gap:8px}
+.ghost .gc span{flex:1;background:var(--primary-line);border-radius:6px 6px 0 0;opacity:.6}
+.later{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--vergelijking-bg);color:var(--vergelijking-ink);font-size:13px;font-weight:600;letter-spacing:.04em;margin-bottom:12px}
+.hcards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.hcards .card{padding:20px;border-radius:20px;border-style:dashed}
+.hcards h3{margin-bottom:6px}
+
+footer.f{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.err{padding:48px 24px;text-align:center}
+.src{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-bottom:24px;padding:8px 8px 8px 16px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:14px;line-height:20px;color:var(--muted)}
+.src>i{width:8px;height:8px;border-radius:50%;background:var(--s-idea);flex:none}
+.src>span{flex:1 1 240px;padding:6px 0}
+.src.on>i{background:var(--primary)}
+.src.part>i{background:var(--s-pr)}
+.src.busy>i{background:var(--s-issue);animation:pulse 1.2s ease-in-out infinite}
+.src.warn{background:var(--koopgids-bg);border-color:transparent;color:var(--koopgids-ink);font-weight:600}
+.src.warn>i{background:var(--koopgids-ink)}
+.src details{flex-basis:100%;padding:0 0 6px;font-weight:400}
+.src summary{cursor:pointer;font-weight:600}
+.src ul{margin:6px 0 0;padding-left:20px}
+.btn.sm{padding:8px 18px;font-size:14px;background:var(--surface)}
+@keyframes pulse{50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.src.busy>i{animation:none}}
+.nowrap{white-space:nowrap}
+a.ref{color:var(--primary);font-weight:600;font-size:14px;text-decoration:underline;text-decoration-color:var(--primary-line);text-underline-offset:3px}
+details.topics{margin-top:8px}
+details.topics summary{cursor:pointer;color:var(--primary);font-weight:600;font-size:14px}
+.topic-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.topic-list li{display:flex;justify-content:space-between;gap:12px;font-size:14px;line-height:20px;padding:6px 10px;border-radius:8px;background:var(--paper)}
+.topic-list li.gap{background:var(--koopgids-bg);color:var(--koopgids-ink);font-weight:600}
+.ck.warn{border-color:var(--stock-out)}
+
+@media (max-width:900px){
+  .g21{grid-template-columns:1fr}
+  .emptyhero{grid-template-columns:1fr}
+  .week{grid-template-columns:1fr}
+  .day{border-left:0;border-top:1px solid var(--line);min-height:0}
+  .day:first-child{border-top:0}
+  .day.empty{display:none}
+  .cl,.cls-full .cl{grid-template-columns:1fr;gap:6px}
+  .cl-v{text-align:left}
+  .wk{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  h1{font-size:32px}
+  .card{padding:20px 16px;border-radius:20px}
+  .stat{padding:16px}
+  .stat .v{font-size:36px}
+  nav[role=tablist]{margin-left:0;width:100%}
+  .g2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.1-6.3C9.2 14.1 12 13 14 11"/></svg>
+      muntthee.nl <small>dashboard</small>
+    </div>
+    <nav role="tablist" aria-label="Schermen" id="tabs"></nav>
+  </div>
+</header>
+<main class="wrap" id="app" aria-live="polite"><div class="err muted">Laden…</div></main>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- hulpjes ---------- */
+  var NL = new Intl.NumberFormat('nl-NL');
+  var fmt = function (n) { return n == null ? '–' : NL.format(n); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
+  var MONTHS = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+  var MON3 = ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
+  var DAYS = ['Zo','Ma','Di','Wo','Do','Vr','Za'];
+  function pd(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function addDays(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function dLong(d) { return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); }
+  function dShort(d) { return d.getDate() + ' ' + MON3[d.getMonth()]; }
+  function rangeLabel(a, b) {
+    return a.getMonth() === b.getMonth() ? a.getDate() + ' – ' + b.getDate() + ' ' + MONTHS[b.getMonth()] : dShort(a) + ' – ' + dShort(b);
+  }
+
+  var TYPES = { 'best-of': 'Beste lijst', 'comparison': 'Vergelijking', 'buyers-guide': 'Koopgids', 'explainer': 'Uitleg' };
+  var TYPE_INK = { 'best-of': '#1f4d35', 'comparison': '#a8701c', 'buyers-guide': '#b4501f', 'explainer': '#6b7a6e' };
+  var STATUS = [
+    { id: 'idea', label: 'Idee', color: 'var(--s-idea)' },
+    { id: 'planned', label: 'Gepland', color: 'var(--s-planned)' },
+    { id: 'issue-open', label: 'Issue open', color: 'var(--s-issue)' },
+    { id: 'pr-open', label: 'PR open', color: 'var(--s-pr)' },
+    { id: 'merged', label: 'Gemerged', color: 'var(--s-merged)' },
+    { id: 'live', label: 'Live', color: 'var(--s-live)' }
+  ];
+  var SMAP = {}; STATUS.forEach(function (s) { SMAP[s.id] = s; });
+  var PRIO = { high: 'Hoog', medium: 'Midden', low: 'Laag' };
+  var KINDS = { primary: 'Hoofd', variant: 'Variant', related: 'Gerelateerd', head: 'Kopterm', skipped: 'Overgeslagen' };
+  var ICON_CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+  var ICON_L = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>';
+  var ICON_R = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
+
+  function badge(t) { return '<span class="badge t-' + esc(t) + '">' + esc(TYPES[t] || t) + '</span>'; }
+  function status(s) { var o = SMAP[s] || { label: s, color: '#999' }; return '<span class="st"><i style="background:' + o.color + '"></i>' + esc(o.label) + '</span>'; }
+
+  var D, byId = {}, clById = {};
+  var state = {
+    tab: 'overzicht',
+    f: { cluster: '', type: '', status: '', priority: '', q: '' },
+    sort: { key: 'volume', dir: -1 },
+    kwSort: { key: 'volume', dir: -1 },
+    view: 'paginas',
+    limit: 25,
+    kwLimit: 25,
+    calMode: 'week',
+    week: 0
+  };
+
+  var TABS = [
+    { id: 'overzicht', label: 'Overzicht' },
+    { id: 'keywords', label: 'Keywords en clusters' },
+    { id: 'kalender', label: 'Kalender' },
+    { id: 'prestaties', label: 'Prestaties', later: true },
+    { id: 'gezondheid', label: 'Gezondheid', later: true }
+  ];
+
+  /* ---------- data ----------
+     Live: de pagina leest de repo via de GitHub-koppeling van wie hem opent (capability mcp, connector "github").
+     Vangnet: data.json ernaast, een momentopname van dezelfde bestanden (dashboard/build-data.mjs).
+     Beide geven een bundel { generatedAt, files: { pad: tekst }, github: { available, prs, issues } }.
+     assemble() rekent daar alles uit, zodat live en momentopname op dezelfde manier tellen.
+     Mislukt live een deel (een bestand, de PR's), dan komt alleen dat deel uit de momentopname. */
+  var OWNER = 'ways-agency', REPO = 'muntthee.nl', GH = 'github';
+  var DATA_FILES = ['meta', 'clusters', 'pages', 'keywords', 'planning'].map(function (n) { return 'data/' + n + '.json'; });
+  var NAV_FILE = 'app/data/navigation.ts';
+  var OFF_CODES = ['not_granted', 'capability_disabled', 'capability_removed', 'user_changed'];
+  var DENIED = ['needs_reauth', 'server_not_connected', 'server_not_found', 'selection_required', 'not_in_manifest', 'approval_required', 'consent_required', 'blocked_by_policy', 'held_export'];
+  var snapshot = null, snapDone = false, live = null, mcp = null;
+  var src = { state: 'wait', code: '', message: '', note: '', at: null, parts: [] };   // wait | loading | live | off | error
+
+  function lower(s) { return String(s == null ? '' : s).toLowerCase(); }
+  function all(text, re, g) { var out = [], m; re.lastIndex = 0; while ((m = re.exec(text))) out.push(m[g]); return out; }
+  function isMd(f) { return /^content\/.+\.md$/.test(f); }
+  function hm(d) { return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+  function when(d) { return dShort(d) + ' om ' + hm(d); }
+
+  fetch('data.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (s) {
+    snapshot = s && s.files ? s : null; snapDone = true;
+    if (!D || !live || src.parts.length) show();
+  });
+
+  // claude.use bestaat alleen in de viewer van claude.ai; elders blijft het bij de momentopname.
+  if (window.claude && typeof window.claude.use === 'function') {
+    var waitTimer = setTimeout(function () { if (src.state === 'wait') { src.state = 'off'; drawSource(); } }, 20000);
+    window.claude.use('mcp').then(function (m) {
+      clearTimeout(waitTimer);
+      if (!m) { src.state = 'off'; drawSource(); if (snapDone && !D) show(); return; }
+      mcp = m; fetchLive(false);
+    }, function () { clearTimeout(waitTimer); src.state = 'off'; drawSource(); if (snapDone && !D) show(); });
+  } else src.state = 'off';
+
+  // Hooguit zes aanroepen tegelijk.
+  var active = 0, queue = [];
+  function limited(fn) {
+    return new Promise(function (res, rej) {
+      queue.push(function () { active++; fn().then(res, rej).then(function () { active--; pump(); }); });
+      pump();
+    });
+  }
+  function pump() { while (active < 6 && queue.length) queue.shift()(); }
+  function pause(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function shapeErr(what) { return { code: 'shape', message: what }; }
+
+  function fetchLive(refresh) {
+    src.state = 'loading'; src.parts = []; src.note = ''; drawSource();
+    var opts = { cache: { staleTime: 60000, gcTime: 864e5 } };
+    if (refresh) opts.cache.refresh = true;
+    var parts = [], files = {}, missing = [], gh = { prs: null, issues: null };
+    function call(tool, input) {
+      var args = { owner: OWNER, repo: REPO };
+      for (var k in input) args[k] = input[k];
+      var once = function () { return limited(function () { return mcp.callTool(GH, tool, args, opts); }); };
+      // Alleen leesacties; één nieuwe poging als de fout dat toestaat.
+      return once().catch(function (e) {
+        if (e && e.retryable) return pause(e.retryAfterMs || 500 + Math.random() * 1000).then(once);
+        throw e;
+      });
+    }
+    function fail(part) { return function (e) { parts.push({ part: part, code: (e && e.code) || 'error', message: (e && e.message) || String(e) }); }; }
+    function readFile(path) {
+      return call('get_file_contents', { path: path }).then(function (r) {
+        var t = fileText(r);
+        if (t == null || !looksRight(path, t)) throw shapeErr('get_file_contents, ' + path);
+        files[path] = t;
+      });
+    }
+    function listDir(path, depth) {
+      return call('get_file_contents', { path: path + '/' }).then(function (r) {
+        var list = listOf(r, ['entries', 'items', 'contents', 'files']);
+        if (!list) throw shapeErr('get_file_contents, ' + path + '/');
+        return Promise.all(list.map(function (e) {
+          var p = e.path || (path + '/' + e.name);
+          if (e.type === 'dir' && depth < 3) return listDir(p, depth + 1);
+          if (e.type !== 'dir' && /\.md$/.test(p)) return readFile(p).catch(function (err) { missing.push(p); fail(p)(err); });
+        }));
+      });
+    }
+    // Eerst één aanroep alleen: daarbij vraagt claude.ai zo nodig om toestemming.
+    readFile('data/pages.json').then(function () {
+      return Promise.all([stateFor('list_pull_requests'), stateFor('list_issues')]);
+    }).then(function (st) {
+      var jobs = DATA_FILES.concat([NAV_FILE]).filter(function (f) { return f !== 'data/pages.json'; }).map(function (f) { return readFile(f).catch(fail(f)); });
+      jobs.push(call('list_pull_requests', withState({ perPage: 100 }, st[0])).then(function (r) {
+        var l = listOf(r, ['pull_requests', 'pullRequests', 'items']); if (!l) throw shapeErr('list_pull_requests'); gh.prs = l;
+      }).catch(fail('open PR\'s')));
+      jobs.push(call('list_issues', withState({ perPage: 100 }, st[1])).then(function (r) {
+        var l = listOf(r, ['issues', 'items']); if (!l) throw shapeErr('list_issues'); gh.issues = l;
+      }).catch(fail('issues')));
+      var contentOk = false;
+      jobs.push(listDir('content', 0).then(function () { contentOk = true; }).catch(fail('content/')));
+      return Promise.all(jobs).then(function () {
+        live = { generatedAt: new Date().toISOString(), files: files, contentOk: contentOk, missing: missing, github: gh };
+        src.state = 'live'; src.at = new Date(); src.parts = parts;
+        show();
+      });
+    }).catch(function (e) {
+      // De eerste aanroep mislukte. Bij een tijdelijke fout na een eerdere live stand blijft die staan;
+      // zonder toegang (of zonder koppelingen in deze weergave) gaat het terug naar de momentopname.
+      var code = (e && e.code) || 'error', msg = (e && e.message) || '';
+      if (live && DENIED.indexOf(code) < 0 && OFF_CODES.indexOf(code) < 0) { src.state = 'live'; src.note = 'Vernieuwen lukte niet: ' + errText(code, msg); drawSource(); return; }
+      live = null;
+      if (OFF_CODES.indexOf(code) >= 0) src.state = 'off';
+      else { src.state = 'error'; src.code = code; src.message = msg; }
+      if (snapDone) show();
+    });
+  }
+  function withState(input, s) { if (s) input.state = s; return input; }
+  // De open-waarde van het state-filter verschilt per versie (open of OPEN); lees hem uit het schema van de tool.
+  function stateFor(tool) {
+    var fallback = tool === 'list_issues' ? 'OPEN' : 'open';
+    if (typeof mcp.describeTool !== 'function') return Promise.resolve(fallback);
+    return mcp.describeTool(GH, tool).then(function (t) {
+      var p = t && t.inputSchema && t.inputSchema.properties, s = p && p.state;
+      if (!p) return fallback;
+      if (!s) return null;
+      var e = s.enum || (s.items && s.items.enum);
+      if (!e) return fallback;
+      for (var i = 0; i < e.length; i++) if (lower(e[i]) === 'open') return e[i];
+      return null;
+    }, function () { return fallback; });
+  }
+  function b64(s) {
+    var bin = atob(String(s).replace(/\s/g, '')), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+  function tryJson(t) { try { return JSON.parse(t); } catch (e) { return null; } }
+  // Bestandsinhoud: als embedded resource (GitHub MCP), als base64 zoals de REST API, of als gewone tekst.
+  function fileText(r) {
+    var c = (r && r.content) || [], i, b;
+    for (i = 0; i < c.length; i++) {
+      b = c[i];
+      if (b && b.type === 'resource' && b.resource) {
+        if (typeof b.resource.text === 'string') return b.resource.text;
+        if (typeof b.resource.blob === 'string') return b64(b.resource.blob);
+      }
+    }
+    var p = r && r.payload;
+    if (p && typeof p === 'object' && !Array.isArray(p) && typeof p.content === 'string') return p.encoding === 'base64' ? b64(p.content) : p.content;
+    for (i = 0; i < c.length; i++) {
+      b = c[i];
+      if (b && b.type === 'text' && typeof b.text === 'string' && !/^successfully downloaded/i.test(b.text)) return b.text;
+    }
+    return null;
+  }
+  function looksRight(path, t) {
+    if (/\.json$/.test(path)) return tryJson(t) != null;
+    if (path === NAV_FILE) return t.indexOf('sections:') >= 0;
+    if (/\.md$/.test(path)) return /^---\r?\n/.test(t);
+    return true;
+  }
+  // Een lijst uit een antwoord: als array, onder een bekende sleutel, of één JSON-blok per item.
+  function listOf(r, keys) {
+    var c = [r && r.payload], items = [];
+    ((r && r.content) || []).forEach(function (b) { if (b && b.type === 'text') c.push(tryJson(b.text)); });
+    for (var i = 0; i < c.length; i++) {
+      var x = c[i];
+      if (Array.isArray(x)) return x;
+      if (x && typeof x === 'object') {
+        for (var k = 0; k < keys.length; k++) if (Array.isArray(x[keys[k]])) return x[keys[k]];
+        if (i > 0 && (x.number != null || x.path != null)) items.push(x);
+      }
+    }
+    return items.length ? items : null;
+  }
+
+  // Live waar het lukte, de rest uit de momentopname.
+  function combine() {
+    var s = snapshot, l = live, files = {}, from = [];
+    if (!s && !l) return null;
+    DATA_FILES.concat([NAV_FILE]).forEach(function (f) {
+      if (l && l.files[f] != null) files[f] = l.files[f];
+      else if (s && s.files[f] != null) { files[f] = s.files[f]; if (l) from.push(f); }
+    });
+    if (l && l.contentOk) {
+      Object.keys(l.files).filter(isMd).forEach(function (f) { files[f] = l.files[f]; });
+      l.missing.forEach(function (f) { if (s && s.files[f] != null) { files[f] = s.files[f]; from.push(f); } });
+    } else if (s) {
+      Object.keys(s.files).filter(isMd).forEach(function (f) { files[f] = s.files[f]; });
+      if (l) from.push('content/');
+    }
+    var sg = (s && s.github) || { available: false, prs: [], issues: [] };
+    var liveGh = l && l.github.prs && l.github.issues;
+    if (l && !liveGh) from.push('issues en PR\'s');
+    var gh = liveGh ? { available: true, prs: l.github.prs, issues: l.github.issues, live: true } : { available: !!sg.available, prs: sg.prs || [], issues: sg.issues || [], live: false };
+    return { generatedAt: l ? l.generatedAt : s.generatedAt, files: files, github: gh, live: !!l, from: from };
+  }
+
+  function frontmatter(text) {
+    var m = text.match(/^---\r?\n([\s\S]*?)\r?\n---/), fm = {};
+    if (!m) return { fm: { productEans: [] }, body: text };
+    m[1].split(/\r?\n/).forEach(function (line) {
+      var kv = line.match(/^([A-Za-z]+):\s*(.*)$/);
+      if (!kv) return;
+      var v = kv[2].trim();
+      if (/^'.*'$/.test(v)) v = v.slice(1, -1).replace(/''/g, '\'');
+      else if (/^".*"$/.test(v)) v = v.slice(1, -1);
+      fm[kv[1]] = v;
+    });
+    fm.productEans = all(m[1], /^\s+- ean:\s*'?"?(\d+)/gm, 1);
+    return { fm: fm, body: text.slice(m[0].length) };
+  }
+  function article(file, text) {
+    var x = frontmatter(text), fm = x.fm, seen = {}, eans = [];
+    fm.productEans.concat(all(x.body, /::bol-card\{[^}]*ean="(\d+)"/g, 1)).forEach(function (e) { if (!seen[e]) { seen[e] = 1; eans.push(e); } });
+    return {
+      file: file, path: '/' + file.replace(/^content\//, '').replace(/\.md$/, '') + '/',
+      title: fm.title || null, type: fm.type || null, cluster: fm.cluster || null, category: fm.category || null,
+      example: fm.example === 'true', featured: fm.featured === 'true',
+      publishedAt: fm.publishedAt || null, updatedAt: fm.updatedAt || null,
+      eans: eans.length, fakeEans: eans.filter(function (e) { return /^0{8}/.test(e); }).length
+    };
+  }
+  function labelNames(ls) {
+    if (ls && !Array.isArray(ls)) ls = ls.nodes || [];
+    return (ls || []).map(function (l) { return typeof l === 'string' ? l : l && l.name; }).filter(Boolean);
+  }
+  var isOpen = function (x) { return !x.state || lower(x.state) === 'open'; };
+  var ORDER = ['idea', 'planned', 'issue-open', 'pr-open', 'merged', 'live'];
+
+  function assemble(b) {
+    var j = function (n) { return JSON.parse(b.files['data/' + n + '.json']); };
+    var d = { generatedAt: b.generatedAt, repo: OWNER + '/' + REPO, meta: j('meta'), clusters: j('clusters'), pages: j('pages'), keywords: j('keywords'), planning: j('planning') };
+    d.articles = Object.keys(b.files).filter(isMd).sort().map(function (f) { return article(f, b.files[f]); });
+    var nav = b.files[NAV_FILE] || '', sec = nav.slice(nav.indexOf('sections:'), nav.indexOf('direct:'));
+    var pairs = function (re) { var out = [], m; re.lastIndex = 0; while ((m = re.exec(sec))) out.push({ label: m[1], path: m[2] }); return out; };
+    d.navigation = {
+      topics: pairs(/label: '([^']+)', to: '(\/[a-z0-9-]+\/[a-z0-9-]+\/)'/g),
+      sections: pairs(/label: '([^']+)',\s*\n\s*to: '(\/[a-z0-9-]+\/)'/g)
+    };
+    var base = 'https://github.com/' + OWNER + '/' + REPO;
+    var openPrs = (b.github.prs || []).filter(isOpen).map(function (p) {
+      return { number: +p.number, title: String(p.title || ''), url: base + '/pull/' + (+p.number), draft: !!(p.draft || p.isDraft),
+        closes: all(String(p.body || ''), /\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+#(\d+)/gi, 1).map(Number) };
+    }).sort(function (a, b2) { return b2.number - a.number; });
+    var openIssues = (b.github.issues || []).filter(function (i) { return isOpen(i) && !i.pull_request && !i.pullRequest; }).map(function (i) {
+      var m = String(i.body || '').match(/<!-- planner:page-id=(\S+) -->/);
+      return { number: +i.number, title: String(i.title || ''), url: base + '/issues/' + (+i.number), brief: labelNames(i.labels).indexOf('content-brief') >= 0, pageId: m ? m[1] : null };
+    });
+    d.github = { available: b.github.available, live: b.github.live, openPrs: openPrs, openIssues: openIssues };
+    // Status per pagina: die uit pages.json, of verder als de repo dat laat zien.
+    var brief = {}, real = {};
+    openIssues.forEach(function (i) { if (i.pageId) brief[i.pageId] = i.number; });
+    d.articles.forEach(function (a) { if (!a.example) real[a.path] = a; });
+    d.statusLag = [];
+    d.pages.forEach(function (p) {
+      var issue = p.issue || brief[p.id] || null, derived = p.status;
+      var bump = function (s) { if (ORDER.indexOf(s) > ORDER.indexOf(derived)) derived = s; };
+      if (issue) bump('issue-open');
+      var pr = issue ? openPrs.filter(function (x) { return x.closes.indexOf(issue) >= 0; })[0] : null;
+      if (pr) bump('pr-open');
+      if (real[p.path]) bump('merged');
+      p.issue = issue; p.pr = pr ? pr.number : null;
+      if (derived !== p.status) d.statusLag.push({ id: p.id, inData: p.status, inRepo: derived });
+      p.dataStatus = p.status; p.status = derived;
+    });
+    d.src = { live: b.live, from: b.from, ghLive: b.github.live };
+    return d;
+  }
+
+  function show() {
+    var b = combine(), d;
+    if (!b) { if (snapDone && src.state !== 'wait' && src.state !== 'loading') fatal(); return; }
+    try { d = assemble(b); } catch (e) {
+      if (b.live && snapshot) { live = null; src.state = 'error'; src.code = 'shape'; src.message = 'verwerken: ' + e.message; return show(); }
+      return fatal(e);
+    }
+    var first = !D, y = window.scrollY, act = document.activeElement && document.activeElement.id;
+    D = d; byId = {}; clById = {};
+    D.pages.forEach(function (p) { byId[p.id] = p; });
+    D.clusters.forEach(function (c) { clById[c.id] = c; });
+    if (first) {
+      state.week = defaultWeek();
+      var h = location.hash.replace('#', '');
+      if (TABS.some(function (t) { return t.id === h; })) state.tab = h;
+      buildTabs(); render();
+    } else {
+      state.week = Math.min(state.week, D.planning.weeks.length - 1);
+      render(); window.scrollTo(0, y);
+      var el = act && document.getElementById(act); if (el) el.focus();
+    }
+  }
+  function fatal(e) {
+    document.getElementById('app').innerHTML = '<div class="err"><h2>De data kon niet geladen worden</h2><p class="muted" style="margin-top:8px">' +
+      esc(src.state === 'error' ? errText(src.code, src.message) : 'Live ophalen uit GitHub werkt niet in deze weergave.') + ' ' +
+      esc(e ? 'De momentopname is stuk (' + e.message + ').' : 'De momentopname data.json ontbreekt.') + '</p></div>';
+  }
+
+  /* --- bronregel: live of momentopname --- */
+  function errText(code, msg) {
+    switch (code) {
+      case 'needs_reauth': return 'Je GitHub-koppeling in claude.ai is verlopen. Koppel hem opnieuw onder Instellingen, Connectors.';
+      case 'server_not_connected': case 'server_not_found': return 'GitHub is niet gekoppeld in claude.ai. Koppel het onder Instellingen, Connectors.';
+      case 'selection_required': return 'Je hebt meer dan één GitHub-koppeling. Kies er een in de melding van claude.ai.';
+      case 'not_in_manifest': case 'approval_required': case 'consent_required': return 'Het dashboard mag GitHub nog niet lezen.';
+      case 'blocked_by_policy': return 'GitHub lezen is niet beschikbaar voor dit dashboard.';
+      case 'held_export': return msg || 'Koppelingen werken niet in deze weergave.';
+      case 'server_unavailable': case 'upstream_error': case 'rate_limited': return 'GitHub reageert nu niet.';
+      case 'tool_error': return 'GitHub gaf een fout: ' + msg;
+      case 'response_too_large': return 'Het antwoord van GitHub was te groot.';
+      case 'shape': return 'GitHub antwoordde in een vorm die het dashboard niet kent (' + msg + ').';
+      default: return 'Live ophalen uit GitHub lukte niet (' + code + ').';
+    }
+  }
+  function srcBar() {
+    var snapAt = snapshot ? new Date(snapshot.generatedAt) : null;
+    var old = snapAt && (Date.now() - snapAt.getTime()) / 36e5 > 36;
+    var snapText = snapAt ? 'Je ziet de momentopname van ' + when(snapAt) + (old ? ', ' + Math.round((Date.now() - snapAt.getTime()) / 864e5) + ' dagen oud' : '') + '.' : '';
+    var cls = '', t, btn = '', more = '';
+    if (src.state === 'live') {
+      cls = 'on';
+      t = 'Live uit GitHub, opgehaald om ' + hm(src.at) + '.' + (src.note ? ' ' + src.note : '');
+      if (D && D.src.from.length) {
+        cls = 'part';
+        t += ' Niet alles lukte; uit de momentopname' + (snapAt ? ' van ' + dShort(snapAt) : '') + ': ' + D.src.from.join(', ') + '.';
+      }
+      btn = '<button class="btn sm" data-live="1">Vernieuwen</button>';
+    } else if (src.state === 'wait' || src.state === 'loading') {
+      cls = 'busy'; t = 'Live gegevens ophalen uit GitHub…' + (snapText ? ' ' + snapText : '');
+    } else if (src.state === 'error') {
+      cls = 'warn'; t = errText(src.code, src.message) + (snapText ? ' ' + snapText : '');
+      btn = '<button class="btn sm" data-live="1">' + (['not_in_manifest', 'approval_required', 'consent_required'].indexOf(src.code) >= 0 ? 'GitHub toestaan' : 'Opnieuw proberen') + '</button>';
+    } else {
+      cls = old ? 'warn' : ''; t = (snapText || 'Geen momentopname.') + ' Live ophalen uit GitHub werkt niet in deze weergave.';
+    }
+    if (src.parts.length) {
+      more = '<details><summary>Wat lukte er niet?</summary><ul>' + src.parts.map(function (p) { return '<li>' + esc(p.part) + ': ' + esc(errText(p.code, p.message)) + '</li>'; }).join('') + '</ul></details>';
+    }
+    return '<div class="src ' + cls + '" id="srcbar" role="status"><i aria-hidden="true"></i><span>' + esc(t) + '</span>' + btn + more + '</div>';
+  }
+  function drawSource() {
+    var el = document.getElementById('srcbar');
+    if (!el) return;
+    el.outerHTML = srcBar();
+    bindSource();
+  }
+  function bindSource() {
+    var b = document.querySelector('#srcbar [data-live]');
+    if (b) b.addEventListener('click', function () { if (mcp && src.state !== 'loading') fetchLive(true); });
+  }
+
+  window.addEventListener('hashchange', function () {
+    var h = location.hash.replace('#', '');
+    if (D && TABS.some(function (t) { return t.id === h; }) && h !== state.tab) { state.tab = h; buildTabs(); render(); }
+  });
+
+  function buildTabs() {
+    var el = document.getElementById('tabs');
+    el.innerHTML = TABS.map(function (t) {
+      return '<button class="tab" role="tab" id="tab-' + t.id + '" aria-selected="' + (t.id === state.tab) + '" data-tab="' + t.id + '">' + esc(t.label) + '</button>';
+    }).join('');
+    el.querySelectorAll('.tab').forEach(function (b, i, all) {
+      b.tabIndex = b.getAttribute('aria-selected') === 'true' ? 0 : -1;
+      b.addEventListener('click', function () { go(b.getAttribute('data-tab')); });
+      b.addEventListener('keydown', function (e) {
+        var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? all.length - 1 : null;
+        if (j == null) return;
+        e.preventDefault();
+        j = (j + all.length) % all.length;
+        go(all[j].getAttribute('data-tab'));
+        var nb = document.getElementById('tab-' + TABS[j].id); if (nb) nb.focus();
+      });
+    });
+    var sel = el.querySelector('[aria-selected=true]');
+    if (sel && sel.scrollIntoView) { try { sel.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {} }
+  }
+  function go(tab) {
+    state.tab = tab;
+    try { history.replaceState(null, '', '#' + tab); } catch (e) { location.hash = tab; }
+    buildTabs(); render(); window.scrollTo(0, 0);
+  }
+
+  /* ---------- afgeleide cijfers ---------- */
+  function counts() {
+    var c = {}; STATUS.forEach(function (s) { c[s.id] = 0; });
+    D.pages.forEach(function (p) { c[p.status] = (c[p.status] || 0) + 1; });
+    return c;
+  }
+  function isDone(p) { return p && (p.status === 'merged' || p.status === 'live'); }
+  // Launch-criteria: alles wat uit de data volgt wordt berekend; de rest staat er als vaste tekst.
+  function launchState() {
+    var L = D.planning.launch, ids = L.pages;
+    var done = ids.filter(function (id) { return isDone(byId[id]); }).length;
+    // Dekking per onderwerp uit de navigatie: een artikel telt mee als het gemerged is (in of buiten de launch-set).
+    var topics = D.navigation.topics.map(function (t) {
+      var inLaunch = ids.filter(function (id) { return byId[id] && byId[id].category === t.path; }).length;
+      var merged = D.pages.filter(function (p) { return p.category === t.path && isDone(p); }).length;
+      return { label: t.label, path: t.path, inLaunch: inLaunch, merged: merged };
+    });
+    var health = ids.filter(function (id) { return byId[id] && byId[id].health; });
+    var examples = D.articles.filter(function (a) { return a.example; }).length;
+    var navHasKruidenthee = D.navigation.sections.some(function (s) { return s.path === '/kruidenthee/'; });
+    return {
+      done: done, total: ids.length, topics: topics, covered: topics.filter(function (t) { return t.merged > 0; }).length,
+      gaps: topics.filter(function (t) { return !t.inLaunch; }),
+      health: health.length, healthDone: health.filter(function (id) { return isDone(byId[id]); }).length,
+      examples: examples, kruidenthee: navHasKruidenthee,
+      week: D.planning.weeks.map(function (w) { return w.start; }).indexOf(L.readyAfterWeek) + 1
+    };
+  }
+  function defaultWeek() {
+    var ws = D.planning.weeks, t = iso(new Date());
+    for (var i = 0; i < ws.length; i++) { if (iso(addDays(pd(ws[i].start), 6)) >= t) return i; }
+    return ws.length - 1;
+  }
+  function weekDays(w) {
+    var n = w.pages.length;
+    var slots = n >= 3 ? [0, 2, 4, 5, 6] : n === 2 ? [0, 3] : [0];
+    return w.pages.map(function (id, i) { return { id: id, day: slots[i] }; });
+  }
+
+  /* ---------- schermen ---------- */
+  function render() {
+    var app = document.getElementById('app');
+    var f = { overzicht: vOverzicht, keywords: vKeywords, kalender: vKalender, prestaties: vPrestaties, gezondheid: vGezondheid }[state.tab];
+    app.setAttribute('role', 'tabpanel');
+    app.setAttribute('aria-labelledby', 'tab-' + state.tab);
+    app.innerHTML = srcBar() + f();
+    bind(); bindSource();
+  }
+
+  function head(eyebrow, title, sub, right) {
+    return '<div class="pagehead"><div><div class="eyebrow">' + esc(eyebrow) + '</div><h1>' + esc(title) + '</h1>' + (sub ? '<p class="muted">' + sub + '</p>' : '') + '</div>' + (right || '') + '</div>';
+  }
+  function updated() {
+    var g = new Date(D.generatedAt);
+    return (D.src.live ? 'Live uit GitHub, opgehaald op ' : 'Momentopname van ') + dLong(g) + ' om ' + hm(g);
+  }
+
+  /* --- Overzicht --- */
+  function vOverzicht() {
+    var c = counts(), L = launchState(), M = D.meta, P = D.planning;
+    var live = c.live, inPipe = c['issue-open'] + c['pr-open'];
+    var plannedAll = c.planned + c['issue-open'] + c['pr-open'] + c.merged + c.live;
+    var ex = D.articles.filter(function (a) { return a.example; }).length, real = D.articles.length - ex;
+    var prs = D.github.openPrs;
+    var firstWeek = pd(P.weeks[0].start);
+    var total = D.pages.length;
+
+    var stats = '<div class="grid g4">' +
+      stat('Artikelen live', fmt(live), live ? 'Op muntthee.nl' : real ? real + ' gemerged, de site is nog niet live' : ex ? ex + ' voorbeeldartikelen in de repo, nog geen echte' : 'Site is nog niet live') +
+      stat('Gepland', fmt(plannedAll), 'van ' + total + ' pagina\'s, ' + P.weeks.length + ' weken vanaf ' + dShort(firstWeek)) +
+      stat('In de pijplijn', fmt(inPipe), inPipe ? c['issue-open'] + ' issue open, ' + c['pr-open'] + ' PR open' : 'Geen issues of PR\'s onderweg') +
+      stat('Wacht op jou', D.github.available ? fmt(prs.length) : '–', D.github.available ? (prs.length ? 'open PR\'s om te mergen' : 'Niets te mergen') : 'GitHub niet bereikbaar') +
+      '</div>';
+
+    var pct = Math.round(L.done / L.total * 100);
+    var gapText = L.gaps.length ? ' Let op: ' + L.gaps.map(function (g) { return g.label; }).join(', ') + ' ' + (L.gaps.length === 1 ? 'heeft' : 'hebben') + ' geen pagina in de launch-set.' : '';
+    var topicList = '<details class="topics"><summary>Per onderwerp</summary><ul class="topic-list">' + L.topics.map(function (t) {
+      return '<li class="' + (t.inLaunch ? '' : 'gap') + '"><span>' + esc(t.label) + '</span><span class="num">' + (t.inLaunch ? t.merged + ' gemerged · ' + t.inLaunch + ' in launch-set' : 'geen pagina in de launch-set') + '</span></li>';
+    }).join('') + '</ul></details>';
+    var launchCard = '<section class="card" id="launch"><header><h2>Launch-voortgang</h2><span class="cap">Live gaan blijft jouw besluit</span></header>' +
+      '<div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px"><span class="num" style="font-family:var(--display);font-size:36px;font-weight:600">' + L.done + ' <span class="muted" style="font-size:22px">van ' + L.total + '</span></span><span class="muted">pagina\'s van de launch-set gemerged</span></div>' +
+      '<div class="bar" role="img" aria-label="' + pct + ' procent van de launch-set gemerged"><span style="width:' + pct + '%;background:var(--primary)"></span></div>' +
+      '<p class="cap" style="margin-top:8px">Volgens planning klaar na de week van ' + dLong(pd(P.launch.readyAfterWeek)) + (L.week ? ' (week ' + L.week + ' van ' + P.weeks.length + ')' : '') + '.</p>' +
+      '<ul class="checks" style="margin-top:20px">' +
+      '<li><span class="ck' + (L.covered === L.topics.length ? ' on' : L.gaps.length ? ' warn' : '') + '">' + ICON_CHECK + '</span><span><b style="font-weight:600">Elk onderwerp uit het menu heeft minstens één artikel</b><br><span class="cap">' + L.covered + ' van ' + L.topics.length + ' onderwerpen gedekt.' + esc(gapText) + '</span>' + topicList + '</span></li>' +
+      chk(L.examples === 0, 'Voorbeeldartikelen vervangen of verwijderd', L.examples ? L.examples + ' voorbeeldartikelen staan er nog' : 'Geen voorbeeldartikelen meer') +
+      chk(L.kruidenthee, 'Sectie /kruidenthee/ staat in de navigatie', L.kruidenthee ? 'Staat erin, met drie onderwerpen' : 'Nog te bouwen') +
+      chk(L.health > 0 && L.healthDone === L.health, 'Gezondheidspagina\'s met bronnen en de vaste disclaimer', L.healthDone + ' van ' + L.health + ' in de launch-set gemerged; bronnen en disclaimer toetst de checker') +
+      chk(false, 'Afbeeldingen', 'Eigen SVG\'s in de designstijl (jouw keuze van 18 dec), nog niet gebouwd') +
+      chk(true, 'Eigen bol-subsitecode', 'Muntthee.nl staat sinds 18 dec als eigen site bij bol') +
+      '</ul></section>';
+
+    var wait = '<aside class="stack"><section class="card"><header><h2>Wacht op jou</h2>' + (D.github.available && !D.github.live ? '<span class="cap">Stand van ' + when(new Date(snapshot.generatedAt)) + '</span>' : '') + '</header>' +
+      (D.github.available ? (prs.length ? '<ul class="pill-list">' + prs.map(function (p) {
+        return '<li><a href="' + esc(p.url) + '" target="_blank" rel="noopener">#' + p.number + ' ' + esc(p.title) + '</a>' + (p.draft ? ' <span class="cap">(concept)</span>' : '') + '</li>';
+      }).join('') + '</ul>' : '<div class="empty-line">Geen open PR\'s. Er is niets om te mergen.</div>') : '<div class="empty-line">Geen gegevens over open PR\'s: GitHub was niet bereikbaar.</div>') +
+      '</section>' +
+      '<section class="card"><header><h2>Uit de keyword-analyse</h2><span class="cap">Notities van ' + dShort(pd(M.generatedAt)) + '</span></header><ul class="pill-list">' +
+      M.decisionsForStijn.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></section></aside>';
+
+    var pipe = '<section class="card"><header><h2>Pijplijn</h2><span class="cap">' + total + ' pagina\'s in de keyword-analyse</span></header>' +
+      '<div class="bar" style="height:16px" role="img" aria-label="Pagina\'s per status">' + STATUS.map(function (s) {
+        return c[s.id] ? '<span title="' + esc(s.label) + ': ' + c[s.id] + '" style="width:' + (c[s.id] / total * 100) + '%;background:' + s.color + '"></span>' : '';
+      }).join('') + '</div>' +
+      '<div class="legend" style="margin-top:14px">' + STATUS.map(function (s) {
+        return '<span><i style="background:' + s.color + '"></i>' + s.label + ' <b class="num" style="color:var(--ink)">' + c[s.id] + '</b></span>';
+      }).join('') + '</div></section>';
+
+    var nw = nextWeek();
+    var next = '<section class="card"><header><h2>' + (nw.label) + '</h2><button class="btn" data-go="kalender">Naar de kalender</button></header>' +
+      '<div class="minis">' + nw.items.map(function (id) { return mini(byId[id]); }).join('') + '</div></section>';
+
+    var cl = '<section class="card"><header><h2>Clusters naar zoekvolume</h2><button class="btn" data-go="keywords">Alle keywords</button></header>' + clusterRows(true) + '</section>';
+
+    return head('Overzicht', 'Muntthee.nl', 'Niet live en op noindex.',
+      '<span class="pill"><i></i>Site niet live</span>') +
+      '<div class="stack">' + stats + '<div class="grid g21">' + launchCard + wait + '</div>' + pipe + next + cl + '</div>' + foot();
+  }
+  function issueRef(p) {
+    var out = [];
+    if (p.pr) out.push('<a class="ref" href="https://github.com/' + esc(D.repo) + '/pull/' + p.pr + '" target="_blank" rel="noopener">PR #' + p.pr + '</a>');
+    if (p.issue) out.push('<a class="ref" href="https://github.com/' + esc(D.repo) + '/issues/' + p.issue + '" target="_blank" rel="noopener">issue #' + p.issue + '</a>');
+    return out.join(' ');
+  }
+  function stat(l, v, s) { return '<div class="card stat"><div class="l">' + esc(l) + '</div><div class="v num">' + esc(v) + '</div><div class="s">' + esc(s) + '</div></div>'; }
+  function chk(on, t, sub) { return '<li><span class="ck' + (on ? ' on' : '') + '">' + ICON_CHECK + '</span><span><b style="font-weight:600">' + esc(t) + '</b><br><span class="cap">' + esc(sub) + '</span></span></li>'; }
+  function nextWeek() {
+    var ws = D.planning.weeks, t = iso(new Date()), i;
+    for (i = 0; i < ws.length; i++) { if (iso(addDays(pd(ws[i].start), 6)) >= t) break; }
+    if (i >= ws.length) i = ws.length - 1;
+    var w = ws[i], s = pd(w.start), started = iso(s) <= t;
+    return { label: (started ? 'Deze week' : 'Eerstvolgende week') + ' (' + rangeLabel(s, addDays(s, 6)) + ')', items: w.pages };
+  }
+  function mini(p) {
+    if (!p) return '';
+    return '<div class="mini' + (p.status === 'live' ? ' live' : '') + '">' + badge(p.type) + '<div class="tt">' + esc(p.workingTitle) + '</div><div class="mm">' + esc(p.primaryKeyword) + ' · ' + fmt(p.volume) + '/mnd · ' + status(p.status) + ' ' + issueRef(p) + '</div></div>';
+  }
+  function foot() {
+    return '<footer class="f">' + updated() + '. Bron: de repo ' + esc(D.repo) + ' (<code>data/</code>, <code>content/</code> en het menu) en de open issues en PR\'s op GitHub. ' +
+      'Keyworddata van SE Ranking (' + esc(D.meta.market.engine) + ', ' + esc(D.meta.market.device) + ', ' + dShort(pd(D.meta.generatedAt)) + '). Volume is het gemiddelde per maand en een voorzichtige ondergrens; moeilijkheid loopt van 0 tot 100.</footer>';
+  }
+
+  /* --- clusters --- */
+  // Volume per cluster = som van de pagina's (gelijk aan clusters.json). Donker: pagina's die gepland of verder zijn.
+  function clusterRows(compact) {
+    var rows = D.clusters.map(function (c) {
+      var ps = D.pages.filter(function (p) { return p.cluster === c.id; });
+      var vol = ps.reduce(function (s, p) { return s + (p.volume || 0); }, 0);
+      var plannedPs = ps.filter(function (p) { return p.status !== 'idea'; });
+      var pVol = plannedPs.reduce(function (s, p) { return s + (p.volume || 0); }, 0);
+      var kd = ps.filter(function (p) { return p.difficulty != null; });
+      var avg = kd.length ? Math.round(kd.reduce(function (s, p) { return s + p.difficulty; }, 0) / kd.length) : null;
+      return { c: c, n: ps.length, vol: vol, planned: plannedPs.length, pVol: pVol, avg: avg };
+    }).sort(function (a, b) { return b.vol - a.vol; });
+    var maxV = Math.max.apply(null, rows.map(function (r) { return r.vol; })) || 1;
+    var legend = '<div class="legend" style="margin-bottom:8px"><span><i style="background:var(--primary);border-radius:3px"></i>Gepland of verder</span><span><i style="background:var(--primary-line);border-radius:3px"></i>Nog idee</span></div>';
+    return legend + rows.map(function (r) {
+      return '<button class="cl" data-cluster="' + esc(r.c.id) + '" title="Toon de pagina\'s van dit cluster"><span class="cl-n">' + esc(r.c.title) + '</span>' +
+        '<span class="cl-bar" role="img" aria-label="' + fmt(r.pVol) + ' van ' + fmt(r.vol) + ' zoekopdrachten gepland"><span style="width:' + (r.pVol / maxV * 100) + '%"></span><span class="q" style="width:' + ((r.vol - r.pVol) / maxV * 100) + '%"></span></span>' +
+        '<span class="cl-v"><b class="num">' + fmt(r.vol) + '</b>/mnd, ' + fmt(r.pVol) + ' gepland · ' + r.planned + ' van ' + r.n + ' pag.' + (compact ? '' : ' · gem. moeilijkheid ' + (r.avg == null ? '–' : r.avg)) + '</span></button>';
+    }).join('');
+  }
+
+  /* --- Keywords en clusters --- */
+  function vKeywords() {
+    var f = state.f;
+    var types = Object.keys(TYPES);
+    var opts = function (arr, cur, all) { return '<option value="">' + all + '</option>' + arr.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === cur ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join(''); };
+    var tools = '<div class="tools">' +
+      '<div class="seg" role="group" aria-label="Weergave"><button data-view="paginas" aria-pressed="' + (state.view === 'paginas') + '">Pagina\'s</button><button data-view="keywords" aria-pressed="' + (state.view === 'keywords') + '">Alle keywords</button></div>' +
+      '<input type="search" id="q" placeholder="Zoek op keyword of titel" aria-label="Zoeken" value="' + esc(f.q) + '">' +
+      '<select id="fc" aria-label="Cluster">' + opts(D.clusters.map(function (c) { return [c.id, c.title]; }), f.cluster, 'Alle clusters') + '</select>' +
+      (state.view === 'paginas' ?
+        '<select id="ft" aria-label="Paginatype">' + opts(types.map(function (t) { return [t, TYPES[t]]; }), f.type, 'Alle types') + '</select>' +
+        '<select id="fs" aria-label="Status">' + opts(STATUS.map(function (s) { return [s.id, s.label]; }), f.status, 'Alle statussen') + '</select>' +
+        '<select id="fp" aria-label="Prioriteit">' + opts(Object.keys(PRIO).map(function (k) { return [k, PRIO[k]]; }), f.priority, 'Alle prioriteiten') + '</select>' :
+        '<select id="fk" aria-label="Soort keyword">' + opts(Object.keys(KINDS).map(function (k) { return [k, KINDS[k]]; }), f.kind || '', 'Alle soorten') + '</select>') +
+      (anyFilter() ? '<button class="btn" id="reset">Wis filters</button>' : '') + '</div>';
+
+    var totalVol = D.pages.reduce(function (s, p) { return s + (p.volume || 0); }, 0);
+    var intro = head('Keywords en clusters', 'Waar zit de vraag?', 'Zoekvolume en moeilijkheid per cluster en pagina. ' + D.clusters.length + ' clusters, ' + D.pages.length + ' pagina\'s, ' + D.keywords.length + ' keywords. Samen ruim ' + fmt(Math.floor(totalVol / 1000) * 1000) + ' zoekopdrachten per maand (zonder varianten).');
+
+    var cl = '<section class="card cls-full" id="clusters"><header><h2>Clusters</h2><span class="cap">Klik op een cluster om de pagina\'s te zien</span></header>' + clusterRows(false) + '</section>';
+    var sc = '<section class="card"><header><h2>Kansen: volume tegen moeilijkheid</h2><span class="cap">Linksboven is het beste: veel vraag, weinig concurrentie</span></header>' +
+      '<div class="legend" style="margin-bottom:12px">' + Object.keys(TYPES).map(function (t) { return '<span><i style="background:' + TYPE_INK[t] + '"></i>' + TYPES[t] + '</span>'; }).join('') +
+      '<span><i style="background:#fff;border:2px solid var(--muted);width:11px;height:11px"></i>Idee (nog niet gepland)</span></div>' +
+      '<div class="scatter" id="scatter"></div>' +
+      '<p class="cap" style="margin-top:8px">Eén stip per pagina. De filters onder de tabel gelden ook hier. ' + D.pages.filter(function (p) { return p.difficulty == null; }).length + ' pagina\'s zonder moeilijkheid staan er niet in. Wijs een stip aan voor de details.</p></section>';
+    var tbl = '<section class="card" id="tabel"><header><h2>' + (state.view === 'paginas' ? 'Pagina\'s' : 'Keywords') + '</h2><span class="cap" id="tcount"></span></header>' + tools + '<div id="tbody"></div></section>';
+    return intro + '<div class="stack">' + cl + sc + tbl + '</div>' + foot();
+  }
+  function anyFilter() { var f = state.f; return f.cluster || f.type || f.status || f.priority || f.q || f.kind; }
+
+  function filteredPages() {
+    var f = state.f, q = f.q.toLowerCase();
+    return D.pages.filter(function (p) {
+      return (!f.cluster || p.cluster === f.cluster) && (!f.type || p.type === f.type) && (!f.status || p.status === f.status) &&
+        (!f.priority || p.priority === f.priority) && (!q || p.primaryKeyword.toLowerCase().indexOf(q) > -1 || p.workingTitle.toLowerCase().indexOf(q) > -1);
+    });
+  }
+  function sorted(arr, s, get) {
+    return arr.slice().sort(function (a, b) {
+      var x = get(a, s.key), y = get(b, s.key);
+      if (x == null && y == null) return 0;
+      if (x == null) return 1; if (y == null) return -1;
+      if (typeof x === 'string') return x.localeCompare(y, 'nl') * s.dir;
+      return (x - y) * s.dir;
+    });
+  }
+  var PRANK = { high: 3, medium: 2, low: 1 };
+  var SRANK = {}; STATUS.forEach(function (s, i) { SRANK[s.id] = i; });
+  function pageGet(p, k) {
+    if (k === 'priority') return PRANK[p.priority];
+    if (k === 'status') return SRANK[p.status];
+    if (k === 'cluster') return (clById[p.cluster] || {}).title || '';
+    if (k === 'plannedWeek') return p.plannedWeek || null;
+    return p[k];
+  }
+  function th(label, key, s, right) {
+    var on = s.key === key, arrow = on ? (s.dir < 0 ? ' ↓' : ' ↑') : '';
+    return '<th class="' + (right ? 'r' : '') + '" aria-sort="' + (on ? (s.dir < 0 ? 'descending' : 'ascending') : 'none') + '"><button data-sort="' + key + '">' + label + arrow + '</button></th>';
+  }
+  function kd(v) {
+    if (v == null) return '<span class="muted">–</span>';
+    var col = v < 30 ? 'var(--primary)' : v < 50 ? 'var(--s-pr)' : 'var(--stock-out)';
+    return '<span class="kd num">' + v + '<i><b style="width:' + v + '%;background:' + col + '"></b></i></span>';
+  }
+
+  function drawTable() {
+    var box = document.getElementById('tbody'); if (!box) return;
+    var html, n, shown;
+    if (state.view === 'paginas') {
+      var rows = sorted(filteredPages(), state.sort, pageGet);
+      n = rows.length; shown = rows.slice(0, state.limit);
+      html = '<div class="tw"><table><thead><tr>' + th('Pagina', 'workingTitle', state.sort) + th('Cluster', 'cluster', state.sort) + th('Type', 'type', state.sort) +
+        th('Volume', 'volume', state.sort, true) + th('Moeilijkheid', 'difficulty', state.sort, true) + th('Prioriteit', 'priority', state.sort) + th('Status', 'status', state.sort) + th('Week', 'plannedWeek', state.sort) + '</tr></thead><tbody>' +
+        shown.map(function (p) {
+          var wk = p.plannedWeek ? dShort(pd(p.plannedWeek)) : '–';
+          return '<tr><td style="min-width:260px"><b style="font-weight:600">' + esc(p.workingTitle) + '</b><div class="kw">' + esc(p.primaryKeyword) + (p.role === 'pillar' ? ' · pijler' : '') + (p.health ? ' · gezondheid' : '') + '</div></td>' +
+            '<td>' + esc((clById[p.cluster] || {}).title || p.cluster) + '</td><td>' + badge(p.type) + '</td><td class="r num">' + fmt(p.volume) + '</td><td class="r">' + kd(p.difficulty) + '</td>' +
+            '<td>' + esc(PRIO[p.priority] || p.priority) + '</td><td>' + status(p.status) + (p.issue || p.pr ? '<div>' + issueRef(p) + '</div>' : '') + '</td><td class="num nowrap">' + wk + '</td></tr>';
+        }).join('') + '</tbody></table></div>';
+    } else {
+      var f = state.f, q = f.q.toLowerCase();
+      var kws = D.keywords.filter(function (k) {
+        var pg = k.pageId && byId[k.pageId];
+        return (!f.cluster || (pg && pg.cluster === f.cluster)) && (!f.kind || k.kind === f.kind) && (!q || k.keyword.toLowerCase().indexOf(q) > -1);
+      });
+      kws = sorted(kws, state.kwSort, function (k, key) { return k[key]; });
+      n = kws.length; shown = kws.slice(0, state.kwLimit);
+      html = '<div class="tw"><table><thead><tr>' + th('Keyword', 'keyword', state.kwSort) + th('Volume', 'volume', state.kwSort, true) + th('Moeilijkheid', 'difficulty', state.kwSort, true) + th('CPC', 'cpc', state.kwSort, true) + th('Soort', 'kind', state.kwSort) + '<th>Pagina of reden</th></tr></thead><tbody>' +
+        shown.map(function (k) {
+          var pg = k.pageId && byId[k.pageId];
+          return '<tr><td>' + esc(k.keyword) + '</td><td class="r num">' + fmt(k.volume) + '</td><td class="r">' + kd(k.difficulty) + '</td><td class="r num">' + (k.cpc == null ? '–' : '€ ' + k.cpc.toFixed(2).replace('.', ',')) + '</td><td>' + esc(KINDS[k.kind] || k.kind) + '</td>' +
+            '<td class="small" style="min-width:240px">' + (k.kind === 'skipped' ? '<span class="muted">' + esc(k.skipReason || '') + '</span>' : pg ? esc(pg.workingTitle) : '<span class="muted">–</span>') + '</td></tr>';
+        }).join('') + '</tbody></table></div>';
+    }
+    var lim = state.view === 'paginas' ? state.limit : state.kwLimit;
+    html += n > lim ? '<div class="more"><button class="btn" id="more">Toon meer (' + (n - lim) + ' te gaan)</button></div>' : '';
+    if (!n) html = '<div class="empty-line">Niets gevonden met deze filters.</div>';
+    box.innerHTML = html;
+    document.getElementById('tcount').textContent = n + (state.view === 'paginas' ? ' pagina\'s' : ' keywords');
+    box.querySelectorAll('[data-sort]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var s = state.view === 'paginas' ? state.sort : state.kwSort, k = b.getAttribute('data-sort');
+        if (s.key === k) s.dir = -s.dir; else { s.key = k; s.dir = (k === 'volume' || k === 'priority' || k === 'cpc') ? -1 : 1; }
+        drawTable();
+      });
+    });
+    var m = document.getElementById('more');
+    if (m) m.addEventListener('click', function () { if (state.view === 'paginas') state.limit += 50; else state.kwLimit += 50; drawTable(); });
+  }
+
+  function drawScatter() {
+    var box = document.getElementById('scatter'); if (!box) return;
+    var W = Math.max(box.clientWidth, 280), H = W < 520 ? 300 : 380;
+    var m = { l: 72, r: 16, t: 12, b: 40 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
+    var XMAX = 70, YMAX = 10000;
+    var x = function (v) { return m.l + v / XMAX * iw; };
+    var y = function (v) { return m.t + ih - (Math.log10(v + 10) - 1) / (Math.log10(YMAX + 10) - 1) * ih; };
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Spreidingsdiagram van zoekvolume tegen moeilijkheid per pagina">';
+    s += '<rect x="' + x(0) + '" y="' + y(YMAX) + '" width="' + (x(30) - x(0)) + '" height="' + (y(100) - y(YMAX)) + '" fill="var(--primary-soft)" opacity=".7" rx="12"/>';
+    s += '<text x="' + (x(0) + 12) + '" y="' + (y(YMAX) + 22) + '" font-size="13" font-weight="600" fill="var(--primary)" letter-spacing=".08em">KANSEN</text>';
+    [0, 100, 1000, 10000].forEach(function (v) {
+      s += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="var(--line)"/><text x="' + (m.l - 8) + '" y="' + (y(v) + 5) + '" text-anchor="end" font-size="13" fill="var(--muted)">' + fmt(v) + '</text>';
+    });
+    [0, 10, 20, 30, 40, 50, 60, 70].forEach(function (v) {
+      s += '<text x="' + x(v) + '" y="' + (H - 16) + '" text-anchor="middle" font-size="13" fill="var(--muted)">' + v + '</text>';
+    });
+    s += '<text x="' + (m.l + iw / 2) + '" y="' + (H - 0) + '" text-anchor="middle" font-size="13" fill="var(--muted)">Moeilijkheid (0 = makkelijk, 100 = zwaar)</text>';
+    s += '<text transform="translate(14 ' + (m.t + ih / 2) + ') rotate(-90)" text-anchor="middle" font-size="13" fill="var(--muted)">Zoekopdrachten per maand</text>';
+    // Gefilterde pagina's vol, de rest vaag en eronder. Een kleine vaste verschuiving op de x-as houdt punten
+    // met dezelfde moeilijkheid uit elkaar; de tooltip toont de echte waarde.
+    var keep = {}; filteredPages().forEach(function (p) { keep[p.id] = true; });
+    var dots = D.pages.map(function (p, i) { return { p: p, i: i, dim: !keep[p.id] }; }).filter(function (d) { return d.p.difficulty != null; });
+    dots.sort(function (a, b) { return (b.dim - a.dim); });
+    dots.forEach(function (d) {
+      var p = d.p, idea = p.status === 'idea', col = TYPE_INK[p.type];
+      var jx = ((d.i * 0.618034) % 1 - 0.5) * 0.9;
+      s += '<circle class="dotp" data-i="' + d.i + '" cx="' + x(p.difficulty + jx) + '" cy="' + y(p.volume || 0) + '" r="7" fill="' + (idea ? '#fff' : col) + '" fill-opacity="' + (d.dim ? .15 : idea ? 1 : .85) + '" stroke="' + col + '" stroke-opacity="' + (d.dim ? .25 : 1) + '" stroke-width="2"/>';
+    });
+    s += '</svg><div class="tip" id="tip"></div>';
+    box.innerHTML = s;
+    var tip = document.getElementById('tip');
+    function show(el) {
+      var p = D.pages[+el.getAttribute('data-i')];
+      tip.innerHTML = '<b>' + esc(p.workingTitle) + '</b>' + esc(p.primaryKeyword) + '<br>' + fmt(p.volume) + '/mnd · moeilijkheid ' + p.difficulty + '<br>' + esc((SMAP[p.status] || {}).label) + ' · ' + esc(TYPES[p.type]);
+      var bx = box.getBoundingClientRect(), r = el.getBoundingClientRect();
+      var left = r.left - bx.left + r.width / 2 - tip.offsetWidth / 2;
+      left = Math.max(0, Math.min(left, bx.width - tip.offsetWidth));
+      var top = r.top - bx.top - tip.offsetHeight - 10; if (top < 0) top = r.bottom - bx.top + 10;
+      tip.style.left = left + 'px'; tip.style.top = top + 'px'; tip.style.opacity = 1;
+    }
+    box.querySelectorAll('.dotp').forEach(function (el) {
+      el.addEventListener('mouseenter', function () { show(el); });
+      el.addEventListener('click', function () { show(el); });
+      el.addEventListener('mouseleave', function () { tip.style.opacity = 0; });
+    });
+  }
+
+  /* --- Kalender --- */
+  function vKalender() {
+    var ws = D.planning.weeks;
+    var right = '<div class="seg" role="group" aria-label="Weergave"><button data-cal="week" aria-pressed="' + (state.calMode === 'week') + '">Week</button><button data-cal="alle" aria-pressed="' + (state.calMode === 'alle') + '">Alle weken</button></div>';
+    var body;
+    if (state.calMode === 'week') {
+      var w = ws[state.week], s = pd(w.start), today = iso(new Date());
+      var posts = weekDays(w);
+      var days = '';
+      for (var i = 0; i < 7; i++) {
+        var d = addDays(s, i), here = posts.filter(function (p) { return p.day === i; });
+        days += '<div class="day' + (iso(d) === today ? ' today' : '') + (here.length ? '' : ' empty') + '"><div class="dh"><span>' + DAYS[d.getDay()] + '<b>' + d.getDate() + '</b></span><small>' + (here.length || '') + '</small></div><div class="db">' +
+          here.map(function (h) {
+            var p = byId[h.id], st = SMAP[p.status];
+            return '<div class="post' + (p.status === 'live' ? ' live' : '') + '"><span class="sd" title="' + esc(st.label) + '" style="background:' + st.color + '"></span>' + badge(p.type) + '<div class="tt">' + esc(p.workingTitle) + '</div><div class="mm">' + esc(p.primaryKeyword) + '<br>' + fmt(p.volume) + '/mnd · ' + esc(st.label) + (p.issue || p.pr ? '<br>' + issueRef(p) : '') + '</div></div>';
+          }).join('') + '</div></div>';
+      }
+      var launchHere = P_isLaunchWeek(w.start);
+      body = '<div class="calhead"><button class="iconbtn" id="prev" aria-label="Vorige week"' + (state.week === 0 ? ' disabled' : '') + '>' + ICON_L + '</button>' +
+        '<button class="iconbtn" id="nextw" aria-label="Volgende week"' + (state.week === ws.length - 1 ? ' disabled' : '') + '>' + ICON_R + '</button>' +
+        '<h2>' + rangeLabel(s, addDays(s, 6)) + '</h2><button class="btn" id="today">Vandaag</button><span class="cap">Week ' + (state.week + 1) + ' van ' + ws.length + '</span></div>' +
+        (launchHere ? '<div class="launch">Dit is de week waarna de launch-set klaar is. Live gaan beslis jij.</div>' : '') +
+        '<div class="week">' + days + '</div>' +
+        '<p class="cap" style="margin-top:12px">De planning legt alleen de week vast. De dag in de kalender is een voorstel, verdeeld over de week.' +
+        (today < ws[0].start ? ' Vandaag (' + dShort(new Date()) + ') valt nog voor de eerste geplande week.' : '') + '</p>';
+    } else {
+      var launchWeek = D.planning.launch.readyAfterWeek;
+      body = '<div class="card"><div class="weeklist">' + ws.map(function (w) {
+        var s = pd(w.start);
+        return '<div class="wk"><div><div class="wd">' + rangeLabel(s, addDays(s, 6)) + '</div><div class="cap">Week ' + (ws.indexOf(w) + 1) + '</div></div><div class="chips">' + w.pages.map(function (id) {
+          var p = byId[id], st = SMAP[p.status];
+          return '<span class="chip" title="' + esc(st.label) + '"><i style="background:' + st.color + '"></i><span>' + esc(p.workingTitle) + ' <span class="muted">· ' + esc(TYPES[p.type]) + '</span></span></span>';
+        }).join('') + '</div></div>' + (w.start === launchWeek ? '<div class="launch">Na deze week is de launch-set klaar (' + D.planning.launch.pageCount + ' pagina\'s). Live gaan beslis jij.</div>' : '');
+      }).join('') + '</div></div>';
+    }
+    var idea = counts().idea;
+    return head('Kalender', 'Wat komt er wanneer?', 'Twee tot drie artikelen per week, jij merget de eerste maand zelf. Nog ' + idea + ' ideeën zonder week.', right) +
+      '<div class="legend" style="margin-bottom:16px">' + STATUS.map(function (s) { return '<span><i style="background:' + s.color + '"></i>' + s.label + '</span>'; }).join('') + '</div>' + body + foot();
+  }
+  function P_isLaunchWeek(start) { return start === D.planning.launch.readyAfterWeek; }
+
+  /* --- Prestaties --- */
+  function vPrestaties() {
+    return head('Prestaties', 'Prestaties', 'Vertoningen, klikken en posities per artikel en per cluster.') +
+      '<section class="card"><div class="emptyhero"><div><span class="later">Na livegang</span><h2 style="margin-bottom:12px">Nog niets te meten</h2>' +
+      '<p class="muted" style="margin-bottom:20px">De site is niet live en staat op noindex, dus Google heeft nog geen cijfers. Zodra de site live is en Search Console gekoppeld is, staat hier per artikel en per cluster wat er gebeurt.</p>' +
+      '<ul class="checks">' + chk(false, 'Site live en indexeerbaar', 'Jouw besluit, zie de launch-voortgang') + chk(false, 'Search Console gekoppeld', 'Nodig voor vertoningen, klikken, CTR en positie') + chk(false, 'Klikken op bol-links', 'Komt uit de bol-partnerstatistieken, zodra er verkeer is') + '</ul></div>' +
+      '<div class="ghost" aria-hidden="true"><div class="gs"><div><b></b></div><div><b></b></div><div><b></b></div></div><div class="gc"><span style="height:30%"></span><span style="height:45%"></span><span style="height:38%"></span><span style="height:62%"></span><span style="height:55%"></span><span style="height:80%"></span><span style="height:70%"></span></div><div class="cap" style="text-align:center">Zo ongeveer komt het eruit te zien</div></div></div></section>' + foot();
+  }
+
+  /* --- Gezondheid --- */
+  function vGezondheid() {
+    var arts = D.articles.slice().sort(function (a, b) { return (a.example === b.example) ? 0 : a.example ? -1 : 1; });
+    var ex = arts.filter(function (a) { return a.example; }).length;
+    var cards = [
+      ['Kapotte links', 'Interne en externe links die niet meer werken.'],
+      ['Uit de handel', 'Producten die bij bol niet meer leverbaar zijn.'],
+      ['Verouderde prijzen', 'Productkaarten waarvan prijs en voorraad te oud zijn.'],
+      ['Updates nodig', 'Artikelen die lang niet bijgewerkt zijn of bronnen missen.']
+    ];
+    var tbl = '<div class="tw"><table><thead><tr><th>Artikel</th><th>Type</th><th class="r">EAN\'s</th><th>Bijgewerkt</th><th>Opmerking</th></tr></thead><tbody>' +
+      arts.map(function (a) {
+        var note = [];
+        if (a.example) note.push('Voorbeeldartikel met placeholders: vervangen of verwijderen voor livegang');
+        if (a.fakeEans) note.push(a.fakeEans + ' nep-EAN' + (a.fakeEans === 1 ? '' : '\'s'));
+        return '<tr><td style="min-width:240px"><b style="font-weight:600">' + esc(a.title || a.file) + '</b><div class="kw">' + esc(a.file) + '</div></td><td>' + (a.type ? badge(a.type) : '–') + '</td><td class="r num">' + a.eans + '</td><td class="num nowrap">' + (a.updatedAt ? dShort(pd(a.updatedAt)) : '–') + '</td><td class="small" style="min-width:220px">' + esc(note.join('. ')) + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+    var lag = D.statusLag.length ? '<ul class="pill-list">' + D.statusLag.map(function (l) {
+      var p = byId[l.id];
+      return '<li><b style="font-weight:600">' + esc(p ? p.workingTitle : l.id) + '</b><br><span class="cap">In data/pages.json: ' + esc((SMAP[l.inData] || {}).label || l.inData) + '. In de repo: ' + esc((SMAP[l.inRepo] || {}).label || l.inRepo) + '.</span> ' + (p ? issueRef(p) : '') + '</li>';
+    }).join('') + '</ul>' : '<div class="empty-line">Alles klopt: de status in data/pages.json loopt gelijk met de issues, PR\'s en artikelen in de repo.</div>';
+    return head('Gezondheid', 'Gezondheid van de site', 'Kapotte links, producten, prijzen en verouderde artikelen.') +
+      '<div class="stack"><section class="card"><span class="later">Na de bol-koppeling</span><h2 style="margin-bottom:8px">Deze controles starten met de bol-koppeling</h2>' +
+      '<p class="muted" style="margin-bottom:20px">Er zijn nog geen echte producten, prijzen of gepubliceerde links om te controleren. De bol Catalog API is nog niet gekoppeld. Daarna draaien de onderhouds-schedules en komen de resultaten hier.</p>' +
+      '<div class="hcards">' + cards.map(function (c) { return '<div class="card"><h3>' + c[0] + '</h3><p class="cap">' + c[1] + '</p><p class="small" style="margin-top:10px;color:var(--muted)">Nog geen meting</p></div>'; }).join('') + '</div></section>' +
+      '<section class="card"><header><h2>Artikelen in de repo</h2><span class="cap">' + arts.length + ' artikelen, waarvan ' + ex + ' voorbeeld</span></header>' + tbl + '</section>' +
+      '<section class="card"><header><h2>Status van de planning</h2><span class="cap">Loopt data/pages.json achter op de repo?</span></header>' + lag +
+      '<p class="cap" style="margin-top:12px">Het dashboard toont steeds de verste stand: een issue van de planner, een open PR die dat issue sluit, of een artikel in content/.</p></section></div>' + foot();
+  }
+
+  /* ---------- events ---------- */
+  function bind() {
+    var app = document.getElementById('app');
+    app.querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { go(b.getAttribute('data-go')); }); });
+    app.querySelectorAll('[data-cluster]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.f = { cluster: b.getAttribute('data-cluster'), type: '', status: '', priority: '', q: '' };
+        state.view = 'paginas'; state.limit = 25;
+        if (state.tab !== 'keywords') go('keywords'); else render();
+        var t = document.getElementById('tabel'); if (t && t.scrollIntoView) setTimeout(function () { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 0);
+      });
+    });
+    if (state.tab === 'keywords') {
+      drawTable(); drawScatter();
+      var rd = function (id, key) { var el = document.getElementById(id); if (el) el.addEventListener('change', function () { state.f[key] = el.value; state.limit = 25; state.kwLimit = 25; rerenderKeywords(); }); };
+      rd('fc', 'cluster'); rd('ft', 'type'); rd('fs', 'status'); rd('fp', 'priority'); rd('fk', 'kind');
+      var q = document.getElementById('q');
+      if (q) q.addEventListener('input', function () { state.f.q = q.value; state.limit = 25; state.kwLimit = 25; drawTable(); drawScatter(); });
+      var r = document.getElementById('reset'); if (r) r.addEventListener('click', function () { state.f = { cluster: '', type: '', status: '', priority: '', q: '' }; rerenderKeywords(); });
+      app.querySelectorAll('[data-view]').forEach(function (b) { b.addEventListener('click', function () { state.view = b.getAttribute('data-view'); state.f.kind = ''; rerenderKeywords(); }); });
+      if (!bind.rs) { bind.rs = true; window.addEventListener('resize', function () { if (state.tab === 'keywords') drawScatter(); }); }
+    }
+    if (state.tab === 'kalender') {
+      var p = document.getElementById('prev'), n = document.getElementById('nextw'), t = document.getElementById('today');
+      if (p) p.addEventListener('click', function () { state.week = Math.max(0, state.week - 1); render(); });
+      if (n) n.addEventListener('click', function () { state.week = Math.min(D.planning.weeks.length - 1, state.week + 1); render(); });
+      if (t) t.addEventListener('click', function () { state.week = defaultWeek(); render(); });
+      app.querySelectorAll('[data-cal]').forEach(function (b) { b.addEventListener('click', function () { state.calMode = b.getAttribute('data-cal'); render(); }); });
+    }
+  }
+  // Na een filterwissel de hele weergave opnieuw tekenen, zonder dat de scrollpositie of de focus verspringt.
+  function rerenderKeywords() {
+    var y = window.scrollY, active = document.activeElement && document.activeElement.id;
+    render(); window.scrollTo(0, y);
+    var el = active && document.getElementById(active); if (el) el.focus();
+  }
+
+  // Exporteren als Markdown: geef alle rijen van de tabel mee, niet alleen de eerste 25.
+  window.addEventListener('claude:export', function (e) {
+    if (!D || state.tab !== 'keywords' || !e.detail || !e.detail.setRows) return;
+    if (state.view === 'paginas') {
+      e.detail.setRows('#tabel', sorted(filteredPages(), state.sort, pageGet).map(function (p) {
+        return { 'Pagina': p.workingTitle, 'Hoofdzoekwoord': p.primaryKeyword, 'Cluster': (clById[p.cluster] || {}).title || p.cluster, 'Type': TYPES[p.type] || p.type,
+          'Volume': p.volume, 'Moeilijkheid': p.difficulty, 'Prioriteit': PRIO[p.priority] || p.priority, 'Status': (SMAP[p.status] || {}).label || p.status, 'Week': p.plannedWeek || '' };
+      }));
+    } else {
+      e.detail.setRows('#tabel', D.keywords.map(function (k) {
+        return { 'Keyword': k.keyword, 'Volume': k.volume, 'Moeilijkheid': k.difficulty, 'CPC': k.cpc, 'Soort': KINDS[k.kind] || k.kind, 'Pagina': k.pageId || '', 'Reden': k.skipReason || '' };
+      }));
+    }
+  });
+})();
+</script>
+</body>
+</html>

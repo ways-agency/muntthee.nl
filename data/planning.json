@@ -53,7 +53,7 @@
     {
       "start": "2027-02-01",
       "pages": [
-        "beste-mooie-theeglazen",
+        "brandnetelthee",
         "theezeef-thee-ei-of-infuser",
         "muntplant"
       ]
@@ -71,7 +71,7 @@
       "pages": [
         "munt-invriezen",
         "tisane-of-kruidenthee",
-        "brandnetelthee"
+        "beste-mooie-theeglazen"
       ]
     },
     {
@@ -151,10 +151,10 @@
       "Elke rubriek en elk onderwerp uit de navigatie heeft minstens één gepubliceerd artikel (zie coverage).",
       "De vier voorbeeldartikelen zijn vervangen (replacesExample) of verwijderd.",
       "Alle productkaarten hebben echte EAN's; geen nep-EAN's meer.",
-      "De sectie /kruidenthee/ staat in de navigatie.",
+      "De sectie /kruidenthee/ staat in de navigatie (gedaan, PR #8).",
       "Gezondheidspagina's hebben bronnen en de vaste disclaimer.",
       "Afbeeldingen: zie het plan in AGENTS.md (open).",
-      "Eigen bol-subsitecode aangevraagd zodra er 6 tot 10 goede pagina's staan (week 3 of 4)."
+      "De eigen bol-subsitecode (1572156) staat in `NUXT_PUBLIC_BOL_SITE_CODE` en het formaat van de partnerlink is gecontroleerd in het partnerdashboard."
     ],
     "pages": [
       "muntthee-maken",
@@ -172,7 +172,7 @@
       "beste-theepot-voor-losse-thee",
       "theeglazen-kiezen",
       "beste-dubbelwandige-theeglazen",
-      "beste-mooie-theeglazen",
+      "brandnetelthee",
       "theezeef-thee-ei-of-infuser",
       "beste-theezeef",
       "muntplant",
@@ -183,9 +183,11 @@
     "coverage": {
       "/accessoires/infusers-en-zeefjes/": 2,
       "/accessoires/planten-en-kweken/": 1,
-      "/accessoires/theeglazen/": 3,
+      "/accessoires/theeglazen/": 2,
       "/accessoires/theepotten/": 3,
-      "/kruidenthee/": 2,
+      "/kruidenthee/kopen-en-zetten/": 1,
+      "/kruidenthee/per-kruid/": 1,
+      "/kruidenthee/soorten-en-verschillen/": 1,
       "/muntthee/bewaren-en-drogen/": 1,
       "/muntthee/gezondheid-en-bronnen/": 1,
       "/muntthee/recepten/": 1,
@@ -205,5 +207,5 @@
       "content/vergelijk/losse-munt-of-builtjes.md"
     ]
   },
-  "rationale": "Eerst pagina's met commerciële intentie, lage moeilijkheid en bol-aanbod (theepotten, theeglazen, Marokkaanse muntthee, kruidenthee kopen), zodat de site vroeg iets heeft om de subsitecode op aan te vragen. Gezondheid komt in week 6, met bronnen en disclaimer. De vier voorbeeldartikelen zijn voor het launchmoment vervangen. De site kan live zodra week 7 klaar is en Stijn akkoord geeft."
+  "rationale": "Eerst pagina's met commerciële intentie, lage moeilijkheid en bol-aanbod (theepotten, theeglazen, Marokkaanse muntthee, kruidenthee kopen), zodat de site vroeg iets heeft om de subsitecode op aan te vragen. Gezondheid komt in week 6 en 7 (is-muntthee-gezond en brandnetelthee), met bronnen en disclaimer. Brandnetelthee dekt in de launch-set het onderwerp /kruidenthee/per-kruid/. De vier voorbeeldartikelen zijn voor het launchmoment vervangen. De site kan live zodra week 7 klaar is en Stijn akkoord geeft."
 }

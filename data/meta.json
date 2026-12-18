@@ -52,7 +52,7 @@
     ]
   },
   "decisionsForStijn": [
-    "Kruidenthee is op 18 dec toegevoegd als tiende cluster (14 spokes), omdat Stijn het aan Claude liet. Het vraagt een nieuwe sectie /kruidenthee/ in de navigatie; dat is een aparte, kleine PR.",
+    "Kruidenthee is op 18 dec toegevoegd als tiende cluster (14 spokes), omdat Stijn het aan Claude liet. De sectie /kruidenthee/ staat sinds PR #8 in de navigatie, met drie onderwerpen (soorten-en-verschillen, per-kruid, kopen-en-zetten).",
     "Het kerngebied muntthee is klein: de hele muntthee-kern bij elkaar is enkele duizenden zoekopdrachten per maand. Het verkeer zit vooral bij accessoires (theepotten, theeglazen). Dat past bij de keuze om accessoires erbij te nemen, maar de omzet komt waarschijnlijk eerder uit theepotten dan uit muntthee.",
     "Wanneer de site live gaat is aan Stijn. De planning bevat een eerste moment waarop de inhoud genoeg is (planning.launch)."
   ],

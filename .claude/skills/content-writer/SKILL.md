@@ -24,11 +24,15 @@ De schrijver is stap 2 van de pipeline (planner, schrijver, redacteur, Stijn mer
    - Gezondheid alleen met bron uit de brief of zelf gevonden volgens `affiliate-content-rules` paragraaf 3. Geen bron voor een veiligheidsbewering, laat de bewering weg.
    - Vervangt het artikel een voorbeeldartikel (`replacesExample`), verwijder dat bestand dan, loop de paden in `app/data/categories.ts` na (`featured`, `cta`) en pas in `AGENTS.md` de regel over de voorbeeldartikelen aan (aantal en lijst). Dat mag in dezelfde PR.
    - Verzin niets: onbekend blijft een placeholder in blokhaken.
-5. Controleer: `node scripts/check-keyword-data.mjs`, `pnpm generate` en `pnpm typecheck` (let op de exitcode, niet alleen de log). Faalt iets en kun je het niet oplossen, stop dan, zet in het issue wat er misging en haal `writer-bezig` weg.
-6. Zet in `data/pages.json` de status van de pagina op `pr-open` en vul `issue` als dat nog leeg is. Draai `node scripts/check-keyword-data.mjs` opnieuw.
-7. Commit op een branch `claude/…` en open een **niet-draft** PR via `gh api repos/ways-agency/muntthee.nl/pulls` (porcelain en GraphQL werken niet). De beschrijving begint met `Closes #<nummer>` en bevat: de eigen bijdrage in een zin, de bronnen, de producten met EAN en wat Stijn moet weten (twijfels, weggelaten beweringen, placeholders). Repo is publiek: geen persoonlijke gegevens.
-8. Zet labels op de PR: `artikel`, en `gezondheid` als `health: true`. Zet **als allerlaatste stap** het label `klaar-voor-redactie`; dat is het startsein voor de redacteur.
-9. Meld in één zin welke PR het is. Geen eigen review, geen merge.
+5. **Interne links** (paragraaf 4a van `affiliate-content-rules`):
+   - Uitgaand: link vanuit het nieuwe artikel naar de bestaande pagina's uit de brief, minstens twee, met de pijler van het cluster als die bestaat. Controleer of elk pad echt bestaat (in `content/` of als rubriek of onderwerp in `app/data/navigation.ts`).
+   - Terugkoppelen: zet in dezelfde PR een link naar het nieuwe artikel in bestaande artikelen (zonder `example: true`). Altijd in de pijler van het cluster als die bestaat. Is het nieuwe artikel een koopgids, beste lijst of vergelijking, dan ook in elk bestaand artikel in het cluster waar de lezer voor die keuze staat. Is het een spoke, dan in één of twee verwante spokes. Hooguit vijf bestaande artikelen per PR; kies de meest verwante.
+   - In een bestaand artikel voeg je alleen een link toe: een zin die er natuurlijk bij past, of een `::related-link`. Verander verder niets, ook `updatedAt` niet. Zet in de PR-beschrijving welke artikelen een link kregen.
+6. Controleer: `node scripts/check-keyword-data.mjs`, `pnpm generate` en `pnpm typecheck` (let op de exitcode, niet alleen de log). Faalt iets en kun je het niet oplossen, stop dan, zet in het issue wat er misging en haal `writer-bezig` weg.
+7. Zet in `data/pages.json` de status van de pagina op `pr-open` en vul `issue` als dat nog leeg is. Draai `node scripts/check-keyword-data.mjs` opnieuw.
+8. Commit op een branch `claude/…` en open een **niet-draft** PR via `gh api repos/ways-agency/muntthee.nl/pulls` (porcelain en GraphQL werken niet). De beschrijving begint met `Closes #<nummer>` en bevat: de eigen bijdrage in een zin, de bronnen, de producten met EAN, de artikelen die een link kregen en wat Stijn moet weten (twijfels, weggelaten beweringen, placeholders). Repo is publiek: geen persoonlijke gegevens.
+9. Zet labels op de PR: `artikel`, en `gezondheid` als `health: true`. Zet **als allerlaatste stap** het label `klaar-voor-redactie`; dat is het startsein voor de redacteur.
+10. Meld in één zin welke PR het is. Geen eigen review, geen merge.
 
 ## Regels
 

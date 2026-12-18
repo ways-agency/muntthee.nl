@@ -24,7 +24,7 @@ const checked = computed(() => formatDate(props.checkedAt))
     </div>
     <p class="text-sm text-muted-foreground">
       Bron:
-      <a v-if="url" :href="url" rel="noopener" class="underline underline-offset-4 hover:no-underline">{{ source ?? '[bron]' }}</a>
+      <a v-if="url" :href="url" rel="nofollow noopener" class="underline underline-offset-4 hover:no-underline">{{ source ?? '[bron]' }}</a>
       <template v-else>
         {{ source ?? '[bron]' }}
       </template>,

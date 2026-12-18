@@ -79,7 +79,7 @@ Pipeline (naar het voorbeeld van wiegeeftwat.nl):
 2. **Schrijver** (schedule, skill `content-writer`): pakt een issue met label `content-brief`, schrijft het artikel volgens de skill van het paginatype en opent een PR. Zijn laatste stap is het label `klaar-voor-redactie`.
 3. **Redacteur** (schedule, skill `content-editor`): start op dat label, toetst de PR eerst met vaste controles (gates: geldige EAN, werkende links, verboden zinnen, volledige frontmatter, bron bij gezondheid), daarna met de rubric uit de skills. Hij meldt het oordeel in één reactie en zet `editor-ok` of `editor-wijzigingen`; hij past niets aan. Maker en checker zijn niet dezelfde run.
 4. **Stijn merget.** Eerste maand altijd handmatig. Tempo: 2–3 artikelen per week.
-5. **Onderhoud**: de contentbeheerder (schedule, skill `content-maintenance`) controleert wekelijks producten, links en verouderde artikelen en meldt dat in een issue met label `onderhoud`. De dagelijkse rebuild voor bol-prijzen is geen Claude-run maar een GitHub Action met een Vercel deploy hook (nog te bouwen, pas aan bij livegang).
+5. **Onderhoud**: de contentbeheerder (schedule, skill `content-maintenance`) controleert wekelijks producten, links en verouderde artikelen en meldt dat in een issue met label `onderhoud`. Ontbrekende interne links voegt hij zelf toe in een kleine PR die de redacteur toetst. De dagelijkse rebuild voor bol-prijzen is geen Claude-run maar een GitHub Action met een Vercel deploy hook (nog te bouwen, pas aan bij livegang).
 
 Werkafspraken:
 
@@ -109,7 +109,7 @@ De redacteur geeft een reactie en labels, geen review (de PR's lopen onder Stijn
 - `content-planner`: de planner-run (SERP-controle, producten, bronnen, issues aanmaken).
 - `content-writer`: de schrijver-run (één issue uitwerken tot een artikel-PR).
 - `content-editor`: de redacteur-run (artikel-PR toetsen aan gates en rubric, melden, niets aanpassen).
-- `content-maintenance`: de wekelijkse onderhoudsrun (producten, links, veroudering, issue met bevindingen).
+- `content-maintenance`: de wekelijkse onderhoudsrun (producten, links, veroudering, issue met bevindingen; PR met ontbrekende interne links).
 - `article-best-x`, `article-comparison`, `article-buyers-guide`, `article-explainer`: opbouw, verplichte blokken en checklist per paginatype.
 
 ## Commando's
@@ -151,6 +151,7 @@ Techniek-notities:
 - Omgevingsvariabelen heten `NUXT_BOL_CLIENT_ID`, `NUXT_BOL_CLIENT_SECRET` en `NUXT_PUBLIC_BOL_SITE_CODE` (zie `.env.example`). Zonder subsitecode wijst de kaart naar een gewone bol-zoekpagina op EAN, zonder tracking.
 - bol Catalog API: `layers/affiliate/server/utils/bol-catalog.ts` (token cachen, `GET /products/{ean}` met naam, foto en aanbod; maximaal 2 aanroepen tegelijk, herhaling bij 429, één aanroep per EAN per build). De route `server/api/bol/[ean].get.ts` wordt bij de prerender aangeroepen door `useBolProduct`; de data komt in de payload van de pagina, de browser belt bol niet. Voorwaarden (affiliate.bol.com/nl/algemene-voorwaarden, API-gebruikersvoorwaarden): opslaan mag (art. 3.11, met 3.7), maar prijs en voorraad moeten kloppen met bol (3.7, affiliate 3.6); op de plek waar we de data tonen moet staan dat die van bol komt (API 3.1: de kaart zegt dat); geen bol-reviewdata zonder vermelding (affiliate 3.8 w: daarom tonen we geen beoordelingen); geen 'bol' in de URL. Limiet: 10 aanroepen per seconde per endpoint. Er wordt niets in de repo of op schijf opgeslagen; de afbeelding is de bol-URL. Zonder gegevens of bij een 404 toont de kaart placeholders; bij andere fouten faalt de build, zodat de vorige versie blijft staan in plaats van een verkeerde prijs. `scripts/bol-lookup.mjs` zoekt EAN's en controleert productdata vanaf de opdrachtregel.
 - Het formaat van de partnerlink (`bolAffiliateUrl` in `app/utils/bol.ts`) is nog niet tegen het partnerdashboard gecontroleerd.
+- Interne links zijn net zo belangrijk als de tekst (regels in `affiliate-content-rules` 4a): de schrijver koppelt elke nieuwe pagina terug vanuit bestaande artikelen, de beheerder vult wekelijks aan wat ontbreekt. Externe links in artikelen krijgen bij de build `rel="nofollow noopener"` (rehype-plugin `layers/affiliate/build/external-links.ts`); affiliate-links houden `sponsored nofollow` uit de componenten.
 - Blokhaken in Markdown: MDC leest `[tekst]` als syntax en laat de haken weg. Schrijf een placeholder in de tekst als `\[prijs\]`. In attributen (`::health-note{source="[bron]"}`) en in de frontmatter hoeft dat niet.
 - Geef een MDC-component nooit de naam van een HTML-element: `::summary` werd een `<summary>` (daarom heet het blok `::short-answer`).
 - Een artikel hoort bij een rubriek via zijn map, of via `category` in de frontmatter (pad van een rubriek of onderwerp uit de navigatie). Een artikel mag niet hetzelfde pad hebben als een onderwerp (`/muntthee/verse-munt-zetten/` is een onderwerp; het artikel heet daarom `verse-muntthee-zetten`).

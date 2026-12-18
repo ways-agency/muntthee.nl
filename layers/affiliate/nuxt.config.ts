@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import { computeFields } from './build/computed-fields'
 import tableLabels from './build/table-labels'
+import externalLinks from './build/external-links'
 
 // Generiek deel voor affiliate-sites. Geen muntthee-specifieke waarden hierin:
 // die horen in de nuxt.config.ts en app/assets/css/site.css van de site zelf.
@@ -22,10 +23,12 @@ export default defineNuxtConfig({
   content: {
     build: {
       markdown: {
-        // Alleen h2 en h3 in de inhoudsopgave; tabellen krijgen rijkoppen en labels voor mobiel.
+        // Alleen h2 en h3 in de inhoudsopgave; tabellen krijgen rijkoppen en labels voor mobiel;
+        // externe links krijgen rel="nofollow noopener".
         toc: { depth: 3, searchDepth: 3 },
         rehypePlugins: {
           'table-labels': { instance: tableLabels },
+          'external-links': { instance: externalLinks },
         },
       },
     },

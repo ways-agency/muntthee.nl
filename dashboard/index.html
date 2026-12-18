@@ -102,14 +102,15 @@ main{padding:32px 0 64px}
 .minis{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 
 /* clusters */
-.cl{display:grid;grid-template-columns:minmax(150px,220px) 1fr auto;gap:8px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;color:inherit;border-radius:0}
+.cl{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr) 300px;gap:8px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;color:inherit;border-radius:0}
 .cl:first-of-type{border-top:0}
 .cl:hover .cl-n{color:var(--primary)}
 .cl-n{font-weight:600}
 .cl-bar{height:14px;border-radius:999px;background:var(--primary-soft);overflow:hidden;display:flex}
 .cl-bar span{display:block;height:100%;background:var(--primary)}
 .cl-bar span.q{background:var(--primary-line)}
-.cl-v{font-size:14px;color:var(--muted);text-align:right;min-width:150px}
+.cl-v{font-size:14px;color:var(--muted);text-align:right}
+.cls-full .cl{grid-template-columns:minmax(150px,220px) minmax(0,1fr) 410px}
 .cl-v b{color:var(--ink)}
 
 /* tabel */
@@ -201,7 +202,7 @@ details.topics summary{cursor:pointer;color:var(--primary);font-weight:600;font-
   .day{border-left:0;border-top:1px solid var(--line);min-height:0}
   .day:first-child{border-top:0}
   .day.empty{display:none}
-  .cl{grid-template-columns:1fr;gap:6px}
+  .cl,.cls-full .cl{grid-template-columns:1fr;gap:6px}
   .cl-v{text-align:left}
   .wk{grid-template-columns:1fr}
 }
@@ -521,7 +522,7 @@ details.topics summary{cursor:pointer;color:var(--primary);font-weight:600;font-
     var totalVol = D.pages.reduce(function (s, p) { return s + (p.volume || 0); }, 0);
     var intro = head('Keywords en clusters', 'Waar zit de vraag?', 'Zoekvolume en moeilijkheid per cluster en pagina. ' + D.clusters.length + ' clusters, ' + D.pages.length + ' pagina\'s, ' + D.keywords.length + ' keywords. Samen ruim ' + fmt(Math.floor(totalVol / 1000) * 1000) + ' zoekopdrachten per maand (zonder varianten).');
 
-    var cl = '<section class="card" id="clusters"><header><h2>Clusters</h2><span class="cap">Klik op een cluster om de pagina\'s te zien</span></header>' + clusterRows(false) + '</section>';
+    var cl = '<section class="card cls-full" id="clusters"><header><h2>Clusters</h2><span class="cap">Klik op een cluster om de pagina\'s te zien</span></header>' + clusterRows(false) + '</section>';
     var sc = '<section class="card"><header><h2>Kansen: volume tegen moeilijkheid</h2><span class="cap">Linksboven is het beste: veel vraag, weinig concurrentie</span></header>' +
       '<div class="legend" style="margin-bottom:12px">' + Object.keys(TYPES).map(function (t) { return '<span><i style="background:' + TYPE_INK[t] + '"></i>' + TYPES[t] + '</span>'; }).join('') +
       '<span><i style="background:#fff;border:2px solid var(--muted);width:11px;height:11px"></i>Idee (nog niet gepland)</span></div>' +

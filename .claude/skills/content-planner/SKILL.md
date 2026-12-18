@@ -9,6 +9,23 @@ De planner is stap 1 van de pipeline (planner, writer, checker, Stijn merget). H
 
 De planner schrijft geen artikelen en wijzigt `plannedWeek` en de planning niet. Hij verandert alleen `status` en `issue` in `data/pages.json`, en alleen via het script.
 
+## Modus
+
+De schedule is bewust dun: hij zegt alleen "lees AGENTS.md en volg deze skill op de laatste main". Alles wat het gedrag bepaalt staat hier, zodat het met een PR aan te passen is zonder de schedule te wijzigen.
+
+**Huidige modus: droog.**
+
+- **Droog**: doe stap 1 tot en met 6 (SERP's, producten, bronnen, enrich-bestand, droge run), maar draai nooit `--create`, maak geen branch en geen PR. Sluit af met een melding aan Stijn: per pagina de titel, de intentie volgens de SERP (en of die afwijkt van `data/`), de invalshoek, de producten en wat geblokkeerd is en waarom. Er wordt niets aangemaakt; Stijn zegt of de modus naar live mag.
+- **Live**: alle stappen, inclusief `--create` en de PR met `data/pages.json`.
+
+Stijn zet de modus om door te zeggen dat het live mag; pas dan deze regel aan in een PR. Een melding mag kort zijn: staat er niets aan de beurt, zeg dat in één zin.
+
+## Hoe de schedule draait
+
+- Elke maandag om 06:43 (Europe/Amsterdam), in een nieuwe sessie per run, met de SE Ranking-connector.
+- De prompt van de schedule verwijst alleen naar `AGENTS.md` en deze skill. Wil je tijd of connector wijzigen, dan moet de schedule zelf aangepast worden; alles anders gaat via deze skill.
+- Geen GitHub-trigger: de planner werkt op tijd, niet op een gebeurtenis. Een issue aanmaken is de uitkomst van de planner, nooit de aanleiding.
+
 ## Wat het script doet en wat jij doet
 
 `scripts/plan-issues.mjs` doet het mechanische deel: kiest de pagina's die aan de beurt zijn, bouwt de brief uit `data/` (zoekwoorden, cluster, interne links, eigen bijdrage, vervangen voorbeeldartikel, opmerkingen), weigert issues waar de writer niet mee kan werken, slaat pagina's over die al een issue hebben en zet na het aanmaken `status: issue-open` en `issue` in `data/pages.json`.

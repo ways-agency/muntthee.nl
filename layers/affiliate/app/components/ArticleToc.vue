@@ -2,7 +2,7 @@
 import type { TocItem } from '../types/article'
 
 /**
- * Inhoudsopgave van een artikel. Desktop: vaste kolom links die meescrolt en de huidige kop markeert.
+ * Inhoudsopgave van een artikel. Desktop: vaste kolom rechts naast de tekst die meescrolt en de huidige kop markeert.
  * Mobiel: een uitklapblok bovenaan het artikel, zodat de tekst niet ver naar beneden zakt.
  */
 const props = defineProps<{ items: TocItem[], label?: string }>()
@@ -37,7 +37,7 @@ onBeforeUnmount(() => {
 
 <template>
   <!-- Desktop -->
-  <nav :aria-label="label ?? 'In dit artikel'" class="sticky top-6 hidden max-h-[calc(100vh-48px)] w-[220px] shrink-0 overflow-y-auto lg:block">
+  <nav :aria-label="label ?? 'In dit artikel'" class="sticky top-6 order-last hidden max-h-[calc(100vh-48px)] w-[220px] shrink-0 overflow-y-auto lg:block">
     <p class="mb-2.5 text-[13px] font-semibold tracking-[0.14em] text-primary uppercase">
       {{ label ?? 'In dit artikel' }}
     </p>

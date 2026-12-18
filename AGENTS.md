@@ -106,7 +106,7 @@ Node 22 of nieuwer. Kopieer `.env.example` naar `.env` voor de bol-gegevens.
 
 ## Status en volgende stappen
 
-Gedaan: schone Nuxt 4-basis, layer, thema, frontmatter-schema, regels en templates, de basiscomponenten (header met megamenu en mobiele lade, footer, productkaart `::bol-card`, `::affiliate-notice`, `::how-we-assess`, `::health-note`, `::callout`, TypeBadge) en alle pagina's uit het design: homepage, rubrieken en onderwerpen, overzichten (beste lijsten, vergelijkingen, koopgidsen), de artikelpagina voor alle vier de typen met inhoudsopgave, Over ons, zoeken (met en zonder resultaat) en 404. Het megamenu toont het artikel met `featured: true` (anders Over ons); het mobiele menu krijgt per onderwerp de artikelen uit de content. De testpagina `/componenten` (noindex, niet in de sitemap) verwijderen of afschermen voor livegang.
+Gedaan: schone Nuxt 4-basis, layer, thema, frontmatter-schema, regels en templates, de basiscomponenten (header met megamenu en mobiele lade, footer, productkaart `::bol-card`, `::affiliate-notice`, `::how-we-assess`, `::health-note`, `::callout`, TypeBadge) en alle pagina's uit het design: homepage, rubrieken en onderwerpen, overzichten (beste lijsten, vergelijkingen, koopgidsen), de artikelpagina voor alle vier de typen met inhoudsopgave, Over ons, zoeken (met en zonder resultaat) en 404. De sectie `/kruidenthee/` staat in de navigatie (drie onderwerpen: `soorten-en-verschillen`, `per-kruid`, `kopen-en-zetten`; `category` in `data/pages.json` volgt die indeling). Het megamenu toont het artikel met `featured: true` (anders Over ons); het mobiele menu krijgt per onderwerp de artikelen uit de content. De testpagina `/componenten` (noindex, niet in de sitemap) verwijderen of afschermen voor livegang.
 
 Vier **voorbeeldartikelen** met placeholders (frontmatter `example: true`, met een gele melding bovenaan): `content/beste/beste-muntthee.md`, `content/vergelijk/losse-munt-of-builtjes.md`, `content/muntthee/muntthee-kopen.md`, `content/muntthee/verse-muntthee-zetten.md`. Ze gebruiken nep-EAN's (`0000000000017` enz.). Verwijderen of vervangen voor livegang; daarna ook de paden in `app/data/categories.ts` (`featured`, `cta`) nalopen.
 
@@ -117,9 +117,8 @@ Nog niet gebouwd (volgende PR's, klein en apart):
 3. Checker: de rubric staat in `affiliate-content-rules`; de vaste controles (gates) nog als script bouwen.
 4. Aanvragen van een eigen bol-subsitecode, als er genoeg goede pagina's staan.
 5. Paginering van overzichten, pas als een lijst boven ongeveer 24 artikelen komt. Eerst lange lijsten opsplitsen in onderwerpen. Dan statische pad-URL's (`/beste/pagina/2/`, geen `?pagina=`): pagina 2 en verder met eigen canonical, zonder noindex, niet in de sitemap, intro alleen op pagina 1.
-6. Sectie `/kruidenthee/` in de navigatie (`app/data/navigation.ts`, plus teksten in `app/data/categories.ts`): nodig voor het tiende cluster en dus voor de launch.
-7. Afbeeldingen, zie Afbeeldingen hieronder.
-8. Redactieteksten buiten de artikelen (Over ons, intro's van rubrieken in `app/data/categories.ts`) eventueel naar een collectie `pages` in `content/pages/`, zodat ze zonder Vue te wijzigen zijn. Pas doen als die teksten vaak veranderen. Homepage en overzichten blijven in code: ze bestaan vooral uit lijsten uit de artikelen, en `content/` is het terrein van de writer (één streng schema, getoetst door de checker).
+6. Afbeeldingen, zie Afbeeldingen hieronder.
+7. Redactieteksten buiten de artikelen (Over ons, intro's van rubrieken in `app/data/categories.ts`) eventueel naar een collectie `pages` in `content/pages/`, zodat ze zonder Vue te wijzigen zijn. Pas doen als die teksten vaak veranderen. Homepage en overzichten blijven in code: ze bestaan vooral uit lijsten uit de artikelen, en `content/` is het terrein van de writer (één streng schema, getoetst door de checker).
 
 Techniek-notities:
 

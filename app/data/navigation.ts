@@ -33,6 +33,17 @@ export const navigation: SiteNavigation = {
         { label: 'Planten en kweken', to: '/accessoires/planten-en-kweken/', allLabel: 'Alles over planten en kweken' },
       ],
     },
+    {
+      label: 'Kruidenthee',
+      to: '/kruidenthee/',
+      description: 'Soorten, per kruid, kopen en zetten',
+      allLabel: 'Alles over kruidenthee',
+      topics: [
+        { label: 'Soorten en verschillen', to: '/kruidenthee/soorten-en-verschillen/' },
+        { label: 'Per kruid', to: '/kruidenthee/per-kruid/' },
+        { label: 'Kopen en zetten', to: '/kruidenthee/kopen-en-zetten/' },
+      ],
+    },
   ],
   direct: [
     { label: 'Beste lijsten', to: '/beste/', description: 'Een kort antwoord, daarna waarom.' },
@@ -59,6 +70,7 @@ const columns: FooterColumn[] = [
     title: 'Ontdek',
     links: [
       { label: 'Muntthee', to: '/muntthee/' },
+      { label: 'Kruidenthee', to: '/kruidenthee/' },
       { label: 'Accessoires', to: '/accessoires/' },
       { label: 'Beste lijsten', to: '/beste/' },
       { label: 'Vergelijkingen', to: '/vergelijk/' },

@@ -28,6 +28,8 @@ for (const p of pages) {
   if (!p.ownContribution) fail(`${p.id}: ownContribution ontbreekt`)
   if (!clusters.some(c => c.id === p.cluster)) fail(`${p.id}: onbekend cluster ${p.cluster}`)
   if (p.status === 'planned' && !p.plannedWeek) fail(`${p.id}: gepland zonder week`)
+  if (p.issue !== undefined && !Number.isInteger(p.issue)) fail(`${p.id}: issue moet een nummer zijn`)
+  if (p.status === 'issue-open' && p.issue === undefined) fail(`${p.id}: status issue-open zonder issuenummer`)
   if (clusters.some(c => c.hubPath === p.path)) fail(`${p.id}: pad is een onderwerp uit de navigatie`)
 }
 

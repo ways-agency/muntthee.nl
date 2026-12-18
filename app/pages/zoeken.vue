@@ -15,6 +15,7 @@ const input = ref('')
 const type = ref<ArticleType>()
 const index = ref<SearchIndex>()
 const loading = ref(false)
+const failed = ref(false)
 
 const types: { value: ArticleType, label: string }[] = [
   { value: 'best-of', label: 'Beste lijsten' },
@@ -26,8 +27,12 @@ const types: { value: ArticleType, label: string }[] = [
 async function loadIndex() {
   if (index.value || loading.value) return
   loading.value = true
+  failed.value = false
   try {
     index.value = await $fetch<SearchIndex>('/search-index.json')
+  }
+  catch {
+    failed.value = true
   }
   finally {
     loading.value = false
@@ -84,7 +89,14 @@ function section(path: string) {
     </nav>
 
     <div aria-live="polite">
-      <p v-if="!ready" class="text-muted-foreground">
+      <p v-if="failed" class="text-muted-foreground">
+        Zoeken lukt nu niet. Controleer je verbinding en
+        <button type="button" class="font-semibold text-primary underline underline-offset-2" @click="loadIndex">
+          probeer het opnieuw
+        </button>.
+      </p>
+
+      <p v-else-if="!ready" class="text-muted-foreground">
         Even zoeken…
       </p>
 

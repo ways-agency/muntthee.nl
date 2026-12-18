@@ -29,9 +29,20 @@ function count(haystack: string, needle: string): number {
   return n
 }
 
+/**
+ * Zelfde als normalize, maar teken voor teken, zodat de posities gelijk blijven aan die in de
+ * oorspronkelijke tekst (nodig om het stukje tekst eruit te knippen). "ë" wordt "e", enzovoort.
+ */
+function fold(value: string): string {
+  return Array.from(value, (c) => {
+    const n = normalize(c)
+    return n.length === c.length ? n : c
+  }).join('')
+}
+
 /** Stuk tekst rond het eerste zoekwoord, met het woord apart voor de markering. */
 function snippet(text: string, terms: string[]): SearchResult['snippet'] {
-  const lower = text.toLowerCase()
+  const lower = fold(text)
   for (const term of terms) {
     const i = lower.indexOf(term)
     if (i === -1) continue

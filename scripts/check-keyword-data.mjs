@@ -72,8 +72,14 @@ if (launch) {
   for (const id of launch.pages) if (!pageIds.has(id)) fail(`launch: onbekende pagina ${id}`)
   const resolved = new Set(launch.examplesResolvedByLaunch)
   for (const ex of launch.examplesToResolve) if (!resolved.has(ex)) fail(`launch: voorbeeldartikel ${ex} is niet vervangen voor de launch`)
-  const topics = new Set(clusters.map(c => c.hubPath))
-  for (const p of pages.filter(x => launch.pages.includes(x.id))) if (!p.category) fail(`launch: ${p.id} heeft geen category`)
+  const launchPages = pages.filter(x => launch.pages.includes(x.id))
+  for (const p of launchPages) if (!p.category) fail(`launch: ${p.id} heeft geen category`)
+  // Criterium: elk onderwerp (category) waar een pagina voor gepland is, heeft minstens één pagina in de launch-set.
+  const computed = {}
+  for (const p of launchPages) computed[p.category] = (computed[p.category] ?? 0) + 1
+  for (const c of new Set(pages.map(x => x.category))) if (!computed[c]) fail(`launch: onderwerp ${c} heeft geen pagina in de launch-set`)
+  if (JSON.stringify(Object.entries(computed).sort()) !== JSON.stringify(Object.entries(launch.coverage).sort())) fail('launch: coverage klopt niet met de pagina\'s in de launch-set')
+  if (launch.pageCount !== launch.pages.length) fail('launch: pageCount klopt niet')
 }
 
 if (errors.length) {

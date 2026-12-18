@@ -106,7 +106,7 @@ node scripts/plan-issues.mjs          # planner, droge run: toont de briefs voor
 node dashboard/build-data.mjs         # momentopname data.json voor het dashboard, naar dashboard/out/ (zie Dashboard)
 ```
 
-Node 22 of nieuwer. Kopieer `.env.example` naar `.env` voor de bol-gegevens.
+Node 22 of nieuwer. Kopieer `.env.example` naar `.env` voor de bol-gegevens. Vercel bouwt met `pnpm generate` (`vercel.json`): zonder dat draait `nuxt build` de site als serverless (SSR) in plaats van statisch, en dan belt elke paginaweergave bol en is `/api/bol/…` openbaar bereikbaar.
 
 ## Status en volgende stappen
 

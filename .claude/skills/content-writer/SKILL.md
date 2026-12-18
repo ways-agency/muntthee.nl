@@ -22,7 +22,7 @@ De schrijver is stap 2 van de pipeline (planner, schrijver, redacteur, Stijn mer
 4. Schrijf het artikel in `content/<map>/<slug>.md` volgens de regels en het template van het type. De eigen bijdrage staat in de frontmatter en is zichtbaar in de tekst.
    - Producten alleen uit de brief, met EAN die klopt. Controleer elke EAN met `node --env-file=.env scripts/bol-lookup.mjs <ean>`; ontbreken de bol-gegevens of geeft de EAN geen product, dan geen kaart en meld het in de PR.
    - Gezondheid alleen met bron uit de brief of zelf gevonden volgens `affiliate-content-rules` paragraaf 3. Geen bron voor een veiligheidsbewering, laat de bewering weg.
-   - Vervangt het artikel een voorbeeldartikel (`replacesExample`), verwijder dat bestand dan en loop de paden in `app/data/categories.ts` na (`featured`, `cta`).
+   - Vervangt het artikel een voorbeeldartikel (`replacesExample`), verwijder dat bestand dan, loop de paden in `app/data/categories.ts` na (`featured`, `cta`) en pas in `AGENTS.md` de regel over de voorbeeldartikelen aan (aantal en lijst). Dat mag in dezelfde PR.
    - Verzin niets: onbekend blijft een placeholder in blokhaken.
 5. Controleer: `node scripts/check-keyword-data.mjs`, `pnpm generate` en `pnpm typecheck` (let op de exitcode, niet alleen de log). Faalt iets en kun je het niet oplossen, stop dan, zet in het issue wat er misging en haal `writer-bezig` weg.
 6. Zet in `data/pages.json` de status van de pagina op `pr-open` en vul `issue` als dat nog leeg is. Draai `node scripts/check-keyword-data.mjs` opnieuw.

@@ -130,6 +130,7 @@ Elk artikel eindigt met een FAQ van 4 tot 6 vragen (korter bij `explainer`: 3 to
 - Elke vraag heeft een antwoord van **maximaal 40 woorden dat op zichzelf leesbaar is**, gevolgd door 1 tot 2 zinnen uitleg.
 - Neem minstens twee vragen over uit "Mensen vragen ook" uit de zoekresultaten (staat in het issue).
 - Herhaal geen onderwerp dat al in een kop van het artikel zit. De FAQ is voor randgevallen: onderhoud, combinaties, alternatieven, bewaren.
+- Botsen die twee regels (een vraag uit "Mensen vragen ook" overlapt met een kop), dan wint "Mensen vragen ook": houd de vraag, antwoord in maximaal 40 woorden en verwijs naar het stuk waar het uitgebreid staat. Dat is geen fout voor de redacteur.
 
 ## 8. Frontmatter
 

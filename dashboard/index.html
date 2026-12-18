@@ -630,7 +630,7 @@ details.topics summary{cursor:pointer;color:var(--primary);font-weight:600;font-
       cls = 'warn'; t = errText(src.code, src.message) + (snapText ? ' ' + snapText : '');
       btn = '<button class="btn sm" data-live="1">' + (['not_in_manifest', 'approval_required', 'consent_required'].indexOf(src.code) >= 0 ? 'GitHub toestaan' : 'Opnieuw proberen') + '</button>';
     } else {
-      cls = old ? 'warn' : ''; t = (snapText || 'Geen momentopname.') + ' Live gegevens uit GitHub laden alleen als je het dashboard in claude.ai opent.';
+      cls = old ? 'warn' : ''; t = (snapText || 'Geen momentopname.') + ' Live ophalen uit GitHub werkt niet in deze weergave.';
     }
     if (src.parts.length) {
       more = '<details><summary>Wat lukte er niet?</summary><ul>' + src.parts.map(function (p) { return '<li>' + esc(p.part) + ': ' + esc(errText(p.code, p.message)) + '</li>'; }).join('') + '</ul></details>';

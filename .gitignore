@@ -23,3 +23,6 @@ logs
 .env.*
 !.env.example
 .claude/settings.local.json
+
+# Dashboard-data (gemaakt door dashboard/build-data.mjs)
+dashboard/out

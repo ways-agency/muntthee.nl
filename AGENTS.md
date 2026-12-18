@@ -51,6 +51,7 @@ public/                   statische bestanden
 server/                   alleen site-specifieke server-code, voorlopig leeg
 data/                     Keyword-analyse en planning als JSON (zie Keyworddata): meta, clusters, pages, keywords, planning
 scripts/                  check-keyword-data.mjs controleert data/ op verwijzingen en regels; plan-issues.mjs is de planner (briefs en issues uit data/)
+dashboard/                Privé dashboard (Claude-artifact, zie Dashboard): index.html en build-data.mjs, dat data.json maakt
 .claude/skills/           regels en templates per paginatype
 content.config.ts         collectie `articles`, gebruikt het schema uit de layer
 components.json           shadcn-vue configuratie (wijst naar de layer)
@@ -102,6 +103,7 @@ pnpm generate     # volledig statische build naar .output/public
 pnpm typecheck
 node scripts/check-keyword-data.mjs   # controle van data/*.json
 node scripts/plan-issues.mjs          # planner, droge run: toont de briefs voor de komende week (zie skill content-planner)
+node dashboard/build-data.mjs         # data.json voor het dashboard, naar dashboard/out/ (zie Dashboard)
 ```
 
 Node 22 of nieuwer. Kopieer `.env.example` naar `.env` voor de bol-gegevens.
@@ -158,3 +160,13 @@ Google toont afbeeldingen graag bij pagina's en gebruikt ze in zoekresultaten en
 - **Open**: wie maakt de eigen beelden (Claude als SVG, of Stijn), en of we ook een afbeeldingensitemap willen. Pas bouwen na de eerste pagina's.
 
 Open punten: budget bevestigen, categorie-indeling commissie controleren bij bol, bol API-voorwaarden art. 3.7.
+
+## Dashboard (`dashboard/`)
+
+Stijn volgt de site in een privé Claude-artifact (https://claude.ai/artifact/HiNxFXeweJkgq8GdYN2qpE), alleen om te kijken. Vijf schermen: Overzicht, Keywords en clusters, Kalender, Prestaties (na livegang) en Gezondheid. De repo blijft de bron.
+
+- Het artifact bestaat uit twee bestanden: `index.html` (de pagina, gewone HTML zonder build) en `data.json`. De pagina haalt `data.json` ernaast op; van GitHub lezen kan een artifact niet.
+- `node dashboard/build-data.mjs [map]` maakt `data.json` uit `data/*.json`, de frontmatter en `::bol-card`-blokken in `content/`, de onderwerpen in `app/data/navigation.ts` en de open issues en PR's (via `gh api`; zonder gh blijven die leeg). Geen afhankelijkheden.
+- Status van een pagina: die uit `data/pages.json`, tenzij de repo verder is (issue met planner-marker, open PR met `Closes #issue`, artikel in `content/` zonder `example`). Verschillen staan op het scherm Gezondheid.
+- Bijwerken: alleen `data.json` opnieuw uploaden naar het artifact (publish in patch-modus). Een wijziging aan `index.html` gaat eerst via een PR en daarna naar het artifact.
+- De kalender toont een voorgestelde dag; `planning.json` legt alleen de week vast.

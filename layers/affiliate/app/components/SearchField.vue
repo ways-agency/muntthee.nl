@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Search } from 'lucide-vue-next'
 /**
  * Zoekveld in pilvorm. Werkt ook zonder JavaScript: een gewoon formulier naar de zoekpagina (?q=…).
  * Met JavaScript blijft de bezoeker op de pagina en verandert alleen de zoekopdracht.
@@ -27,7 +28,7 @@ function submit() {
 <template>
   <form role="search" :action="action" method="get" class="w-full" @submit.prevent="submit">
     <div class="flex min-h-14 items-center gap-3 rounded-pill border-[1.5px] border-primary-line bg-card py-1.5 pr-1.5 pl-5 transition-colors duration-150 focus-within:border-primary focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring">
-      <svg aria-hidden="true" class="size-[22px] shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+      <Search aria-hidden="true" class="size-[22px] shrink-0 text-primary" :stroke-width="1.8" />
       <input
         ref="input"
         v-model="model"

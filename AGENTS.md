@@ -76,10 +76,10 @@ Code, bestandsnamen en frontmatter-sleutels in het Engels (vakterm). Content en 
 Pipeline (naar het voorbeeld van wiegeeftwat.nl):
 
 1. **Planner** (schedule, skill `content-planner`, script `scripts/plan-issues.mjs`): maakt uit keyword-analyse en clusters GitHub issues met een content brief (zoekwoord, intentie uit de SERP, producten met EAN, eigen invalshoek, cluster, interne links). De planner controleert de SERP per pagina, het script bouwt de brief en weigert een issue zonder SERP-samenvatting of (bij een beste-lijst) zonder drie producten met geldige EAN. Een pagina krijgt hooguit één issue (marker `<!-- planner:page-id=… -->`). Na het aanmaken zet het script `status: issue-open` en `issue` in `data/pages.json`; die wijziging gaat in een kleine PR.
-2. **Writer** (schedule): pakt een issue op, schrijft het artikel volgens de skill van het paginatype en opent een PR.
-3. **Checker** (schedule): toetst de PR eerst met vaste controles (gates: geldige EAN, werkende links, verboden zinnen, volledige frontmatter, bron bij gezondheid), daarna met de rubric uit de skills. Maker en checker zijn niet dezelfde run.
+2. **Schrijver** (schedule, skill `content-writer`): pakt een issue met label `content-brief`, schrijft het artikel volgens de skill van het paginatype en opent een PR. Zijn laatste stap is het label `klaar-voor-redactie`.
+3. **Redacteur** (schedule, skill `content-editor`): start op dat label, toetst de PR eerst met vaste controles (gates: geldige EAN, werkende links, verboden zinnen, volledige frontmatter, bron bij gezondheid), daarna met de rubric uit de skills. Hij meldt het oordeel in één reactie en zet `editor-ok` of `editor-wijzigingen`; hij past niets aan. Maker en checker zijn niet dezelfde run.
 4. **Stijn merget.** Eerste maand altijd handmatig. Tempo: 2–3 artikelen per week.
-5. **Onderhoud** (schedules): dode links, verouderde producten en prijzen, uitverkochte producten.
+5. **Onderhoud**: de contentbeheerder (schedule, skill `content-maintenance`) controleert wekelijks producten, links en verouderde artikelen en meldt dat in een issue met label `onderhoud`. De dagelijkse rebuild voor bol-prijzen is geen Claude-run maar een GitHub Action met een Vercel deploy hook (nog te bouwen, pas aan bij livegang).
 
 Werkafspraken:
 
@@ -88,10 +88,28 @@ Werkafspraken:
 - Eerlijk en behulpzaam voor de lezer; de lezer komt eerst, de affiliate links daarna. Verzin geen feiten, prijzen of productclaims. Onbekende waarden blijven een placeholder in blokhaken: `[prijs]`, `[Merk]`, `[datum]`.
 - Content in het Nederlands, "je" en "jij", rustig en concreet.
 
+## Schedules en labels
+
+Elke schedule heeft een dunne prompt ("haal de laatste main op, lees `AGENTS.md`, volg de skill"); het gedrag staat in de skill, zodat het met een PR aan te passen is. GitHub-triggers kunnen niet in projectschedules: de schrijver en de redacteur staan als gewone routines (claude.ai/code/routines), door Stijn gemaakt en aan of uit gezet. Branchnamen doen er niet toe, alles loopt via labels:
+
+| Label | Op | Gezet door | Betekenis |
+| --- | --- | --- | --- |
+| `content-brief` | issue | planner | brief; start de schrijver (trigger: issue opened met dit label) |
+| `writer-bezig` | issue | schrijver | voorkomt dubbel werk tussen event-run en vangnet-run |
+| `artikel`, `gezondheid` | PR | schrijver | artikel-PR; `gezondheid` bij `health: true` |
+| `klaar-voor-redactie` | PR | schrijver (laatste stap) of Stijn | start de redacteur (trigger: pull request labeled); de redacteur haalt het weg |
+| `editor-ok`, `editor-wijzigingen` | PR | redacteur | oordeel; altijd precies één van de twee |
+| `onderhoud` | issue | beheerder | bevindingen van de weekrun |
+
+De redacteur geeft een reactie en labels, geen review (de PR's lopen onder Stijns eigen account, dan weigert GitHub goed- of afkeuren). Schrijver en redacteur hebben ook een dagelijkse vangnet-run op werkdagen voor gemiste events. Een nieuwe toetsing van een PR vraag je aan door `klaar-voor-redactie` opnieuw op de PR te zetten.
+
 ## Skills (`.claude/skills/`)
 
 - `affiliate-content-rules`: harde regels voor elk artikel (eerlijkheid, gezondheid, affiliate, claims, stijl). Eerst lezen.
 - `content-planner`: de planner-run (SERP-controle, producten, bronnen, issues aanmaken).
+- `content-writer`: de schrijver-run (één issue uitwerken tot een artikel-PR).
+- `content-editor`: de redacteur-run (artikel-PR toetsen aan gates en rubric, melden, niets aanpassen).
+- `content-maintenance`: de wekelijkse onderhoudsrun (producten, links, veroudering, issue met bevindingen).
 - `article-best-x`, `article-comparison`, `article-buyers-guide`, `article-explainer`: opbouw, verplichte blokken en checklist per paginatype.
 
 ## Commando's

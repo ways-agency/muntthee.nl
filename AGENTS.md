@@ -113,6 +113,7 @@ Nog niet gebouwd (volgende PR's, klein en apart):
 3. Checker: de rubric staat in `affiliate-content-rules`; de vaste controles (gates) nog als script bouwen.
 4. Aanvragen van een eigen bol-subsitecode, als er genoeg goede pagina's staan.
 5. Paginering van overzichten, pas als een lijst boven ongeveer 24 artikelen komt. Eerst lange lijsten opsplitsen in onderwerpen. Dan statische pad-URL's (`/beste/pagina/2/`, geen `?pagina=`): pagina 2 en verder met eigen canonical, zonder noindex, niet in de sitemap, intro alleen op pagina 1.
+6. Redactieteksten buiten de artikelen (Over ons, intro's van rubrieken in `app/data/categories.ts`) eventueel naar een collectie `pages` in `content/pages/`, zodat ze zonder Vue te wijzigen zijn. Pas doen als die teksten vaak veranderen. Homepage en overzichten blijven in code: ze bestaan vooral uit lijsten uit de artikelen, en `content/` is het terrein van de writer (één streng schema, getoetst door de checker).
 
 Techniek-notities:
 

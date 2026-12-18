@@ -1746,18 +1746,18 @@
     "workingTitle": "Brandnetelthee: smaak, zetten en kopen",
     "category": "/kruidenthee/per-kruid/",
     "intent": "informational",
-    "intentBasis": "keyword",
+    "intentBasis": "serp",
     "primaryKeyword": "brandnetel thee",
     "volume": 910,
     "difficulty": 6,
     "health": true,
     "commercialFit": "medium",
     "priority": "medium",
-    "status": "planned",
+    "status": "pr-open",
     "plannedWeek": "2027-02-01",
     "replacesExample": null,
     "ownContribution": "Wat het is, hoe je het zet (los blad of zakjes) en wat er te koop is; gezondheid alleen met bron en disclaimer.",
-    "note": "Moeilijkheid 6 bij 910 per maand, maar de zoekvragen gaan vooral over werking: alleen met bronnen."
+    "note": "Moeilijkheid 6 bij 910 per maand, maar de zoekvragen gaan vooral over werking: alleen met bronnen. SERP 18 dec (SE Ranking, NL): gemengd, vooral informatief (gezondheid en werking, veel claims) met winkelpagina's ertussen. De schrijfwijze brandnetelthee (aaneen) heeft 5.700 per maand bij moeilijkheid 57; dezelfde pagina bedient beide."
   },
   {
     "id": "kamillethee",

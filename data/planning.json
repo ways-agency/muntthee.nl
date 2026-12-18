@@ -31,11 +31,27 @@
       "pages": [
         "soorten-munt-voor-thee",
         "spearmint-thee",
-        "beste-keramische-theepot"
+        "kruidenthee-kopen"
       ]
     },
     {
       "start": "2027-01-18",
+      "pages": [
+        "muntthee-kopen",
+        "losse-munt-of-builtjes",
+        "kruidenthee-soorten"
+      ]
+    },
+    {
+      "start": "2027-01-25",
+      "pages": [
+        "verse-muntthee-zetten",
+        "beste-muntthee",
+        "is-muntthee-gezond"
+      ]
+    },
+    {
+      "start": "2027-02-01",
       "pages": [
         "beste-mooie-theeglazen",
         "theezeef-thee-ei-of-infuser",
@@ -43,27 +59,27 @@
       ]
     },
     {
-      "start": "2027-01-25",
-      "pages": [
-        "verse-muntthee-zetten",
-        "marokkaanse-muntthee-maken",
-        "is-muntthee-gezond"
-      ]
-    },
-    {
-      "start": "2027-02-01",
-      "pages": [
-        "muntthee-kopen",
-        "munt-invriezen",
-        "beste-thee-ei"
-      ]
-    },
-    {
       "start": "2027-02-08",
       "pages": [
+        "marokkaanse-muntthee-maken",
+        "beste-keramische-theepot",
+        "kruidenthee-zelf-maken"
+      ]
+    },
+    {
+      "start": "2027-02-15",
+      "pages": [
+        "munt-invriezen",
+        "tisane-of-kruidenthee",
+        "brandnetelthee"
+      ]
+    },
+    {
+      "start": "2027-02-22",
+      "pages": [
         "beste-marokkaanse-theeglaasjes",
-        "beste-muntthee",
-        "beste-theeblikken"
+        "beste-theeblikken",
+        "beste-thee-ei"
       ]
     }
   ],
@@ -78,7 +94,6 @@
     "pepermuntthee-of-muntthee",
     "mint-of-munt",
     "groene-munt-thee",
-    "losse-munt-of-builtjes",
     "muntthee-zwanger-borstvoeding",
     "muntthee-en-bloeddruk",
     "nadelen-muntthee",
@@ -117,7 +132,78 @@
     "marokkaanse-munt-plant",
     "kruiden-kweken-binnen",
     "beste-kweekset-kruiden",
-    "munt-bloeit"
+    "munt-bloeit",
+    "beste-kruidenthee",
+    "kamillethee",
+    "gemberthee",
+    "hibiscusthee",
+    "venkelthee",
+    "citroengrasthee",
+    "saliethee",
+    "rooibosthee",
+    "citroenmelissethee",
+    "welke-kruidenthee-is-gezond"
   ],
-  "rationale": "Eerst pagina's met commerciële intentie, lage moeilijkheid en bol-aanbod (theepotten, theeglazen, Marokkaanse muntthee), zodat de site vroeg iets heeft om de subsitecode op aan te vragen. De gezondheidspagina komt pas in week 6, na de eerste kooppagina's en met bronnen. Voorbeeldartikelen worden in de weken 6 tot 8 vervangen."
+  "launch": {
+    "readyAfterWeek": "2027-02-01",
+    "decidedBy": "Stijn: live gaan is niet terug te draaien zonder akkoord",
+    "criteria": [
+      "Elke rubriek en elk onderwerp uit de navigatie heeft minstens één gepubliceerd artikel (zie coverage).",
+      "De vier voorbeeldartikelen zijn vervangen (replacesExample) of verwijderd.",
+      "Alle productkaarten hebben echte EAN's; geen nep-EAN's meer.",
+      "De sectie /kruidenthee/ staat in de navigatie.",
+      "Gezondheidspagina's hebben bronnen en de vaste disclaimer.",
+      "Afbeeldingen: zie het plan in AGENTS.md (open).",
+      "Eigen bol-subsitecode aangevraagd zodra er 6 tot 10 goede pagina's staan (week 3 of 4)."
+    ],
+    "pages": [
+      "muntthee-maken",
+      "verse-muntthee-zetten",
+      "marokkaanse-muntthee",
+      "soorten-munt-voor-thee",
+      "spearmint-thee",
+      "muntthee-kopen",
+      "beste-muntthee",
+      "losse-munt-of-builtjes",
+      "is-muntthee-gezond",
+      "verse-munt-bewaren",
+      "theepot-kopen",
+      "beste-glazen-theepot",
+      "beste-theepot-voor-losse-thee",
+      "theeglazen-kiezen",
+      "beste-dubbelwandige-theeglazen",
+      "beste-mooie-theeglazen",
+      "theezeef-thee-ei-of-infuser",
+      "beste-theezeef",
+      "muntplant",
+      "kruidenthee-soorten",
+      "kruidenthee-kopen"
+    ],
+    "pageCount": 21,
+    "coverage": {
+      "/accessoires/infusers-en-zeefjes/": 2,
+      "/accessoires/planten-en-kweken/": 1,
+      "/accessoires/theeglazen/": 3,
+      "/accessoires/theepotten/": 3,
+      "/kruidenthee/": 2,
+      "/muntthee/bewaren-en-drogen/": 1,
+      "/muntthee/gezondheid-en-bronnen/": 1,
+      "/muntthee/recepten/": 1,
+      "/muntthee/soorten-munt/": 5,
+      "/muntthee/verse-munt-zetten/": 2
+    },
+    "examplesToResolve": [
+      "content/muntthee/verse-muntthee-zetten.md",
+      "content/muntthee/muntthee-kopen.md",
+      "content/beste/beste-muntthee.md",
+      "content/vergelijk/losse-munt-of-builtjes.md"
+    ],
+    "examplesResolvedByLaunch": [
+      "content/muntthee/verse-muntthee-zetten.md",
+      "content/muntthee/muntthee-kopen.md",
+      "content/beste/beste-muntthee.md",
+      "content/vergelijk/losse-munt-of-builtjes.md"
+    ]
+  },
+  "rationale": "Eerst pagina's met commerciële intentie, lage moeilijkheid en bol-aanbod (theepotten, theeglazen, Marokkaanse muntthee, kruidenthee kopen), zodat de site vroeg iets heeft om de subsitecode op aan te vragen. Gezondheid komt in week 6, met bronnen en disclaimer. De vier voorbeeldartikelen zijn voor het launchmoment vervangen. De site kan live zodra week 7 klaar is en Stijn akkoord geeft."
 }

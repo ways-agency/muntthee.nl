@@ -17,9 +17,9 @@
       "muntplant kopen"
     ],
     "serpNote": "Intentie van de andere pagina's komt uit SE Ranking (intentiecodes en SERP-kenmerken) en de formulering van het zoekwoord, niet uit een eigen SERP-controle. De writer controleert de SERP bij elk issue (veld intentBasis).",
-    "creditsUsed": 3270,
-    "creditsLeftAfterRun": 246730,
-    "subscriptionNote": "getSubscription meldt status 'expired' met einddatum 2026-07-01, maar de API leverde gewoon data en er stonden 250.000 units. Controleer in SE Ranking of het abonnement echt loopt."
+    "creditsUsed": 3370,
+    "creditsLeftAfterRun": 246630,
+    "subscriptionNote": "Abonnement Essential 750 loopt tot 1 maart 2027 (screenshot Stijn, 18 dec). getSubscription meldt ten onrechte status 'expired' met einddatum 2026-07-01; de API werkt gewoon."
   },
   "definitions": {
     "volume": "Pagina: volume van het primaire keyword plus de related-keywords. Varianten (spelling, spatie, woordvolgorde, enkelvoud en meervoud) tellen niet mee. Dit is bewust een voorzichtige ondergrens.",
@@ -52,14 +52,15 @@
     ]
   },
   "decisionsForStijn": [
-    "Kruidenthee in het algemeen is nu geen cluster. De data (tisane 590, thee kruiden 320, kruidenthee kopen 210) is klein en vol merknamen. Wil je er later een tiende cluster van maken?",
-    "Het kerngebied muntthee is klein: de hele muntthee-kern bij elkaar is enkele duizenden zoekopdrachten per maand. Het verkeer zit vooral bij accessoires (theepotten, theeglazen). Dat past bij de keuze om accessoires erbij te nemen, maar het betekent dat de omzet eerder uit theepotten dan uit muntthee komt."
+    "Kruidenthee is op 18 dec toegevoegd als tiende cluster (14 spokes), omdat Stijn het aan Claude liet. Het vraagt een nieuwe sectie /kruidenthee/ in de navigatie; dat is een aparte, kleine PR.",
+    "Het kerngebied muntthee is klein: de hele muntthee-kern bij elkaar is enkele duizenden zoekopdrachten per maand. Het verkeer zit vooral bij accessoires (theepotten, theeglazen). Dat past bij de keuze om accessoires erbij te nemen, maar de omzet komt waarschijnlijk eerder uit theepotten dan uit muntthee.",
+    "Wanneer de site live gaat is aan Stijn. De planning bevat een eerste moment waarop de inhoud genoeg is (planning.launch)."
   ],
   "counts": {
-    "clusters": 9,
-    "pages": 74,
-    "keywords": 278,
-    "planned": 24,
-    "skippedKeywords": 34
+    "clusters": 10,
+    "pages": 89,
+    "keywords": 313,
+    "planned": 30,
+    "skippedKeywords": 37
   }
 }

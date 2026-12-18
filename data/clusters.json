@@ -171,5 +171,31 @@
     "spokeCount": 9,
     "volume": 2900,
     "note": "Vooral informatief. 'Muntplant kopen' laten we liggen: de zoekresultaten zijn kwekerijen en tuincentra."
+  },
+  {
+    "id": "kruidenthee",
+    "title": "Kruidenthee",
+    "hubPath": "/kruidenthee/",
+    "pillar": "kruidenthee-soorten",
+    "spokes": [
+      "kruidenthee-kopen",
+      "beste-kruidenthee",
+      "kruidenthee-zelf-maken",
+      "tisane-of-kruidenthee",
+      "brandnetelthee",
+      "kamillethee",
+      "gemberthee",
+      "hibiscusthee",
+      "venkelthee",
+      "citroengrasthee",
+      "saliethee",
+      "rooibosthee",
+      "citroenmelissethee",
+      "welke-kruidenthee-is-gezond"
+    ],
+    "pageCount": 15,
+    "spokeCount": 14,
+    "volume": 27000,
+    "note": "Toegevoegd op 18 dec. Vraagt een eigen sectie /kruidenthee/ in de navigatie (nog niet gebouwd). De kopterm 'kruidenthee' (1.500) is moeilijk en het clustervolume wordt gedomineerd door drie zware termen (gemberthee, kamille thee, hibiscus thee: samen ruim 21.000). Losse kruiden hebben veel volume, maar dat zijn vooral gezondheidsvragen: alleen met bron en disclaimer, en pas na de eerste kooppagina's."
   }
 ]

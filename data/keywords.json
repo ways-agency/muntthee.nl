@@ -3007,7 +3007,7 @@
     "hasData": true,
     "pageId": null,
     "kind": "skipped",
-    "skipReason": "Kruidenthee in het algemeen: mogelijk een tiende cluster na de eerste muntthee-pagina's. Besluit voor Stijn; 'pepermunt' is ook snoep (moeilijkheid 61)."
+    "skipReason": "Brede kopterm (2.900, moeilijkheid 55) met vooral webwinkels. Later, als de site autoriteit heeft."
   },
   {
     "keyword": "pepermunt",
@@ -3020,7 +3020,7 @@
     "hasData": true,
     "pageId": null,
     "kind": "skipped",
-    "skipReason": "Kruidenthee in het algemeen: mogelijk een tiende cluster na de eerste muntthee-pagina's. Besluit voor Stijn; 'pepermunt' is ook snoep (moeilijkheid 61)."
+    "skipReason": "Dubbelzinnig: pepermunt is ook snoep (moeilijkheid 61); 'thee kruiden' wijst op kruidenpotjes. SERP controleren."
   },
   {
     "keyword": "tisane",
@@ -3031,9 +3031,8 @@
       "informational"
     ],
     "hasData": true,
-    "pageId": null,
-    "kind": "skipped",
-    "skipReason": "Kruidenthee in het algemeen: mogelijk een tiende cluster na de eerste muntthee-pagina's. Besluit voor Stijn; 'pepermunt' is ook snoep (moeilijkheid 61)."
+    "pageId": "tisane-of-kruidenthee",
+    "kind": "primary"
   },
   {
     "keyword": "thee kruiden",
@@ -3046,7 +3045,7 @@
     "hasData": true,
     "pageId": null,
     "kind": "skipped",
-    "skipReason": "Kruidenthee in het algemeen: mogelijk een tiende cluster na de eerste muntthee-pagina's. Besluit voor Stijn; 'pepermunt' is ook snoep (moeilijkheid 61)."
+    "skipReason": "Dubbelzinnig: pepermunt is ook snoep (moeilijkheid 61); 'thee kruiden' wijst op kruidenpotjes. SERP controleren."
   },
   {
     "keyword": "kruidenthee kopen",
@@ -3057,9 +3056,8 @@
       "informational"
     ],
     "hasData": true,
-    "pageId": null,
-    "kind": "skipped",
-    "skipReason": "Kruidenthee in het algemeen: mogelijk een tiende cluster na de eerste muntthee-pagina's. Besluit voor Stijn; 'pepermunt' is ook snoep (moeilijkheid 61)."
+    "pageId": "kruidenthee-kopen",
+    "kind": "primary"
   },
   {
     "keyword": "gezonde kruidenthee",
@@ -3070,9 +3068,8 @@
       "informational"
     ],
     "hasData": true,
-    "pageId": null,
-    "kind": "skipped",
-    "skipReason": "Kruidenthee in het algemeen: mogelijk een tiende cluster na de eerste muntthee-pagina's. Besluit voor Stijn; 'pepermunt' is ook snoep (moeilijkheid 61)."
+    "pageId": "welke-kruidenthee-is-gezond",
+    "kind": "primary"
   },
   {
     "keyword": "kruidenthee soorten",
@@ -3083,20 +3080,8 @@
       "informational"
     ],
     "hasData": true,
-    "pageId": null,
-    "kind": "skipped",
-    "skipReason": "Kruidenthee in het algemeen: mogelijk een tiende cluster na de eerste muntthee-pagina's. Besluit voor Stijn; 'pepermunt' is ook snoep (moeilijkheid 61)."
-  },
-  {
-    "keyword": "kruidenthee",
-    "volume": null,
-    "difficulty": null,
-    "cpc": null,
-    "intents": [],
-    "hasData": false,
-    "pageId": null,
-    "kind": "skipped",
-    "skipReason": "Kruidenthee in het algemeen: mogelijk een tiende cluster na de eerste muntthee-pagina's. Besluit voor Stijn; 'pepermunt' is ook snoep (moeilijkheid 61)."
+    "pageId": "kruidenthee-soorten",
+    "kind": "primary"
   },
   {
     "keyword": "pickwick muntthee",
@@ -3380,5 +3365,447 @@
     "hasData": false,
     "pageId": "thee-ei-of-theezeef",
     "kind": "primary"
+  },
+  {
+    "keyword": "kruidenthee",
+    "volume": 1500,
+    "difficulty": 68,
+    "cpc": 0.3,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "kruidenthee-soorten",
+    "kind": "head"
+  },
+  {
+    "keyword": "gemberthee",
+    "volume": 8000,
+    "difficulty": 60,
+    "cpc": 0.06,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "gemberthee",
+    "kind": "primary"
+  },
+  {
+    "keyword": "gember thee",
+    "volume": 4400,
+    "difficulty": 64,
+    "cpc": 0.06,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "gemberthee",
+    "kind": "variant"
+  },
+  {
+    "keyword": "kamille thee",
+    "volume": 6600,
+    "difficulty": 57,
+    "cpc": 0.18,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "kamillethee",
+    "kind": "primary"
+  },
+  {
+    "keyword": "kamillethee",
+    "volume": 720,
+    "difficulty": 7,
+    "cpc": 0.2,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "kamillethee",
+    "kind": "variant"
+  },
+  {
+    "keyword": "hibiscus thee",
+    "volume": 6600,
+    "difficulty": 59,
+    "cpc": 0.09,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "hibiscusthee",
+    "kind": "primary"
+  },
+  {
+    "keyword": "rooibos thee",
+    "volume": 1600,
+    "difficulty": 66,
+    "cpc": 0.47,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "rooibosthee",
+    "kind": "primary"
+  },
+  {
+    "keyword": "rooibosthee",
+    "volume": 390,
+    "difficulty": 15,
+    "cpc": 0.36,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "rooibosthee",
+    "kind": "variant"
+  },
+  {
+    "keyword": "brandnetel thee",
+    "volume": 910,
+    "difficulty": 6,
+    "cpc": 0.08,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "brandnetelthee",
+    "kind": "primary"
+  },
+  {
+    "keyword": "salie thee",
+    "volume": 810,
+    "difficulty": 16,
+    "cpc": 0.02,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "saliethee",
+    "kind": "primary"
+  },
+  {
+    "keyword": "venkelthee",
+    "volume": 540,
+    "difficulty": 6,
+    "cpc": 0.06,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "venkelthee",
+    "kind": "primary"
+  },
+  {
+    "keyword": "venkel thee",
+    "volume": 10,
+    "difficulty": 6,
+    "cpc": 0.07,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "venkelthee",
+    "kind": "variant"
+  },
+  {
+    "keyword": "citroengras thee",
+    "volume": 320,
+    "difficulty": 6,
+    "cpc": 0.13,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "citroengrasthee",
+    "kind": "primary"
+  },
+  {
+    "keyword": "citroenmelisse thee",
+    "volume": 60,
+    "difficulty": 6,
+    "cpc": 0.19,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "citroenmelissethee",
+    "kind": "primary"
+  },
+  {
+    "keyword": "verse kruiden thee",
+    "volume": 90,
+    "difficulty": 6,
+    "cpc": 0.51,
+    "intents": [
+      "commercial"
+    ],
+    "hasData": true,
+    "pageId": "kruidenthee-zelf-maken",
+    "kind": "related"
+  },
+  {
+    "keyword": "thee van verse kruiden",
+    "volume": 50,
+    "difficulty": 9,
+    "cpc": 0.35,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "kruidenthee-zelf-maken",
+    "kind": "related"
+  },
+  {
+    "keyword": "verse thee kruiden",
+    "volume": 10,
+    "difficulty": 12,
+    "cpc": 0.43,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "kruidenthee-zelf-maken",
+    "kind": "variant"
+  },
+  {
+    "keyword": "kruidenthee zelf maken",
+    "volume": 50,
+    "difficulty": 10,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "kruidenthee-zelf-maken",
+    "kind": "primary"
+  },
+  {
+    "keyword": "kruiden voor thee",
+    "volume": 50,
+    "difficulty": 8,
+    "cpc": 0.34,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "kruidenthee-zelf-maken",
+    "kind": "related"
+  },
+  {
+    "keyword": "theekruiden",
+    "volume": 90,
+    "difficulty": 6,
+    "cpc": 0.63,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "kruidenthee-zelf-maken",
+    "kind": "related"
+  },
+  {
+    "keyword": "theeplanten",
+    "volume": 40,
+    "difficulty": 16,
+    "cpc": 0.0,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "kruidenthee-zelf-maken",
+    "kind": "related"
+  },
+  {
+    "keyword": "losse kruidenthee",
+    "volume": 50,
+    "difficulty": 25,
+    "cpc": 0.32,
+    "intents": [
+      "commercial"
+    ],
+    "hasData": true,
+    "pageId": "kruidenthee-kopen",
+    "kind": "related"
+  },
+  {
+    "keyword": "beste kruidenthee",
+    "volume": 20,
+    "difficulty": 20,
+    "cpc": 0.3,
+    "intents": [
+      "local",
+      "commercial"
+    ],
+    "hasData": true,
+    "pageId": "beste-kruidenthee",
+    "kind": "primary"
+  },
+  {
+    "keyword": "kruidenthee pakket",
+    "volume": 10,
+    "difficulty": 13,
+    "cpc": 0.41,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "beste-kruidenthee",
+    "kind": "related"
+  },
+  {
+    "keyword": "kruiden thee kopen",
+    "volume": 210,
+    "difficulty": 9,
+    "cpc": 0.34,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "kruidenthee-kopen",
+    "kind": "variant"
+  },
+  {
+    "keyword": "kruidenthee gezond",
+    "volume": 170,
+    "difficulty": 15,
+    "cpc": 0.16,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "welke-kruidenthee-is-gezond",
+    "kind": "variant"
+  },
+  {
+    "keyword": "gezondste kruidenthee",
+    "volume": 170,
+    "difficulty": 15,
+    "cpc": 0.16,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "welke-kruidenthee-is-gezond",
+    "kind": "variant"
+  },
+  {
+    "keyword": "kruiden thee gezond",
+    "volume": 170,
+    "difficulty": 16,
+    "cpc": 0.16,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": "welke-kruidenthee-is-gezond",
+    "kind": "variant"
+  },
+  {
+    "keyword": "theetuin",
+    "volume": 6600,
+    "difficulty": 54,
+    "cpc": 0.0,
+    "intents": [
+      "local",
+      "commercial"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Volume 6.600, moeilijkheid 54, intentie lokaal/commercieel: vermoedelijk een winkel of tuincentrum. SERP controleren."
+  },
+  {
+    "keyword": "tijm thee",
+    "volume": 10,
+    "difficulty": 5,
+    "cpc": 0.24,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Te weinig zoekvolume (10 tot 20) voor een eigen pagina; eventueel later als onderdeel van de kruidenthee-pagina's."
+  },
+  {
+    "keyword": "rozemarijn thee",
+    "volume": 10,
+    "difficulty": 0,
+    "cpc": 0.07,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Te weinig zoekvolume (10 tot 20) voor een eigen pagina; eventueel later als onderdeel van de kruidenthee-pagina's."
+  },
+  {
+    "keyword": "lavendelthee",
+    "volume": 10,
+    "difficulty": 5,
+    "cpc": 0.29,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Te weinig zoekvolume (10 tot 20) voor een eigen pagina; eventueel later als onderdeel van de kruidenthee-pagina's."
+  },
+  {
+    "keyword": "lavendel thee",
+    "volume": 10,
+    "difficulty": 5,
+    "cpc": 0.29,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Te weinig zoekvolume (10 tot 20) voor een eigen pagina; eventueel later als onderdeel van de kruidenthee-pagina's."
+  },
+  {
+    "keyword": "thee kweken",
+    "volume": 10,
+    "difficulty": 6,
+    "cpc": 0.0,
+    "intents": [
+      "commercial"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Te weinig zoekvolume (10 tot 20) voor een eigen pagina; eventueel later als onderdeel van de kruidenthee-pagina's."
+  },
+  {
+    "keyword": "thee zonder cafeine",
+    "volume": 20,
+    "difficulty": 7,
+    "cpc": 0.22,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Te weinig zoekvolume (10 tot 20) voor een eigen pagina; eventueel later als onderdeel van de kruidenthee-pagina's."
+  },
+  {
+    "keyword": "cafeïnevrije thee",
+    "volume": 10,
+    "difficulty": 6,
+    "cpc": 0.23,
+    "intents": [
+      "informational"
+    ],
+    "hasData": true,
+    "pageId": null,
+    "kind": "skipped",
+    "skipReason": "Te weinig zoekvolume (10 tot 20) voor een eigen pagina; eventueel later als onderdeel van de kruidenthee-pagina's."
   }
 ]

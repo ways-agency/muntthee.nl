@@ -117,7 +117,9 @@ Nog niet gebouwd (volgende PR's, klein en apart):
 3. Checker: de rubric staat in `affiliate-content-rules`; de vaste controles (gates) nog als script bouwen.
 4. Aanvragen van een eigen bol-subsitecode, als er genoeg goede pagina's staan.
 5. Paginering van overzichten, pas als een lijst boven ongeveer 24 artikelen komt. Eerst lange lijsten opsplitsen in onderwerpen. Dan statische pad-URL's (`/beste/pagina/2/`, geen `?pagina=`): pagina 2 en verder met eigen canonical, zonder noindex, niet in de sitemap, intro alleen op pagina 1.
-6. Redactieteksten buiten de artikelen (Over ons, intro's van rubrieken in `app/data/categories.ts`) eventueel naar een collectie `pages` in `content/pages/`, zodat ze zonder Vue te wijzigen zijn. Pas doen als die teksten vaak veranderen. Homepage en overzichten blijven in code: ze bestaan vooral uit lijsten uit de artikelen, en `content/` is het terrein van de writer (één streng schema, getoetst door de checker).
+6. Sectie `/kruidenthee/` in de navigatie (`app/data/navigation.ts`, plus teksten in `app/data/categories.ts`): nodig voor het tiende cluster en dus voor de launch.
+7. Afbeeldingen, zie Afbeeldingen hieronder.
+8. Redactieteksten buiten de artikelen (Over ons, intro's van rubrieken in `app/data/categories.ts`) eventueel naar een collectie `pages` in `content/pages/`, zodat ze zonder Vue te wijzigen zijn. Pas doen als die teksten vaak veranderen. Homepage en overzichten blijven in code: ze bestaan vooral uit lijsten uit de artikelen, en `content/` is het terrein van de writer (één streng schema, getoetst door de checker).
 
 Techniek-notities:
 
@@ -138,11 +140,20 @@ Techniek-notities:
 Eerste keyword-analyse van 18 dec 2026 (SE Ranking, Google.nl, NL). De repo is de bron; het dashboard leest alleen. Vijf bestanden:
 
 - `meta.json`: bron, markt, definities, wat is gecontroleerd en wat niet, open beslissingen.
-- `clusters.json`: 9 clusters (hub-and-spoke), met pijler, spokes en totaalvolume. Elk cluster hoort bij een onderwerp uit de navigatie (`hubPath`).
+- `clusters.json`: 10 clusters (hub-and-spoke; kruidenthee is op 18 dec toegevoegd), met pijler, spokes en totaalvolume. Elk cluster hoort bij een onderwerp uit de navigatie (`hubPath`).
 - `pages.json`: één record per geplande pagina: type, pad, werktitel, `category`, intentie (`intentBasis`: `serp` of `keyword`), hoofdzoekwoord, volume, moeilijkheid, `health`, `commercialFit`, `priority`, `status`, `plannedWeek`, voorstel voor `ownContribution`. Een voorbeeldartikel dat vervangen wordt staat in `replacesExample`.
 - `keywords.json`: alle keywords met volume, moeilijkheid, cpc en intentie, gekoppeld aan een pagina (`pageId`, `kind`: primary, variant, related, head, skipped). Bewust niet gekozen keywords hebben een `skipReason`.
-- `planning.json`: weken (maandag) met 2 tot 3 pagina's, plus de ongeplande rest.
+- `planning.json`: weken (maandag) met 2 tot 3 pagina's, de ongeplande rest, en `launch`: het eerste moment waarop de inhoud genoeg is om live te gaan (na week 7, 21 pagina's, alle onderwerpen gedekt, voorbeeldartikelen vervangen). Of en wanneer de site live gaat beslist Stijn.
 
 Regels: het volume van een pagina is het primaire keyword plus de `related`-keywords; varianten tellen niet mee (voorzichtige ondergrens). `status` loopt `idea`, `planned`, `issue-open`, `pr-open`, `merged`, `live`. Alleen de SERP's van `muntthee`, `theepot glas` en `muntplant kopen` zijn bekeken; de writer controleert de SERP per issue en past de intentie aan als die afwijkt. Het veld `ownContribution` in `pages.json` is een voorstel, geen tekst voor de frontmatter. Draai na elke wijziging `node scripts/check-keyword-data.mjs`.
+
+## Afbeeldingen (voorstel, nog niet besloten)
+
+Google toont afbeeldingen graag bij pagina's en gebruikt ze in zoekresultaten en Discover; ze helpen dus, maar alleen echt bijpassende afbeeldingen met een goede alt-tekst.
+
+- **Productfoto's**: komen uit de bol Catalog API bij de build, in de productkaart. Alt-tekst is de productnaam. Eerst de bol-voorwaarden (art. 3.7) nalopen: mogen we de afbeeldings-URL tonen, mogen we ze zelf hosten of cachen?
+- **Per artikel één eigen beeld** in de stijl van het design (botanische plaat, eigen SVG of WebP), ook als `og:image`. Geen stockfoto's en geen foto's die doen alsof we iets getest hebben ("op basis van onderzoek", zie Besluiten).
+- **Techniek**: frontmatter-veld `image` met `src` en `alt` (verplicht, door de checker getoetst), `@nuxt/image` met formaten WebP of AVIF en `srcset`, vaste breedte en hoogte tegen layoutverschuiving, `loading="lazy"` behalve voor het hoofdbeeld, beschrijvende bestandsnamen.
+- **Open**: wie maakt de eigen beelden (Claude als SVG, of Stijn), en of we ook een afbeeldingensitemap willen. Pas bouwen na de eerste pagina's.
 
 Open punten: budget bevestigen, categorie-indeling commissie controleren bij bol, bol API-voorwaarden art. 3.7.

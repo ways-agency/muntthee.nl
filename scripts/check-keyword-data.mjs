@@ -65,6 +65,15 @@ if (new Set(scheduled).size !== scheduled.length) fail('planning: pagina in meer
 for (const id of planning.unscheduled) if (scheduled.includes(id)) fail(`planning: ${id} staat ook ongepland`)
 if (scheduled.length + planning.unscheduled.length !== pages.length) fail('planning dekt niet alle pagina\'s')
 
+const launch = planning.launch
+if (launch) {
+  for (const id of launch.pages) if (!pageIds.has(id)) fail(`launch: onbekende pagina ${id}`)
+  const resolved = new Set(launch.examplesResolvedByLaunch)
+  for (const ex of launch.examplesToResolve) if (!resolved.has(ex)) fail(`launch: voorbeeldartikel ${ex} is niet vervangen voor de launch`)
+  const topics = new Set(clusters.map(c => c.hubPath))
+  for (const p of pages.filter(x => launch.pages.includes(x.id))) if (!p.category) fail(`launch: ${p.id} heeft geen category`)
+}
+
 if (errors.length) {
   console.error(errors.join('\n'))
   process.exit(1)

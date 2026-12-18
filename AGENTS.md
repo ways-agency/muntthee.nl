@@ -111,9 +111,8 @@ Nog niet gebouwd (volgende PR's, klein en apart):
 1. bol Catalog API bij build: productdata per EAN ophalen en cachen. Eerst de API-voorwaarden (art. 3.7, opslaan van data) nalopen. Er zijn nog geen API-gegevens in `.env`.
 2. Keyword-analyse (DataForSEO), clusters en de planner-schedule.
 3. Checker: de rubric staat in `affiliate-content-rules`; de vaste controles (gates) nog als script bouwen.
-4. Contactadres voor Over ons (`contactEmail` in `app/pages/over-ons.vue`; zonder adres staat er `[e-mailadres]` en geen knop).
-5. Aanvragen van een eigen bol-subsitecode, als er genoeg goede pagina's staan.
-6. Paginering van overzichten, pas als een lijst boven ongeveer 24 artikelen komt. Eerst lange lijsten opsplitsen in onderwerpen. Dan statische pad-URL's (`/beste/pagina/2/`, geen `?pagina=`): pagina 2 en verder met eigen canonical, zonder noindex, niet in de sitemap, intro alleen op pagina 1.
+4. Aanvragen van een eigen bol-subsitecode, als er genoeg goede pagina's staan.
+5. Paginering van overzichten, pas als een lijst boven ongeveer 24 artikelen komt. Eerst lange lijsten opsplitsen in onderwerpen. Dan statische pad-URL's (`/beste/pagina/2/`, geen `?pagina=`): pagina 2 en verder met eigen canonical, zonder noindex, niet in de sitemap, intro alleen op pagina 1.
 
 Techniek-notities:
 

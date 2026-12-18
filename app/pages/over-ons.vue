@@ -6,8 +6,7 @@ useSeoMeta({
   description: 'Wie we zijn, hoe we kiezen en hoe we geld verdienen met links naar bol.com.',
 })
 
-// Nog geen contactadres: vul dit in zodra er een is. Dan verschijnt ook de knop.
-const contactEmail = ''
+const contactEmail = 'info@muntthee.nl'
 </script>
 
 <template>
@@ -60,12 +59,10 @@ const contactEmail = ''
         </h2>
         <p class="text-base text-muted-foreground">
           Laat het ons weten. We lezen alles en passen een artikel aan als je gelijk hebt.
-          <template v-if="!contactEmail">
-            Mail ons op [e-mailadres].
-          </template>
+          Mail ons op <a :href="`mailto:${contactEmail}`" class="font-semibold text-primary underline underline-offset-2">{{ contactEmail }}</a>.
         </p>
       </div>
-      <Button v-if="contactEmail" as-child size="lg">
+      <Button as-child size="lg">
         <a :href="`mailto:${contactEmail}`">Neem contact op</a>
       </Button>
     </aside>

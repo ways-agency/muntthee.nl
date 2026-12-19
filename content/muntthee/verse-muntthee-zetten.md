@@ -1,86 +1,150 @@
 ---
-title: 'Verse munt zetten: zo doe je dat'
-description: Van takje tot kop in een paar stappen, met wat je nodig hebt en de fouten die je makkelijk voorkomt.
+title: 'Verse muntthee maken: hoeveel munt, hoe heet, hoe lang'
+description: Hoeveel munt, welk water en hoe lang laten trekken? We zetten vijf Nederlandse bronnen naast elkaar en geven een startpunt dat je zelf bijstelt.
 type: explainer
 intent: informational
-primaryKeyword: verse munt zetten
-cluster: muntthee-zetten
+primaryKeyword: verse muntthee maken
+cluster: muntthee-maken
 category: /muntthee/verse-munt-zetten/
-publishedAt: '2026-12-17'
-updatedAt: '2026-12-17'
-ownContribution: '[Voorbeeld] Tabel met hoeveelheid, temperatuur en trektijd, met bron.'
-example: true
-health: true
+publishedAt: '2026-12-18'
+updatedAt: '2026-12-18'
+ownContribution: Vergelijking van vijf Nederlandse bronnen op hoeveelheid munt, watertemperatuur en trektijd, met uitleg waarom ze verschillen, een startpunt in blaadjes in plaats van takjes en een tabel om de smaak bij te stellen.
+health: false
 sources:
-  - title: '[bron]'
-    url: 'https://[bron]'
-    checkedAt: '2026-12-17'
+  - title: 'Voedingscentrum: Muntthee (recept)'
+    url: 'https://www.voedingscentrum.nl/recepten/gezond-recept/muntthee.aspx'
+    checkedAt: '2026-12-18'
+  - title: 'Procidi: Verse muntthee maken, recept en tips (14 oktober 2026)'
+    url: 'https://procidi.nl/blogs/koffie-en-thee/verse-muntthee-maken'
+    checkedAt: '2026-12-18'
+  - title: 'Valley of Tea: Muntthee recept, korte gids'
+    url: 'https://www.valleyoftea.com/nl/blogs/tea/mint-tea-quick-guide'
+    checkedAt: '2026-12-18'
+  - title: 'De Oude Theepot: Muntthee (recept voor 1 persoon)'
+    url: 'https://deoudetheepot.nl/recepten/recepten-kruidenthee/muntthee-2/'
+    checkedAt: '2026-12-18'
+  - title: 'De Theespecialist: Muntthee, 15 vragen en antwoorden'
+    url: 'https://www.detheespecialist.nl/blog/post/muntthee-vragen-antwoorden'
+    checkedAt: '2026-12-18'
 ---
 
 ## Het antwoord in twee zinnen
 
 ::short-answer{size="lg"}
-Doe een handvol verse muntblaadjes in een glas of pot en schenk er heet water op. Laat het \[x\] minuten trekken en haal de blaadjes eruit.
+Doe 6 tot 8 gewassen muntblaadjes in een hittebestendig glas van 250 ml en giet er water van ongeveer 90 °C op. Laat de munt ongeveer 4 minuten trekken en haal hem eruit zodra de thee sterk genoeg is.
 ::
 
 ## Wat heb je nodig?
 
 ::chip-list
-- Verse munt, \[x\] takjes
-- Water van \[x\] °C
-- Glas of theepot
-- Lepel of zeef
+- Verse munt, 6 tot 8 blaadjes per glas van 250 ml
+- Water uit de waterkoker
+- Een hittebestendig glas, kopje of theepot
+- Een lepel of zeef om de munt eruit te halen
 ::
 
-::related-link{to="/muntthee/muntthee-kopen/" title="Muntthee kopen: waar let je op?" label="Koopgids"}
-::
+Welke munt je kiest en waar je hem vandaan haalt, staat verderop. Meer over het zetten van verse munt vind je op [Verse munt zetten](/muntthee/verse-munt-zetten/).
 
 ## Stappenplan
 
 ::steps
-### Spoel de munt af
+### Was de munt
 
-Een korte spoeling onder de kraan is genoeg. Laat de blaadjes uitlekken.
+Spoel de takjes af onder de koude kraan en laat ze even uitlekken. Het Voedingscentrum begint zijn recept met dezelfde stap. Daarna pluk je de blaadjes van de steel, of je laat een heel takje in het glas als je dat mooi vindt.
 
-### Kneus de blaadjes licht
+### Tel de blaadjes en kneus ze licht
 
-Rol ze even tussen je handen voordat ze in het glas gaan.
+Neem 6 tot 8 blaadjes per glas van 250 ml. Wrijf ze even tussen je vingers, zodat de geur vrijkomt. Procidi waarschuwt dat fijnhakken de thee troebel en bitter maakt, dus kneuzen is genoeg.
 
-### Giet het water erop
+### Kook het water en laat het even staan
 
-Gebruik water van \[x\] °C (\[bron\]).
+Zet de waterkoker aan. Procidi en Valley of Tea noemen water van ongeveer 90 °C. Heb je geen thermometer, laat het gekookte water dan een minuut staan, zoals Procidi adviseert.
 
-### Laat het trekken
+### Giet het water over de munt
 
-\[x\] minuten is een goed begin. Proef en pas de tijd aan.
+Schenk 250 ml water over de blaadjes in een hittebestendig glas, een kopje of een theepot. Dat is wat het Voedingscentrum ook doet: eerst de munt in het glas, dan het water erover.
+
+### Laat het trekken en haal de munt eruit
+
+Laat de thee ongeveer 4 minuten trekken. Het Voedingscentrum houdt het bij 2 minuten, dus proef gerust eerder. Haal de blaadjes daarna eruit met een lepel of zeef, anders blijft de thee sterker worden.
 ::
+
+## Hoeveel munt, hoe heet, hoe lang: wat bronnen zeggen
+
+Zoek je op verse muntthee, dan lijkt elk recept een ander getal te geven. We zetten vijf Nederlandse bronnen naast elkaar. De cijfers komen uit de bronnen zelf; alleen de laatste kolom is onze omrekening.
+
+| Bron | Munt | Water | Trektijd | Blaadjes per 250 ml |
+| --- | --- | --- | --- | --- |
+| Voedingscentrum | 6 takjes op 400 ml | kokend | 2 minuten | niet te berekenen |
+| Procidi | 8 tot 10 blaadjes (een flink takje) op 300 ml | ongeveer 90 °C | 4 tot 5 minuten | 7 tot 8 |
+| Valley of Tea | 5 tot 7 blaadjes op 250 ml | 90 °C | 4 tot 5 minuten | 5 tot 7 |
+| De Oude Theepot | 3 takjes op 250 ml | 70 °C | 5 minuten | niet te berekenen |
+| De Theespecialist | enkele takjes | heet, niet kokend | 5 tot 7 minuten | niet te berekenen |
+
+Drie dingen vallen op.
+
+**Een takje is geen maat.** De ene bron telt takjes, de andere blaadjes, en een takje kan klein of groot zijn. Daarom rekenen wij in blaadjes. Waar een bron blaadjes noemt, komen we uit op 5 tot 8 per 250 ml. Ons startpunt van 6 tot 8 ligt daarbinnen.
+
+**Heter water betekent meestal een kortere trektijd.** Kokend water gaat in de tabel samen met 2 minuten, water van 90 °C met 4 tot 5 minuten en water van 70 °C met 5 minuten. Het patroon klopt niet in alle bronnen, maar het is een bruikbare vuistregel: wie het water laat zakken, mag langer wachten.
+
+**Kokend water is geen fout, maar het verandert de smaak.** Het Voedingscentrum schenkt gewoon kokend water over de munt. Procidi schrijft dat kokend water munt een gekookte, grasachtige smaak kan geven. Het is dus een kwestie van smaak, en daarom raden we aan het water een minuut te laten staan.
+
+### Zo stel je de smaak bij
+
+Verander steeds één ding tegelijk, anders weet je niet wat het verschil maakte.
+
+| Als de thee… | Probeer dan… |
+| --- | --- |
+| te slap is | 2 blaadjes meer, of een minuut langer laten trekken |
+| te sterk is | de munt eerder eruit halen, of 2 blaadjes minder |
+| grasachtig smaakt | het water een minuut laten staan voor je het over de munt giet |
+| bitter of troebel is | de blaadjes niet fijnhakken, alleen licht kneuzen |
+
+De Theespecialist schrijft dat langer trekken een intensere smaak geeft. Daar bouwt de eerste regel van deze tabel op.
+
+## Welke munt en waar haal je die?
+
+Procidi noemt Marokkaanse munt (nanamunt) de klassieke keuze voor muntthee en schrijft dat de groene munt (kruizemunt) die je meestal in de supermarkt vindt prima werkt.
+
+Je haalt verse munt op twee manieren in huis:
+
+- **Een bosje of bakje** bij de supermarkt, de groenteboer of op de markt. Handig als je één keer thee wilt zetten.
+- **Een eigen plant** op de vensterbank of in de tuin. Dan pluk je precies wat je nodig hebt.
 
 ## Veelgemaakte fouten
 
-::callout{type="let-op" title="Te lang laten trekken"}
-\[Fout, met reden en oplossing uit een bron.\]
+::callout{type="let-op" title="De munt fijnhakken"}
+Hak je de blaadjes klein, dan wordt de thee volgens Procidi troebel en bitter. Kneus ze licht tussen je vingers en laat ze heel. Zo haal je ze er ook makkelijk weer uit.
 ::
 
-\[Twee tot vier andere fouten met reden en oplossing.\]
+**Takjes tellen in plaats van blaadjes.** Zoals de tabel laat zien, zegt "3 takjes" weinig, want een takje kan klein of groot zijn. Tel de blaadjes de eerste keer, noteer wat je lekker vond en gebruik dat als maat.
+
+**De munt in het glas laten zitten tot het leeg is.** De thee blijft sterker worden zolang de blaadjes in het water liggen. Haal ze eruit als je de smaak goed vindt, vooral als je het glas langzaam drinkt.
+
+Muntthee met groene thee, zoals ze die in Marokko zetten, werkt anders dan dit stappenplan. Dit artikel gaat alleen over verse munt met heet water.
 
 ## Bronnen
 
-- \[Titel van de bron\], gecontroleerd op \[datum\].
+- Voedingscentrum, [Muntthee (recept)](https://www.voedingscentrum.nl/recepten/gezond-recept/muntthee.aspx), gecontroleerd op 18 december 2026.
+- Procidi, [Verse muntthee maken: recept en tips](https://procidi.nl/blogs/koffie-en-thee/verse-muntthee-maken), gedateerd 14 oktober 2026, gecontroleerd op 18 december 2026.
+- Valley of Tea, [Muntthee recept: korte gids](https://www.valleyoftea.com/nl/blogs/tea/mint-tea-quick-guide), gecontroleerd op 18 december 2026.
+- De Oude Theepot, [Muntthee](https://deoudetheepot.nl/recepten/recepten-kruidenthee/muntthee-2/), gecontroleerd op 18 december 2026.
+- De Theespecialist, [Muntthee: 15 vragen, 15 antwoorden](https://www.detheespecialist.nl/blog/post/muntthee-vragen-antwoorden), gecontroleerd op 18 december 2026.
 
 ## Veelgestelde vragen
 
-### \[Vraag uit "Mensen vragen ook"\]
+### Hoe lang moet verse muntthee trekken?
 
-\[Antwoord van maximaal 40 woorden.\] \[Een of twee zinnen uitleg.\]
+Meestal 4 tot 5 minuten bij water van ongeveer 90 °C. De bronnen noemen 2 tot 7 minuten. Proef na 2 minuten en haal de munt eruit zodra de thee sterk genoeg is.
 
-### \[Tweede vraag uit "Mensen vragen ook"\]
+### Hoeveel blaadjes munt heb je nodig voor een glas thee?
 
-\[Antwoord van maximaal 40 woorden.\] \[Een of twee zinnen uitleg.\]
+Begin met 6 tot 8 blaadjes per glas van 250 ml. Valley of Tea noemt 5 tot 7 blaadjes op 250 ml, Procidi 8 tot 10 blaadjes op 300 ml. Wil je het sterker, voeg dan blaadjes toe of laat de thee langer trekken.
 
-### \[Vraag over bewaren\]
+### Mag je kokend water over verse munt gieten?
 
-\[Antwoord van maximaal 40 woorden.\] \[Een of twee zinnen uitleg.\]
+Ja, het Voedingscentrum doet dat zelf. Procidi merkt op dat kokend water een grasachtige smaak kan geven en adviseert het water een minuut te laten staan. Proef zelf welk verschil jij vindt.
 
-::health-note{source="[bron]" checked-at="2026-12-17"}
-\[Wat bekend is over munt en een gezondheidsonderwerp, in neutrale woorden en met bron. Geen belofte.\]
-::
+### Kun je ook gedroogde munt gebruiken?
+
+Ja. Valley of Tea noemt 1 theelepel gedroogde pepermunt per 250 ml en 3 tot 4 minuten trekken, niet langer. Gedroogde munt is volgens dezelfde bron geconcentreerder en geeft zijn smaak sneller af dan verse.

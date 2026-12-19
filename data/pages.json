@@ -15,7 +15,7 @@
     "health": false,
     "commercialFit": "medium",
     "priority": "high",
-    "status": "planned",
+    "status": "pr-open",
     "plannedWeek": "2026-12-28",
     "replacesExample": null,
     "ownContribution": "Keuzehulp in plaats van nog een recept: welke munt, hoeveel, welk water, welk glas of welke pot, en wat je nodig hebt. Verwijst door naar de spokes.",

@@ -257,7 +257,7 @@
     "health": false,
     "commercialFit": "medium",
     "priority": "medium",
-    "status": "planned",
+    "status": "pr-open",
     "plannedWeek": "2027-01-11",
     "replacesExample": null,
     "ownContribution": "Overzicht per soort (smaak, geschikt voor thee, als plant of gedroogd te koop) in één tabel.",

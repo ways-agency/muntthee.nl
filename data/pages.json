@@ -631,7 +631,7 @@
     "health": false,
     "commercialFit": "medium",
     "priority": "high",
-    "status": "planned",
+    "status": "pr-open",
     "plannedWeek": "2027-01-04",
     "replacesExample": null,
     "ownContribution": "Vergelijking van de methoden (hoe lang, welke smaak blijft) met een kort keuzeschema.",

@@ -164,7 +164,7 @@ const brief = (p, e) => {
   add('')
 
   add('## Interne links', '',
-    'Link naar de pagina\'s hieronder die al bestaan. Een pagina die nog niet bestaat linkt de checker als fout: laat die link weg (de pijler en spokes linken terug zodra ze er zijn).', '',
+    'Link naar de pagina\'s hieronder die al bestaan (minstens twee, met de pijler als die bestaat). Een pagina die nog niet bestaat linkt de checker als fout: laat die link weg. Zet daarna in bestaande artikelen een link naar deze pagina (terugkoppelen, zie skill content-writer).', '',
     ...linkTargets(p).map(({ page, why }) => `- \`${page.path}\` (${page.workingTitle}), ${why}, ${pageExists(page) ? 'bestaat' : 'bestaat nog niet'}`), '')
 
   if (p.health || e?.sources?.length) {

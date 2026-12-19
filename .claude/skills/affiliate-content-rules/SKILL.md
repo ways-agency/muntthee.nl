@@ -84,6 +84,21 @@ Thee raakt aan gezondheid, en dat is een gevoelig onderwerp (YMYL). Er gelden EU
 - Gebruik geen bol-reviewteksten of -foto's anders dan via de kaart. Wek nooit de indruk dat de site van bol is.
 - Een product dat uitverkocht blijkt: kaart laten staan, voorraad tonen, en in de PR markeren voor controle.
 
+## 4a. Interne links
+
+Interne links helpen de lezer verder en laten zien hoe de pagina's samenhangen. Ze zijn net zo belangrijk als de tekst zelf.
+
+- **Uitgaand**: elk artikel linkt in de lopende tekst naar minstens twee bestaande pagina's, waarvan minstens één in hetzelfde cluster (`cluster` in de frontmatter, `data/clusters.json`).
+  - Een spoke linkt altijd naar de pijler van zijn cluster, als die bestaat.
+  - Een uitlegartikel linkt naar de koopgids of beste lijst in zijn cluster, als die bestaat (`::related-link` of een zin in de tekst).
+  - Een pijler, koopgids of beste lijst linkt naar de bestaande spokes waar de lezer na het lezen iets aan heeft.
+- **Inkomend**: elk artikel krijgt een link uit minstens één ander artikel, niet alleen uit het menu of de rubriekpagina. Is het het eerste artikel van zijn cluster, dan geldt dit zodra er een tweede is.
+- **Terugkoppelen**: een nieuwe pagina krijgt in dezelfde PR een link vanuit bestaande artikelen (zie `content-writer`). Zo hoeft niemand later te onthouden dat er nog links ontbreken.
+- Link alleen naar pagina's die bestaan. Een pagina die nog niet bestaat, laat je weg; die link komt via het terugkoppelen of de wekelijkse controle van de beheerder.
+- Ankertekst: beschrijvend en natuurlijk in de zin, zoals "welke munt je kunt kiezen" of "onze koopgids voor theeglazen". Varieer, nooit "klik hier" en niet steeds letterlijk het zoekwoord. Hooguit één link per artikel naar dezelfde pagina, plus eventueel één `::related-link`.
+- Interne links eindigen op een slash en hebben geen domeinnaam: `/muntthee/soorten-munt/`.
+- Externe links (bronnen) krijgen vanzelf `rel="nofollow noopener"`; daar hoef je niets voor te doen. Bronnen noem je eerlijk, maar ze krijgen geen linkwaarde.
+
 ## 4b. Tips en waarschuwingen
 
 Voor een korte tip of waarschuwing in de tekst: `::callout{type="tip"}` of `::callout{type="let-op"}` (optioneel `title="…"`), met gewone Markdown erin. Spaarzaam: hooguit een of twee per artikel. Gezondheidsinformatie hoort nooit in een callout maar in `::health-note`; een koopadvies ook niet.
@@ -130,6 +145,7 @@ Elk artikel eindigt met een FAQ van 4 tot 6 vragen (korter bij `explainer`: 3 to
 - Elke vraag heeft een antwoord van **maximaal 40 woorden dat op zichzelf leesbaar is**, gevolgd door 1 tot 2 zinnen uitleg.
 - Neem minstens twee vragen over uit "Mensen vragen ook" uit de zoekresultaten (staat in het issue).
 - Herhaal geen onderwerp dat al in een kop van het artikel zit. De FAQ is voor randgevallen: onderhoud, combinaties, alternatieven, bewaren.
+- Botsen die twee regels (een vraag uit "Mensen vragen ook" overlapt met een kop), dan wint "Mensen vragen ook": houd de vraag, antwoord in maximaal 40 woorden en verwijs naar het stuk waar het uitgebreid staat. Dat is geen fout voor de redacteur.
 
 ## 8. Frontmatter
 
@@ -167,7 +183,7 @@ Vaste controles (gates), vóór de inhoudelijke beoordeling:
 3. Geen verboden zinnen uit paragraaf 2, 3 en 6.
 4. `health: true` ⇒ minstens één bron met url en controledatum, en `::health-note` aanwezig. Een gezondheidsstelling zonder bron ⇒ blokkeren.
 5. `::affiliate-notice` boven de eerste kaart; `::how-we-assess` aanwezig bij productartikelen.
-6. Alle links werken; elke pagina heeft minstens één inkomende interne link en minstens één uitgaande.
+6. Alle links werken. Interne links volgen paragraaf 4a: minstens twee uitgaande (waarvan een in het cluster, naar de pijler als die bestaat), minstens één inkomende uit een ander artikel zodra er een ander artikel in het cluster bestaat, en de terugkoppeling is gedaan. Wijzigt de PR andere artikelen, dan alleen door links toe te voegen.
 7. Geen prijs in de tekst zonder datum; geen placeholder in blokhaken die nog open staat, behalve `[prijs]`, `[Merk]` en `[datum]` die het component invult.
 
 Inhoudelijke beoordeling (rubric), elk punt met ja, nee of twijfel en een korte reden:
